@@ -1,30 +1,92 @@
 "use client";
 
 import { SiteSticker } from "@/components/shared/site-sticker";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { VerseText } from "@/components/verse-text";
 import { heroConfig } from "@/config/hero";
 import { personalClientConfig } from "@/config/site-client";
-import { trackEvent } from "@/lib/analytics";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { useHaptic } from "react-haptic";
-
+import { socialsConfig } from "@/config/socials";
+import { cn } from "@/lib/utils";
+import {
+  ArrowRight,
+  BadgeCheck,
+  FileText,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Terminal,
+} from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import dynamic from "next/dynamic";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import styles from "./hero.module.css";
 
-const locationTimeFormatter = new Intl.DateTimeFormat("en-GB", {
+const SiteCommandPalette = dynamic(
+  () =>
+    import("@/components/shared/site-command-palette").then(
+      (mod) => mod.SiteCommandPalette,
+    ),
+  { ssr: false },
+);
+
+const ROLES = [
+  "Full Stack Developer",
+  "Software Engineer",
+  "UI/UX Designer",
+];
+
+const locationTimeFormatter = new Intl.DateTimeFormat("en-US", {
   timeZone: personalClientConfig.location.timeZone,
-  hour: "2-digit",
+  hour: "numeric",
   minute: "2-digit",
   second: "2-digit",
-  hourCycle: "h23",
+  hour12: true,
 });
 
+function AnimatedClock({ time }: { time: string }) {
+  if (!time) return <span>--:--:--</span>;
+  return (
+    <span className="inline-flex items-center tabular-nums">
+      {time.split("").map((char, idx) => {
+        const isDigit = /\d/.test(char);
+        if (!isDigit) {
+          return (
+            <span key={`sep-${idx}`} className="inline-block whitespace-pre">
+              {char}
+            </span>
+          );
+        }
+        return (
+          <span
+            key={`slot-${idx}`}
+            className="relative inline-flex h-[1.25em] w-[0.62em] items-center justify-center overflow-hidden"
+          >
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span
+                key={`${idx}-${char}`}
+                initial={{ y: "75%", opacity: 0, filter: "blur(2px)" }}
+                animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
+                exit={{ y: "-75%", opacity: 0, filter: "blur(2px)" }}
+                transition={{ type: "spring", stiffness: 450, damping: 30 }}
+                className="inline-block"
+              >
+                {char}
+              </motion.span>
+            </AnimatePresence>
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
 export function Hero() {
-  const { vibrate } = useHaptic();
-  const vibrateAudio = useRef<HTMLAudioElement>(null);
-  const lastWaveTrackRef = useRef<number>(0);
-  const [isLocationTooltipOpen, setIsLocationTooltipOpen] = useState(false);
-  const [locationTime, setLocationTime] = useState<string | null>(null);
+  const [revealed, setRevealed] = useState(false);
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [locationTime, setLocationTime] = useState<string>("");
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [paletteMounted, setPaletteMounted] = useState(false);
 
   const [beforeHighlight, afterHighlight] = heroConfig.description.split(
     heroConfig.descriptionHighlight,
@@ -38,169 +100,272 @@ export function Hero() {
       : ` ${heroConfig.headlineAfter}`
     : "";
 
-  const handleWaveAudio = (play: boolean, interactionType: "hover" | "touch" = "hover") => {
-    const audio = vibrateAudio.current;
-    if (!audio) {
-      return;
-    }
-
-    if (play) {
-      const now = Date.now();
-      if (now - lastWaveTrackRef.current > 5000) {
-        trackEvent("hero_wave_hovered", { interaction_type: interactionType });
-        lastWaveTrackRef.current = now;
-      }
-      audio.currentTime = 0;
-      audio.playbackRate = 1;
-      audio.volume = 0.6;
-      audio.play().catch(() => {});
-      return;
-    }
-
-    audio.pause();
-    audio.currentTime = 0;
-  };
-
   useEffect(() => {
-    if (!isLocationTooltipOpen) return;
-
-    const updateLocationTime = () => {
+    setLocationTime(locationTimeFormatter.format(new Date()));
+    const intervalId = window.setInterval(() => {
       setLocationTime(locationTimeFormatter.format(new Date()));
-    };
-
-    updateLocationTime();
-    const intervalId = window.setInterval(updateLocationTime, 1000);
-
+    }, 1000);
     return () => window.clearInterval(intervalId);
-  }, [isLocationTooltipOpen]);
-
-  useEffect(() => {
-    const vibrate = vibrateAudio.current;
-
-    return () => {
-      vibrate?.pause();
-    };
   }, []);
 
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % ROLES.length);
+    }, 3200);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const socialIconMap: Record<string, React.ReactNode> = {
+    x: <FaXTwitter className="size-4" />,
+    linkedin: <FaLinkedin className="size-4" />,
+    github: <FaGithub className="size-4" />,
+    gmail: <Mail className="size-4" />,
+  };
+
+  const orderedSocialIds = ["x", "linkedin", "github", "gmail"];
+  const heroSocials = orderedSocialIds
+    .map((id) => socialsConfig.find((s) => s.id === id && s.enabled !== false))
+    .filter((s): s is NonNullable<typeof s> => Boolean(s));
+
   return (
-    <section className="relative z-20 space-y-4 px-6 pt-0">
-      <div className="flex flex-col items-start gap-2">
-        <div className="w-full min-w-0 space-y-2">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 max-sm:justify-between">
-            <div className="flex min-w-0 items-center gap-1 text-xl  font-mono font-semibold tracking-wide sm:text-2xl">
-            <VerseText
-              text={heroConfig.greeting}
-              className="font-serif"
-              style={
-                {
-                  "--vt-ink": "var(--foreground)",
-                  "--vt-blend": "var(--verse-text-blend, multiply)",
-                  "--vt-leading": "inherit",
-                } as CSSProperties
-              }
-            />
-            <span className={`${styles.wave} no-js-visible flex items-center`}>
-              <span
-                className="inline-block text-xl leading-none"
-                onMouseEnter={() => {
-                  vibrate();
-                  handleWaveAudio(true, "hover");
-                }}
-                onMouseLeave={() => handleWaveAudio(false)}
-                onFocus={() => handleWaveAudio(true, "hover")}
-                onBlur={() => handleWaveAudio(false)}
-                onTouchStart={() => handleWaveAudio(true, "touch")}
-                onTouchEnd={() => handleWaveAudio(false)}
-              >
-                {typeof heroConfig.waveEmoji === "string" ? (
-                  <span
-                    className="inline-block hover:animate-wave"
-                    style={{ transformOrigin: "70% 70%" }}
-                  >
-                    {heroConfig.waveEmoji}
-                  </span>
-                ) : (
-                  <heroConfig.waveEmoji
-                    size="1em"
-                    loading="eager"
-                    style={{ display: "block" }}
-                    className="transition-transform duration-200 ease-out motion-safe:hover:scale-110 motion-reduce:transition-none"
-                    aria-hidden="true"
-                  />
-                )}
-              </span>
-            </span>
-            </div>
-            <span
+    <section className="relative z-20 space-y-4 px-6 pb-2 pt-0">
+      {/* Avatar overlapping banner + Live clock */}
+      <div className="relative -mt-11 flex items-end justify-between">
+        <div className="flex items-end gap-2.5">
+          <div className="relative">
+            <motion.span
               aria-hidden="true"
-              className={`${styles.dot} no-js-visible size-2 rounded-full bg-muted ring-1 ring-inset ring-muted max-sm:hidden`}
+              initial={false}
+              animate={{
+                scale: revealed ? 1 : 0.86,
+                opacity: revealed ? 1 : 0,
+              }}
+              transition={{ type: "spring", stiffness: 320, damping: 22 }}
+              className="pointer-events-none absolute -inset-1.5 rounded-full border-2 border-muted-foreground/50"
             />
-            <Tooltip onOpenChange={setIsLocationTooltipOpen}>
-              <TooltipTrigger
-                className="group micro-transition flex min-h-4 shrink-0 items-center whitespace-nowrap rounded-sm text-xs text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20 hover:text-foreground sm:text-sm"
-              >
-                <span className={`${styles.location} no-js-visible flex items-center gap-1.5`}>
-                  <SiteSticker
-                    name="earth"
-                    size={18}
-                    loading="eager"
-                    style={{ display: "block" }}
-                    className="shrink-0 transition-transform duration-300 ease-out motion-safe:group-hover:rotate-12 motion-safe:group-hover:scale-110 motion-safe:group-focus-visible:rotate-12 motion-safe:group-focus-visible:scale-110 motion-reduce:transition-none"
-                    aria-hidden="true"
+            <motion.button
+              type="button"
+              onClick={() => setRevealed((r) => !r)}
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.93 }}
+              transition={{ type: "spring", stiffness: 420, damping: 24 }}
+              aria-label={
+                revealed ? "Show illustrated avatar" : "Reveal profile photo"
+              }
+              className="relative size-20 shrink-0 cursor-pointer overflow-hidden rounded-full border-4 border-background bg-muted shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={revealed ? "real" : "mascot"}
+                  initial={{ opacity: 0, scale: 0.84, rotate: revealed ? -8 : 8 }}
+                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                  exit={{ opacity: 0, scale: 0.84, rotate: revealed ? 8 : -8 }}
+                  transition={{ type: "spring", stiffness: 380, damping: 24 }}
+                  className="relative size-full"
+                >
+                  <Image
+                    src={
+                      revealed
+                        ? "/swapnil-profile.png"
+                        : "/images/profile-mascot-sticker.webp"
+                    }
+                    alt={personalClientConfig.avatar.alt}
+                    fill
+                    sizes="80px"
+                    className={cn(
+                      "object-cover",
+                      revealed && "grayscale contrast-110",
+                    )}
+                    priority
                   />
-                  <span className="inline-block font-sans">
-                    {personalClientConfig.location.label}
-                  </span>
-                </span>
-              </TooltipTrigger>
-              <TooltipContent>
-                <span className="font-sans text-xs tracking-wider">
-                  {locationTime ?? "--:--:--"}
-                </span>
-              </TooltipContent>
-            </Tooltip>
+                </motion.div>
+              </AnimatePresence>
+            </motion.button>
           </div>
 
-          <h1
-            className={`${styles.headline} no-js-visible text-lg font-semibold leading-[1.05] tracking-tight text-balance`}
-          >
-            <span className="whitespace-nowrap">
-              {heroConfig.headlineBefore}{" "}
-              <SiteSticker
-                name="crt-monitor"
-                size="1.2em"
-                loading="eager"
-                className={`${styles.headlineSticker} no-js-visible`}
-              />{" "}
-              {heroConfig.highlightedPhrases[0]}
-            </span>{" "}
-            <span className="whitespace-nowrap">
-              in {heroConfig.highlightedPhrases[1]}
-              {isHeadlineAfterPunctuation ? headlineAfter : null}
-            </span>
-            {!isHeadlineAfterPunctuation ? headlineAfter : null}
-          </h1>
+          <div className="mb-2 hidden select-none items-center gap-1.5 font-serif text-sm italic text-muted-foreground sm:flex">
+            <motion.svg
+              viewBox="0 0 28 16"
+              fill="none"
+              className="h-3.5 w-6 text-muted-foreground/70"
+              aria-hidden="true"
+              animate={{ x: revealed ? -2 : 0 }}
+              transition={{ type: "spring", stiffness: 350, damping: 20 }}
+            >
+              <path
+                d="M26 12C19 5 11 4 3 8M3 8L8 4M3 8L7 12"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </motion.svg>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={revealed ? "found" : "click"}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.18 }}
+              >
+                {revealed ? "you found me :)" : "click me!"}
+              </motion.span>
+            </AnimatePresence>
+          </div>
+        </div>
 
-          <p
-            className={`${styles.description} no-js-visible mt-2 text-sm text-muted-foreground max-sm:text-xs`}
-          >
-            {afterHighlight === undefined ? (
-              heroConfig.description
-            ) : (
-              <>
-                {beforeHighlight}
-                <span className="underline decoration-border/50 underline-offset-4">
-                  {heroConfig.descriptionHighlight}
-                </span>
-                {afterHighlight}
-              </>
-            )}
-          </p>
-
+        <div className="mb-2 flex flex-wrap items-center justify-end gap-2 font-mono text-xs text-muted-foreground">
+          <span className="inline-flex items-center gap-1">
+            <MapPin className="size-3.5 shrink-0" />
+            <span>{personalClientConfig.location.label}</span>
+          </span>
+          <span aria-hidden="true" className="text-muted-foreground/50">
+            ·
+          </span>
+          <span className="inline-flex items-center gap-1 border-b border-dotted border-muted-foreground/50 pb-px">
+            <AnimatedClock time={locationTime} />
+            <span>IST</span>
+          </span>
         </div>
       </div>
 
-      <audio src="/vibration.mp3" ref={vibrateAudio} loop preload="none" />
+      {/* Name + Verified Badge + Rotating Role */}
+      <div className="space-y-1">
+        <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight sm:text-3xl">
+          <span>{personalClientConfig.fullName}</span>
+          <BadgeCheck
+            className="size-6 shrink-0 fill-sky-500 text-white dark:text-zinc-950"
+            aria-label="Verified"
+          />
+        </h1>
+        <div className="relative h-6 overflow-hidden">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.p
+              key={ROLES[roleIndex]}
+              initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: -8, filter: "blur(4px)" }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              className="text-sm font-medium text-muted-foreground"
+            >
+              {ROLES[roleIndex]}
+            </motion.p>
+          </AnimatePresence>
+        </div>
+      </div>
+
+      {/* Pill CTAs */}
+      <div className="flex flex-wrap items-center gap-2.5">
+        <Link
+          href="/resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex h-8 items-center gap-1.5 rounded-full bg-foreground px-3.5 text-xs font-medium text-background transition-opacity hover:opacity-90"
+        >
+          <FileText className="size-3.5" />
+          Resume
+        </Link>
+        <Link
+          href="/#contact"
+          className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+        >
+          <MessageCircle className="size-3.5" />
+          Let&apos;s Talk
+        </Link>
+      </div>
+
+      {/* Headline + Description matching adityaojha-main design */}
+      <div className="space-y-1.5 pt-1">
+        <h2
+          className={`${styles.headline} no-js-visible text-lg font-semibold leading-[1.05] tracking-tight text-balance`}
+        >
+          <span className="whitespace-nowrap">
+            {heroConfig.headlineBefore}{" "}
+            <SiteSticker
+              name="crt-monitor"
+              size="1.2em"
+              loading="eager"
+              className={`${styles.headlineSticker} no-js-visible`}
+            />{" "}
+            {heroConfig.highlightedPhrases[0]}
+          </span>{" "}
+          <span className="whitespace-nowrap">
+            in {heroConfig.highlightedPhrases[1]}
+            {isHeadlineAfterPunctuation ? headlineAfter : null}
+          </span>
+          {!isHeadlineAfterPunctuation ? headlineAfter : null}
+        </h2>
+
+        <p
+          className={`${styles.description} no-js-visible text-sm text-muted-foreground max-sm:text-xs`}
+        >
+          {afterHighlight === undefined ? (
+            heroConfig.description
+          ) : (
+            <>
+              {beforeHighlight}
+              <span className="underline decoration-border/50 underline-offset-4">
+                {heroConfig.descriptionHighlight}
+              </span>
+              {afterHighlight}
+            </>
+          )}
+        </p>
+      </div>
+
+      <div>
+        <Link
+          href="/#about"
+          className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+        >
+          More about me <ArrowRight className="size-3.5" />
+        </Link>
+      </div>
+
+      {/* Bottom icon row */}
+      <div className="flex items-center gap-3 pt-1">
+        {heroSocials.map((social) => (
+          <Link
+            key={social.id}
+            href={social.href ?? "#"}
+            target={social.action === "external" ? "_blank" : undefined}
+            rel={social.action === "external" ? "noopener noreferrer" : undefined}
+            aria-label={social.platform}
+            title={`${social.platform} (${social.handle})`}
+            className="text-muted-foreground transition-colors hover:text-foreground"
+          >
+            {socialIconMap[social.icon]}
+          </Link>
+        ))}
+
+        <Link
+          href="/resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Resume PDF"
+          title="Resume PDF"
+          className="text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <FileText className="size-4" />
+        </Link>
+
+        <button
+          type="button"
+          onClick={() => {
+            setPaletteMounted(true);
+            setPaletteOpen(true);
+          }}
+          aria-label="Open command terminal"
+          title="Open command palette (⌘K)"
+          className="cursor-pointer text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <Terminal className="size-4" />
+        </button>
+      </div>
+
+      {paletteMounted && (
+        <SiteCommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
+      )}
     </section>
   );
 }

@@ -14,6 +14,8 @@ import type {
   TrazoColophonConfig,
 } from "@/config/types";
 import { BookmarkCheckIcon } from "@/components/shared/site-icons";
+import X from "@/public/x-icon";
+import { FaYoutube } from "react-icons/fa";
 import { SiCoursera, SiFreecodecamp, SiHackerrank, SiUdemy } from "react-icons/si";
 
 export const aboutGreetings: AboutGreetings = {
@@ -134,6 +136,7 @@ export const siteConfig: PortfolioConfig = {
     "projects",
     "socials",
     "experience",
+    "education",
     "skills",
     "services",
     "about",
@@ -141,6 +144,9 @@ export const siteConfig: PortfolioConfig = {
     "guestbook",
     "insights",
     "github",
+    "bookshelf",
+    "bookmarks",
+    "testimonials",
     "certifications",
     "contact",
   ],
@@ -149,14 +155,15 @@ export const siteConfig: PortfolioConfig = {
     skills: true,
     components: false,
     about: true,
-    testimonials: false,
+    testimonials: true,
     projects: true,
-    bookmarks: false,
-    bookshelf: false,
+    bookmarks: true,
+    bookshelf: true,
     certifications: true,
     insights: true,
     sponsors: false,
     experience: true,
+    education: true,
     services: true,
     workflow: false,
     github: true,
@@ -213,7 +220,64 @@ export const siteConfig: PortfolioConfig = {
   },
   bookmarks: {
     title: "Bookmarks",
-    items: [],
+    items: [
+      {
+        id: "1",
+        url: "https://x.com/thedankoe/status/2014022520513634718",
+        title: "The future of work when work is meaningless",
+        domain: "x.com",
+        icon: X,
+      },
+      {
+        id: "2",
+        url: "https://youtu.be/xwbI8VOsDTo?si=bSU7AkTOZJt-esFd",
+        title: "Power Of Words | Mohammed Qathani",
+        domain: "youtube.com",
+        icon: FaYoutube,
+      },
+      {
+        id: "3",
+        url: "https://x.com/thedankoe/status/2010751592346030461",
+        title: "How To Fix Your Life In 1 Day",
+        domain: "x.com",
+        icon: X,
+      },
+      {
+        id: "4",
+        url: "https://www.youtube.com/watch?v=fq0txiTIiFM&list=PPSV",
+        title: "All of Computer Science in 10 Real Projects",
+        domain: "youtube.com",
+        icon: FaYoutube,
+      },
+      {
+        id: "5",
+        url: "https://x.com/digiii/status/2015009789546262984",
+        title: "Nothing matters, head for the mountains",
+        domain: "x.com",
+        icon: X,
+      },
+      {
+        id: "6",
+        url: "https://x.com/dwarkesh_sp/status/2022357801276690455",
+        title: "Dario's Interview",
+        domain: "x.com",
+        icon: X,
+      },
+      {
+        id: "7",
+        url: "https://youtu.be/aStHTTPxlis?si=VoWpllxMa1Ihphro",
+        title: "How Elon Works",
+        domain: "youtube.com",
+        icon: FaYoutube,
+      },
+      {
+        id: "8",
+        url: "https://arxiv.org/abs/1706.03762",
+        title: "Attention Is All You Need",
+        domain: "arxiv.org",
+        icon: BookmarkCheckIcon,
+      },
+    ],
   },
   certifications: {
     title: "Certifications",

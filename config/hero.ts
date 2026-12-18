@@ -5,9 +5,9 @@ export const heroConfig: HeroConfig = {
   greeting: "Swapnil Mahadik",
   waveEmoji: PeaceHandSticker,
   headlineBefore: "I build",
-  highlightedPhrases: ["impactful", "web"],
-  headlineAfter: "experiences.",
+  highlightedPhrases: ["software", "public"],
+  headlineAfter: ".",
   description:
-    "Full-stack developer with over 2 years of experience designing and building scalable, maintainable web applications with React, Next.js, TypeScript, Node.js, and cloud deployments.",
-  descriptionHighlight: "scalable, maintainable",
+    "With over 2 years of experience in full-stack development, I turn rough ideas into scalable, maintainable software people use, figuring out the messy parts and sharing what I learn along the way.",
+  descriptionHighlight: "sharing",
 };

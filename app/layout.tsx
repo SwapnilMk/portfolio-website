@@ -1,6 +1,7 @@
 import { BottomNav } from "@/components/landing/bottom-nav";
 import { BackToTop } from "@/components/shared/back-to-top";
 import { FrameGutters } from "@/components/shared/frame-gutters";
+import { OnekoCat } from "@/components/shared/oneko";
 import { PostHogProvider } from "@/components/shared/posthog-provider";
 import { SiteHeader } from "@/components/shared/site-header";
 import { ThemeProvider } from "@/components/shared/theme-provider";
@@ -198,6 +199,7 @@ export default function RootLayout({
                   <BackToTop />
                 </div>
               </div>
+              <OnekoCat />
             </PostHogProvider>
           </TooltipProvider>
         </ThemeProvider>

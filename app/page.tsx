@@ -1,7 +1,10 @@
 import dynamic from "next/dynamic";
 import { About } from "@/components/landing/about";
 import { Blog } from "@/components/landing/blog";
+import { Bookmarks } from "@/components/landing/bookmarks";
+import { Bookshelf } from "@/components/landing/bookshelf";
 import { Certifications } from "@/components/landing/certifications";
+import { Education } from "@/components/landing/education";
 import { Experience } from "@/components/landing/experience";
 import { Footer } from "@/components/landing/footer";
 import { GitHubSection } from "@/components/landing/github-section";
@@ -16,6 +19,7 @@ import { GitSkeleton } from "@/components/skeletons/github-skeleton";
 import { SideNote } from "@/components/shared/side-note";
 import { PixelDissolve } from "@/components/ui/pixel-dissolve";
 import type { ProjectExplorerItem } from "@/components/project-explorer";
+import { getEnabledBooks } from "@/config/books";
 import { projectsConfig, projectsSectionConfig } from "@/config/projects";
 import { sectionNotes } from "@/config/section-notes";
 import { siteConfig } from "@/config/site";
@@ -29,6 +33,9 @@ const HomeProjectExplorer = dynamic(() =>
   ),
 );
 const Social = dynamic(() => import("@/components/landing/social"));
+const Testimonials = dynamic(() =>
+  import("@/components/landing/testimonials").then((mod) => mod.Testimonials),
+);
 const HomeSectionRail = dynamic(() =>
   import("@/components/landing/home-section-rail").then(
     (mod) => mod.HomeSectionRail,
@@ -61,11 +68,29 @@ const staticSections: Partial<
   skills: () => <Skills />,
   about: () => <About />,
   experience: () => <Experience />,
+  education: () => <Education />,
   services: () => <Services />,
   blog: () => <Blog limit={3} />,
   guestbook: () => <Guestbook limit={4} />,
   insights: () => <Insights />,
   contact: () => <LetsTalk />,
+  bookmarks: () => <Bookmarks />,
+  bookshelf: () => (
+    <Bookshelf
+      books={getEnabledBooks().map((book) => ({
+        id: book.id,
+        title: book.title,
+        author: book.author,
+        cover: book.cover,
+        spine: {
+          src: book.spine.src,
+          height: book.spine.height,
+          width: book.spine.width,
+        },
+      }))}
+    />
+  ),
+  testimonials: () => <Testimonials />,
   projects: () => (
     <HomeProjectExplorer
       projects={explorerProjects}
@@ -76,8 +101,7 @@ const staticSections: Partial<
 };
 
 export default function Home() {
-  const showGithub =
-    siteConfig.sectionFlags.github && Boolean(process.env.GITHUB_TOKEN);
+  const showGithub = siteConfig.sectionFlags.github;
   const visibleSections = siteConfig.sectionOrder.filter(
     (id) => siteConfig.sectionFlags[id] && (id !== "github" || showGithub),
   );

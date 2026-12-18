@@ -4,6 +4,10 @@ export const experienceSectionConfig = {
   title: "Experience",
 };
 
+export const educationSectionConfig = {
+  title: "Education",
+};
+
 export const experienceConfig: ExperienceItem[] = [
   {
     id: "mytek-innovations",
@@ -52,14 +56,35 @@ export const experienceConfig: ExperienceItem[] = [
     order: 3,
     enabled: true,
   },
+];
+
+export const educationConfig: ExperienceItem[] = [
   {
-    id: "education",
+    id: "bsc-cs",
     role: "Bachelor of Computer Science",
     company: "Pillai HOC College, Rasayani",
     period: "2017 - 2020",
     summary:
-      "Completed Bachelor of Computer Science, following H.S.C (Janata Junior College, Khopoli, 2017) and S.S.C (S.N.P Vidyamandir, Chowk, 2015).",
-    order: 4,
+      "Undergraduate degree in Computer Science covering software engineering, databases, algorithms, and web technologies.",
+    order: 1,
+    enabled: true,
+  },
+  {
+    id: "hsc",
+    role: "Higher Secondary Certificate (H.S.C)",
+    company: "Janata Junior College · Khopoli, India",
+    period: "2017",
+    summary: "Completed higher secondary education in Science.",
+    order: 2,
+    enabled: true,
+  },
+  {
+    id: "ssc",
+    role: "Secondary School Certificate (S.S.C)",
+    company: "S.N.P Vidyamandir · Chowk, Maharashtra, India",
+    period: "2015",
+    summary: "Completed secondary school education.",
+    order: 3,
     enabled: true,
   },
 ];

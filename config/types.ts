@@ -19,7 +19,8 @@ export type SectionId =
   | "sponsors"
   | "contact"
   | "blog"
-  | "guestbook";
+  | "guestbook"
+  | "education";
 
 export interface SectionFlags {
   [key: string]: boolean;
