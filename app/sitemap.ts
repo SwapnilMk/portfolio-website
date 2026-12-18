@@ -21,6 +21,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     },
+    {
+      url: `${siteConfig.meta.url}/resume`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    },
     ...blogPosts.map((post) => ({
       url: `${siteConfig.meta.url}/blog/${post.slug}`,
       changeFrequency: "monthly" as const,

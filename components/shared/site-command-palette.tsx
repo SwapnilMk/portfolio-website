@@ -154,6 +154,13 @@ export function SiteCommandPalette({
             keywords: ["contact", "email", "hire", "message"],
             onSelect: go("/#contact"),
           },
+          {
+            id: "go-resume",
+            label: "Resume",
+            icon: <Layers className="size-4" />,
+            keywords: ["resume", "cv", "pdf"],
+            onSelect: go("/resume"),
+          },
         ],
       },
       { label: "Projects", items: projectItems },

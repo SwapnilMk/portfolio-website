@@ -5,12 +5,6 @@ import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
-const DEFAULT_CHORDS: number[][] = [
-  [220, 261.63, 329.63, 392.0],
-  [174.61, 220, 261.63, 329.63],
-  [196.0, 246.94, 293.66, 349.23],
-];
-
 const ACCENTS = ["#22c55e", "#ef4444", "#6366f1", "#f59e0b", "#06b6d4"];
 
 type SpotifyTokenResponse = {
@@ -83,8 +77,25 @@ function mapTrackNode(t: SpotifyTrackNode | null | undefined, idx: number): Musi
       t.external_urls?.spotify ??
       `https://open.spotify.com/search/${encodeURIComponent(`${t.name} ${artist}`)}`,
     accent: ACCENTS[idx % ACCENTS.length],
-    chordFreqs: DEFAULT_CHORDS[idx % DEFAULT_CHORDS.length],
   };
+}
+
+async function fetchTrackCover(trackId: string): Promise<string | undefined> {
+  if (!trackId || trackId.startsWith("embed-")) return undefined;
+  try {
+    const res = await fetch(
+      `https://open.spotify.com/oembed?url=${encodeURIComponent(`https://open.spotify.com/track/${trackId}`)}`,
+      {
+        next: { revalidate: 86400 },
+        signal: AbortSignal.timeout(4000),
+      },
+    );
+    if (!res.ok) return undefined;
+    const data = (await res.json()) as { thumbnail_url?: string };
+    return data.thumbnail_url;
+  } catch {
+    return undefined;
+  }
 }
 
 async function fetchFromEmbed(playlistId: string): Promise<MusicTrack[]> {
@@ -126,20 +137,23 @@ async function fetchFromEmbed(playlistId: string): Promise<MusicTrack[]> {
     };
 
     const entity = json.props?.pageProps?.state?.data?.entity;
-    const coverUrl = entity?.coverArt?.sources?.[0]?.url;
-    const list = entity?.trackList ?? [];
+    const fallbackCoverUrl = entity?.coverArt?.sources?.[0]?.url;
+    const list = (entity?.trackList ?? []).slice(0, 20);
 
-    return list
-      .slice(0, 20)
-      .map((entry, idx): MusicTrack | null => {
+    const resolved = await Promise.all(
+      list.map(async (entry, idx): Promise<MusicTrack | null> => {
         if (!entry.title) return null;
         const trackId = entry.uri?.split(":").pop() ?? `embed-${idx}`;
         const artist = entry.subtitle || "Spotify";
+        const trackCover =
+          (entry.uri?.startsWith("spotify:track:")
+            ? await fetchTrackCover(trackId)
+            : undefined) ?? fallbackCoverUrl;
         return {
           id: trackId,
           title: entry.title,
           artist,
-          coverUrl,
+          coverUrl: trackCover,
           src:
             resolveLocalMusicPath(entry.title) ??
             entry.audioPreview?.url ??
@@ -148,10 +162,11 @@ async function fetchFromEmbed(playlistId: string): Promise<MusicTrack[]> {
             ? `https://open.spotify.com/track/${trackId}`
             : `https://open.spotify.com/playlist/${playlistId}`,
           accent: ACCENTS[idx % ACCENTS.length],
-          chordFreqs: DEFAULT_CHORDS[idx % DEFAULT_CHORDS.length],
         };
-      })
-      .filter((t): t is MusicTrack => t !== null);
+      }),
+    );
+
+    return resolved.filter((t): t is MusicTrack => t !== null);
   } catch {
     return [];
   }

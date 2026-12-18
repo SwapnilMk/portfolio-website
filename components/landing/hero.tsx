@@ -258,9 +258,7 @@ export function Hero() {
       {/* Pill CTAs */}
       <div className="flex flex-wrap items-center gap-2.5">
         <Link
-          href="/resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="/resume"
           className="bg-foreground text-background inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-xs font-medium transition-opacity hover:opacity-90"
         >
           <FileText className="size-3.5" />
@@ -342,11 +340,9 @@ export function Hero() {
         ))}
 
         <Link
-          href="/resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Resume PDF"
-          title="Resume PDF"
+          href="/resume"
+          aria-label="Resume"
+          title="Resume"
           className="text-muted-foreground hover:text-foreground transition-colors"
         >
           <FileText className="size-4" />
