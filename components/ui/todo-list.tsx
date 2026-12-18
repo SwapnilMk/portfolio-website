@@ -46,7 +46,9 @@ export function TodoList({
 
   for (const task of tasks) {
     if (!task.id.trim() || ids.has(task.id) || !task.title.trim()) {
-      throw new Error("TodoList requires unique, non-empty ids and non-empty titles.");
+      throw new Error(
+        "TodoList requires unique, non-empty ids and non-empty titles.",
+      );
     }
     ids.add(task.id);
   }
@@ -72,7 +74,10 @@ export function TodoList({
 
   if (tasks.length === 0) {
     return (
-      <p className={cn("text-sm text-muted-foreground", className)} role="status">
+      <p
+        className={cn("text-muted-foreground text-sm", className)}
+        role="status"
+      >
         {emptyMessage}
       </p>
     );
@@ -81,7 +86,10 @@ export function TodoList({
   return (
     <ul
       aria-label={label}
-      className={cn("m-0 flex w-fit max-w-full list-none flex-col items-start gap-2.5 p-0", className)}
+      className={cn(
+        "m-0 flex w-fit max-w-full list-none flex-col items-start gap-2.5 p-0",
+        className,
+      )}
       style={{ "--todo-accent": accentColor } as CSSProperties}
     >
       {orderedTasks.map((task) => {
@@ -102,9 +110,11 @@ export function TodoList({
               aria-checked={completed}
               disabled={unavailable}
               onClick={() => toggleTask(task.id)}
-              whileTap={unavailable || reduceMotion ? undefined : { scale: 0.98 }}
+              whileTap={
+                unavailable || reduceMotion ? undefined : { scale: 0.98 }
+              }
               transition={spring}
-              className="flex min-h-[54px] max-w-full cursor-pointer items-center gap-3 rounded-2xl bg-card px-3 py-3 text-left text-base font-normal leading-6 text-card-foreground shadow-[0_1px_2px_rgb(0_0_0/10%)] outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50"
+              className="bg-card text-card-foreground focus-visible:outline-ring flex min-h-[54px] max-w-full cursor-pointer items-center gap-3 rounded-2xl px-3 py-3 text-left text-base leading-6 font-normal shadow-[0_1px_2px_rgb(0_0_0/10%)] outline-none focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <span
                 aria-hidden="true"
@@ -112,12 +122,15 @@ export function TodoList({
                   "flex size-7 shrink-0 items-center justify-center rounded-full",
                   completed
                     ? "bg-[var(--todo-accent)] text-[color:var(--primary-foreground,white)]"
-                    : "ring-1 ring-inset ring-border/70",
+                    : "ring-border/70 ring-1 ring-inset",
                 )}
               >
                 <motion.span
                   initial={false}
-                  animate={{ opacity: completed ? 1 : 0, scale: completed ? 1 : 0.5 }}
+                  animate={{
+                    opacity: completed ? 1 : 0,
+                    scale: completed ? 1 : 0.5,
+                  }}
                   transition={spring}
                   className="flex"
                 >
@@ -135,8 +148,12 @@ export function TodoList({
                   aria-hidden="true"
                   initial={false}
                   animate={{ scaleX: completed ? 1 : 0 }}
-                  transition={reduceMotion ? { duration: 0 } : { duration: 0.2, ease: "easeOut" }}
-                  className="pointer-events-none absolute inset-0 origin-left text-transparent line-through decoration-muted-foreground"
+                  transition={
+                    reduceMotion
+                      ? { duration: 0 }
+                      : { duration: 0.2, ease: "easeOut" }
+                  }
+                  className="decoration-muted-foreground pointer-events-none absolute inset-0 origin-left text-transparent line-through"
                 >
                   {task.title}
                 </motion.span>

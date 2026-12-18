@@ -1,5 +1,6 @@
 "use client";
 
+import { notFoundConfig } from "@/config/not-found";
 import { handwriting } from "@/lib/fonts";
 import {
   animate,
@@ -13,7 +14,6 @@ import {
   type Variants,
 } from "motion/react";
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import { notFoundConfig } from "@/config/not-found";
 import {
   FoxDrawing,
   GrassDrawing,
@@ -23,8 +23,8 @@ import {
   QuestionDrawing,
   SnailDrawing,
 } from "./not-found-illustrations";
-import { NOT_FOUND_EASE, notFoundTiming } from "./not-found-timing";
 import styles from "./not-found-scene.module.css";
+import { NOT_FOUND_EASE, notFoundTiming } from "./not-found-timing";
 
 const doodleVariants: Variants = {
   hidden: { opacity: 0, y: 16, scale: 0.94 },
@@ -65,7 +65,11 @@ const serverHydrated = () => false;
 
 // Each finite timeline ignores repeated pokes until it settles, and stops
 // when the scene is hidden, reduced motion changes, or it unmounts.
-function useReaction(duration: number, reducedMotion: boolean, enabled: boolean) {
+function useReaction(
+  duration: number,
+  reducedMotion: boolean,
+  enabled: boolean,
+) {
   const progress = useMotionValue(0);
   const playback = useRef<AnimationPlaybackControls | null>(null);
 
@@ -101,16 +105,36 @@ export function NotFoundScene({ homeActive }: { homeActive: boolean }) {
   const reduceMotion = useReducedMotion() ?? false;
   const sceneRef = useRef<HTMLDivElement>(null);
   const inView = useInView(sceneRef);
-  const visible = useSyncExternalStore(subscribeVisibility, isVisible, isHydrated);
-  const hydrated = useSyncExternalStore(subscribeHydration, isHydrated, serverHydrated);
+  const visible = useSyncExternalStore(
+    subscribeVisibility,
+    isVisible,
+    isHydrated,
+  );
+  const hydrated = useSyncExternalStore(
+    subscribeHydration,
+    isHydrated,
+    serverHydrated,
+  );
   const motionEnabled = !reduceMotion && visible && inView;
   const lookX = useSpring(0, { stiffness: 160, damping: 25 });
   const lookY = useSpring(0, { stiffness: 160, damping: 25 });
-  const hiker = useReaction(notFoundTiming.hiker, reduceMotion, motionEnabled && !homeActive);
+  const hiker = useReaction(
+    notFoundTiming.hiker,
+    reduceMotion,
+    motionEnabled && !homeActive,
+  );
   const snail = useReaction(notFoundTiming.snail, reduceMotion, motionEnabled);
-  const mole = useReaction(notFoundTiming.mole, reduceMotion, motionEnabled && !homeActive);
+  const mole = useReaction(
+    notFoundTiming.mole,
+    reduceMotion,
+    motionEnabled && !homeActive,
+  );
   const fox = useReaction(notFoundTiming.fox, reduceMotion, motionEnabled);
-  const sleepOpacity = useTransform(fox.progress, [0, 0.08, 0.85, 1], [1, 0, 0, 1]);
+  const sleepOpacity = useTransform(
+    fox.progress,
+    [0, 0.08, 0.85, 1],
+    [1, 0, 0, 1],
+  );
   const doodle = reduceMotion ? staticVariants : doodleVariants;
   const note = reduceMotion ? staticVariants : noteVariants;
 
@@ -146,7 +170,9 @@ export function NotFoundScene({ homeActive }: { homeActive: boolean }) {
   const sceneVariants: Variants = {
     hidden: {},
     visible: {
-      transition: reduceMotion ? {} : { delayChildren: 0.05, staggerChildren: 0.08 },
+      transition: reduceMotion
+        ? {}
+        : { delayChildren: 0.05, staggerChildren: 0.08 },
     },
   };
 
@@ -175,14 +201,27 @@ export function NotFoundScene({ homeActive }: { homeActive: boolean }) {
           onClick={hiker.play}
         >
           <div className={styles.travellerLayer}>
-            <HikerDrawing reaction={hiker.progress} lookX={lookX} lookY={lookY} found={homeActive} reducedMotion={reduceMotion} />
+            <HikerDrawing
+              reaction={hiker.progress}
+              lookX={lookX}
+              lookY={lookY}
+              found={homeActive}
+              reducedMotion={reduceMotion}
+            />
           </div>
           <div className={styles.question}>
-            <QuestionDrawing reaction={hiker.progress} found={homeActive} reducedMotion={reduceMotion} />
+            <QuestionDrawing
+              reaction={hiker.progress}
+              found={homeActive}
+              reducedMotion={reduceMotion}
+            />
           </div>
         </button>
       </motion.div>
-      <motion.div aria-hidden="true" {...reveal(`${styles.doodle} ${styles.grassTop}`)}>
+      <motion.div
+        aria-hidden="true"
+        {...reveal(`${styles.doodle} ${styles.grassTop}`)}
+      >
         <GrassDrawing />
       </motion.div>
       <motion.div {...reveal(`${styles.doodle} ${styles.snail}`)}>
@@ -191,13 +230,18 @@ export function NotFoundScene({ homeActive }: { homeActive: boolean }) {
           className={styles.characterButton}
           aria-label={notFoundConfig.interactions.snail}
           disabled={!hydrated}
-          onPointerEnter={(event) => { if (event.pointerType === "mouse" && !reduceMotion) snail.play(); }}
+          onPointerEnter={(event) => {
+            if (event.pointerType === "mouse" && !reduceMotion) snail.play();
+          }}
           onClick={snail.play}
         >
           <SnailDrawing reaction={snail.progress} lookX={lookX} lookY={lookY} />
         </button>
       </motion.div>
-      <motion.div aria-hidden="true" {...reveal(`${styles.doodle} ${styles.tree}`)}>
+      <motion.div
+        aria-hidden="true"
+        {...reveal(`${styles.doodle} ${styles.tree}`)}
+      >
         <PineDrawing />
       </motion.div>
       <div className={styles.moleGroup}>
@@ -207,24 +251,52 @@ export function NotFoundScene({ homeActive }: { homeActive: boolean }) {
             className={styles.characterButton}
             aria-label={notFoundConfig.interactions.mole}
             disabled={!hydrated}
-            onPointerEnter={(event) => { if (event.pointerType === "mouse" && !reduceMotion) mole.play(); }}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse" && !reduceMotion) mole.play();
+            }}
             onClick={mole.play}
           >
-            <MoleDrawing reaction={mole.progress} found={homeActive} reducedMotion={reduceMotion} />
+            <MoleDrawing
+              reaction={mole.progress}
+              found={homeActive}
+              reducedMotion={reduceMotion}
+            />
           </button>
         </motion.div>
-        <motion.div aria-hidden="true" {...reveal(`${styles.annotation} ${handwriting.className}`, note)}>
-          <span>{homeActive ? notFoundConfig.foundNote : notFoundConfig.moleNote}</span>
-          <svg viewBox="0 0 50 48" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+        <motion.div
+          aria-hidden="true"
+          {...reveal(`${styles.annotation} ${handwriting.className}`, note)}
+        >
+          <span>
+            {homeActive ? notFoundConfig.foundNote : notFoundConfig.moleNote}
+          </span>
+          <svg
+            viewBox="0 0 50 48"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
             <motion.path
               initial={false}
-              animate={{ d: homeActive ? "M8 3C4 20 28 31 43 12M31 14L43 12L40 25" : "M8 3C6 19 17 31 35 37M25 36L37 38L34 27" }}
-              transition={{ duration: reduceMotion ? 0 : 0.25, ease: NOT_FOUND_EASE }}
+              animate={{
+                d: homeActive
+                  ? "M8 3C4 20 28 31 43 12M31 14L43 12L40 25"
+                  : "M8 3C6 19 17 31 35 37M25 36L37 38L34 27",
+              }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.25,
+                ease: NOT_FOUND_EASE,
+              }}
             />
           </svg>
         </motion.div>
       </div>
-      <motion.div aria-hidden="true" {...reveal(`${styles.doodle} ${styles.grassBottom}`)}>
+      <motion.div
+        aria-hidden="true"
+        {...reveal(`${styles.doodle} ${styles.grassBottom}`)}
+      >
         <GrassDrawing />
       </motion.div>
       <div className={styles.foxGroup}>
@@ -241,7 +313,9 @@ export function NotFoundScene({ homeActive }: { homeActive: boolean }) {
         </motion.div>
         <motion.div aria-hidden="true" {...reveal(styles.sleepWrap, note)}>
           <motion.div style={{ opacity: sleepOpacity }}>
-            <span className={`${styles.sleep} ${handwriting.className}`}>{notFoundConfig.foxNote}</span>
+            <span className={`${styles.sleep} ${handwriting.className}`}>
+              {notFoundConfig.foxNote}
+            </span>
           </motion.div>
         </motion.div>
       </div>

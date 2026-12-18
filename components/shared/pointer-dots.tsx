@@ -20,7 +20,8 @@ export function PointerDots({ className }: { className?: string }) {
     if (!container || !lit) return;
 
     // No hover-capable pointer, nothing to light up.
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches)
+      return;
 
     let left = 0;
     let top = 0;
@@ -69,7 +70,7 @@ export function PointerDots({ className }: { className?: string }) {
       ref={containerRef}
       aria-hidden
       className={cn(
-        "pointer-events-none absolute inset-0 select-none [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]",
+        "pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)] select-none",
         className,
       )}
     >

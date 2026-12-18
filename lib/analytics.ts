@@ -200,7 +200,7 @@ export type EventMap = {
  */
 export function trackEvent<K extends keyof EventMap>(
   eventName: K,
-  properties: EventMap[K]
+  properties: EventMap[K],
 ): void {
   if (typeof window === "undefined") return;
   getPostHog()

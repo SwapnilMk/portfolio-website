@@ -7,11 +7,18 @@ import {
 } from "@/components/ui/workflow-status";
 import { cn } from "@/lib/utils";
 
-export const usageCardStatuses = ["good", "warning", "action-required"] as const;
+export const usageCardStatuses = [
+  "good",
+  "warning",
+  "action-required",
+] as const;
 
 export type UsageCardStatus = (typeof usageCardStatuses)[number];
 
-export interface UsageCardProps extends Omit<ComponentProps<"div">, "children"> {
+export interface UsageCardProps extends Omit<
+  ComponentProps<"div">,
+  "children"
+> {
   /** Metric heading shown in the top-left of the inner card. */
   label: string;
   /** Current usage amount. Negative or nonfinite values clamp to 0. */
@@ -160,23 +167,23 @@ export function UsageCard({
       data-slot="usage-card"
       data-status={resolvedStatus}
       className={cn(
-        "w-full rounded-2xl bg-muted/55 p-1.5 ring-1 ring-inset ring-border/80 dark:bg-muted/30",
+        "bg-muted/55 ring-border/80 dark:bg-muted/30 w-full rounded-2xl p-1.5 ring-1 ring-inset",
         className,
       )}
       {...props}
     >
-      <div className="rounded-[calc(1rem-0.375rem)] bg-card px-4 py-3.5 ring-1 ring-inset ring-border/75 shadow-[0_1px_2px_0_rgb(0_0_0/0.03)] dark:shadow-none">
+      <div className="bg-card ring-border/75 rounded-[calc(1rem-0.375rem)] px-4 py-3.5 shadow-[0_1px_2px_0_rgb(0_0_0/0.03)] ring-1 ring-inset dark:shadow-none">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">
             {icon ? (
               <span
                 aria-hidden="true"
-                className="flex size-4 shrink-0 items-center justify-center text-muted-foreground [&>svg]:size-4"
+                className="text-muted-foreground flex size-4 shrink-0 items-center justify-center [&>svg]:size-4"
               >
                 {icon}
               </span>
             ) : null}
-            <span className="truncate text-sm font-medium tracking-tight text-foreground">
+            <span className="text-foreground truncate text-sm font-medium tracking-tight">
               {label}
             </span>
           </div>
@@ -196,20 +203,20 @@ export function UsageCard({
         </div>
 
         <div className="mt-5 flex flex-wrap items-baseline gap-x-1.5 leading-none tracking-tight tabular-nums">
-          <span className="text-[1.75rem] font-normal text-foreground">
+          <span className="text-foreground text-[1.75rem] font-normal">
             {formatValue(safeValue)}
           </span>
           <span
             aria-hidden="true"
-            className="text-2xl font-light text-muted-foreground/45"
+            className="text-muted-foreground/45 text-2xl font-light"
           >
             /
           </span>
-          <span className="text-[1.75rem] font-normal text-muted-foreground/65">
+          <span className="text-muted-foreground/65 text-[1.75rem] font-normal">
             {formatValue(safeLimit)}
           </span>
           {unit ? (
-            <span className="text-sm font-normal text-muted-foreground/65">
+            <span className="text-muted-foreground/65 text-sm font-normal">
               {unit}
             </span>
           ) : null}
@@ -238,7 +245,7 @@ export function UsageCard({
 
         <span
           className={cn(
-            "shrink-0 whitespace-nowrap text-xs font-medium tabular-nums",
+            "shrink-0 text-xs font-medium whitespace-nowrap tabular-nums",
             presentation.percentClassName,
           )}
         >

@@ -46,7 +46,11 @@ export const booksConfig: Book[] = [
       "https://www.penguinrandomhouse.com/books/330912/the-48-laws-of-power-by-robert-greene/9780140280197/",
     coverSourceUrl:
       "https://images1.penguinrandomhouse.com/cover/tif/9780140280197",
-    spine: { src: "/images/books/48-laws-of-power-spine.webp", height: 278, width: 54 },
+    spine: {
+      src: "/images/books/48-laws-of-power-spine.webp",
+      height: 278,
+      width: 54,
+    },
     order: 1,
   },
   {
@@ -79,7 +83,11 @@ export const booksConfig: Book[] = [
     sourceUrl: "https://www.elonmuskbook.org/",
     coverSourceUrl:
       "https://mma.prnewswire.com/media/3002879/Book_of_Elon.jpg?p=original",
-    spine: { src: "/images/books/book-of-elon-spine.webp", height: 266, width: 35 },
+    spine: {
+      src: "/images/books/book-of-elon-spine.webp",
+      height: 266,
+      width: 35,
+    },
     order: 3,
   },
   {
@@ -96,7 +104,11 @@ export const booksConfig: Book[] = [
       "https://www.simonandschuster.com/books/Steve-Jobs/Walter-Isaacson/9781451648539",
     coverSourceUrl:
       "https://d28hgpri8am2if.cloudfront.net/book_images/cvr9781451648539_9781451648539_hr.jpg",
-    spine: { src: "/images/books/steve-jobs-spine.webp", height: 286, width: 46 },
+    spine: {
+      src: "/images/books/steve-jobs-spine.webp",
+      height: 286,
+      width: 46,
+    },
     order: 4,
   },
   {
@@ -112,7 +124,11 @@ export const booksConfig: Book[] = [
     sourceUrl: "https://markmanson.net/books/subtle-art",
     coverSourceUrl:
       "https://www.harpercollins.com/cdn/shop/files/9780062457714.jpg?v=1720267464&width=1400",
-    spine: { src: "/images/books/subtle-art-spine.webp", height: 242, width: 34 },
+    spine: {
+      src: "/images/books/subtle-art-spine.webp",
+      height: 242,
+      width: 34,
+    },
     order: 5,
   },
   {
@@ -129,7 +145,11 @@ export const booksConfig: Book[] = [
       "https://www.harriman-house.com/authors/morgan-housel/the-psychology-of-money/9780857197689",
     coverSourceUrl:
       "https://ik.imagekit.io/panmac/tr:w-1600/edition/9780857197689.jpg",
-    spine: { src: "/images/books/psychology-of-money-spine.webp", height: 254, width: 34 },
+    spine: {
+      src: "/images/books/psychology-of-money-spine.webp",
+      height: 254,
+      width: 34,
+    },
     order: 6,
   },
   {
@@ -146,7 +166,11 @@ export const booksConfig: Book[] = [
       "https://www.penguinrandomhouse.com/books/6367/meditations-by-marcus-aurelius/9780812968255/",
     coverSourceUrl:
       "https://images1.penguinrandomhouse.com/cover/tif/9780812968255",
-    spine: { src: "/images/books/meditations-spine.webp", height: 254, width: 35 },
+    spine: {
+      src: "/images/books/meditations-spine.webp",
+      height: 254,
+      width: 35,
+    },
     order: 7,
   },
   {
@@ -163,7 +187,11 @@ export const booksConfig: Book[] = [
       "https://www.hachettebookgroup.com/titles/eliezer-yudkowsky/if-anyone-builds-it-everyone-dies/9780316595643/",
     coverSourceUrl:
       "https://www.hbglibrary.com/wp-content/uploads/2025/12/9780316595643.jpg",
-    spine: { src: "/images/books/if-anyone-builds-it-spine.webp", height: 254, width: 35 },
+    spine: {
+      src: "/images/books/if-anyone-builds-it-spine.webp",
+      height: 254,
+      width: 35,
+    },
     order: 8,
   },
   {
@@ -179,7 +207,11 @@ export const booksConfig: Book[] = [
     sourceUrl: "https://www.penguin.co.in/book/the-habit-of-winning/",
     coverSourceUrl:
       "https://www.penguin.co.in/wp-content/uploads/2026/09/unnamed-file.jpg",
-    spine: { src: "/images/books/habit-of-winning-spine.webp", height: 252, width: 30 },
+    spine: {
+      src: "/images/books/habit-of-winning-spine.webp",
+      height: 252,
+      width: 30,
+    },
     order: 9,
   },
 ];

@@ -1,14 +1,21 @@
 "use client";
 
-import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import type { ComponentProps, ReactNode } from "react";
 import styles from "./press-button.module.css";
 
 export interface PressButtonProps extends ComponentProps<"button"> {
   children: ReactNode;
   state?: "idle" | "loading" | "success";
   successLabel?: string;
-  variant?: "default" | "secondary" | "outline" | "destructive" | "ghost" | "link" | "push";
+  variant?:
+    | "default"
+    | "secondary"
+    | "outline"
+    | "destructive"
+    | "ghost"
+    | "link"
+    | "push";
   size?: "xs" | "sm" | "default" | "lg" | "icon";
   rounded?: boolean;
   flat?: boolean;
@@ -56,13 +63,21 @@ export function PressButton({
     >
       <span className={styles.content}>
         <span className={styles.labelTrack} aria-hidden={success || undefined}>
-          <span className={styles.clip}><span className={styles.label}>{children}</span></span>
+          <span className={styles.clip}>
+            <span className={styles.label}>{children}</span>
+          </span>
         </span>
         <span className={styles.successTrack} aria-hidden={!success}>
           <span className={styles.clip}>
             <span className={styles.confirmation}>
               <svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
-                <path d="m3 8 3.2 3.3L13 4.7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                <path
+                  d="m3 8 3.2 3.3L13 4.7"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
               <span className={styles.successText}>{successLabel}</span>
             </span>

@@ -13,7 +13,12 @@ import X from "@/public/x-icon";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { FaYoutube } from "react-icons/fa";
-import { SiCoursera, SiFreecodecamp, SiHackerrank, SiUdemy } from "react-icons/si";
+import {
+  SiCoursera,
+  SiFreecodecamp,
+  SiHackerrank,
+  SiUdemy,
+} from "react-icons/si";
 import styles from "./expandable-grid.module.css";
 
 export type ExpandableCardItem = {
@@ -158,7 +163,7 @@ export function ExpandableGrid({
               }
             }}
             aria-expanded={showAll}
-            className="flex cursor-pointer items-center gap-2 font-sans text-xs text-muted-foreground transition-colors hover:text-foreground"
+            className="text-muted-foreground hover:text-foreground flex cursor-pointer items-center gap-2 font-sans text-xs transition-colors"
           >
             {showAll ? "Show less" : `View all ${totalCount} ${itemLabel}`}
             {showAll ? (

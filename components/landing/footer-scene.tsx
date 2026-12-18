@@ -1,5 +1,10 @@
 "use client";
 
+import { DiscordStatus } from "@/components/landing/discord-status";
+import { TrazoColophon } from "@/components/landing/trazo-colophon";
+import { SiteSticker } from "@/components/shared/site-sticker";
+import { footerClientConfig as footerConfig } from "@/config/site-client";
+import dynamic from "next/dynamic";
 import {
   Fragment,
   useEffect,
@@ -8,11 +13,6 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import dynamic from "next/dynamic";
-import { DiscordStatus } from "@/components/landing/discord-status";
-import { TrazoColophon } from "@/components/landing/trazo-colophon";
-import { SiteSticker } from "@/components/shared/site-sticker";
-import { footerClientConfig as footerConfig } from "@/config/site-client";
 import styles from "./footer-scene.module.css";
 
 const FooterEarth = dynamic(
@@ -112,7 +112,7 @@ export function FooterScene({ children }: { children: ReactNode }) {
   return (
     <footer
       data-footer-reveal=""
-      className="relative w-full overflow-hidden bg-background"
+      className="bg-background relative w-full overflow-hidden"
     >
       <noscript>
         <style>{`[data-footer-reveal] [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; }`}</style>
@@ -123,7 +123,7 @@ export function FooterScene({ children }: { children: ReactNode }) {
         className={`${styles.stack} relative z-10 mx-auto flex max-w-[var(--frame-max-w)] flex-col items-center px-6 pt-14 sm:pt-20`}
       >
         <figure className="max-w-sm text-center">
-          <blockquote className="text-balance font-serif text-2xl italic leading-snug text-foreground">
+          <blockquote className="text-foreground font-serif text-2xl leading-snug text-balance italic">
             <p>
               {QUOTE_WORDS.map((item) => (
                 <Fragment key={item.id}>
@@ -131,7 +131,9 @@ export function FooterScene({ children }: { children: ReactNode }) {
                   <span
                     data-reveal=""
                     className={`${styles.word} inline-block`}
-                    style={{ "--word-delay": `${item.delayMs}ms` } as CSSProperties}
+                    style={
+                      { "--word-delay": `${item.delayMs}ms` } as CSSProperties
+                    }
                   >
                     {item.word}
                   </span>
@@ -141,7 +143,7 @@ export function FooterScene({ children }: { children: ReactNode }) {
           </blockquote>
           <figcaption
             data-reveal=""
-            className={`${styles.item} mt-4 font-mono text-[10px] tracking-[0.12em] text-muted-foreground`}
+            className={`${styles.item} text-muted-foreground mt-4 font-mono text-[10px] tracking-[0.12em]`}
             style={{ "--item-delay": "0ms" } as CSSProperties}
           >
             {footerConfig.attribution}
@@ -161,7 +163,7 @@ export function FooterScene({ children }: { children: ReactNode }) {
           className={`${styles.item} mt-5 flex flex-col items-center gap-1 sm:flex-row sm:gap-6`}
           style={{ "--item-delay": "320ms" } as CSSProperties}
         >
-          <p className="text-center font-mono text-[11px] leading-relaxed tracking-[0.06em] text-muted-foreground">
+          <p className="text-muted-foreground text-center font-mono text-[11px] leading-relaxed tracking-[0.06em]">
             {footerConfig.credit}
             <SiteSticker
               name="coffee"
@@ -194,13 +196,19 @@ export function FooterScene({ children }: { children: ReactNode }) {
           const bounds = event.currentTarget.getBoundingClientRect();
           const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5;
           const vertical = (event.clientY - bounds.top) / bounds.height - 0.5;
-          node.style.setProperty("--earth-x", `${(horizontal * 16).toFixed(2)}px`);
+          node.style.setProperty(
+            "--earth-x",
+            `${(horizontal * 16).toFixed(2)}px`,
+          );
           node.style.setProperty("--earth-y", `${(vertical * 8).toFixed(2)}px`);
-          node.style.setProperty("--earth-r", `${(horizontal * 1.2).toFixed(2)}deg`);
+          node.style.setProperty(
+            "--earth-r",
+            `${(horizontal * 1.2).toFixed(2)}deg`,
+          );
         }}
         onPointerLeave={resetEarth}
         onPointerCancel={resetEarth}
-        className={`${styles.earthStage} relative mt-2 h-48 select-none overflow-hidden sm:h-52`}
+        className={`${styles.earthStage} relative mt-2 h-48 overflow-hidden select-none sm:h-52`}
       >
         <div className="relative left-1/2 h-full w-[calc(100%+24px)] min-w-180 -translate-x-1/2">
           <div

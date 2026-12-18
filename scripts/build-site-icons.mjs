@@ -3,7 +3,13 @@ import path from "node:path";
 import { gzipSync } from "node:zlib";
 
 const root = process.cwd();
-const iconsDir = path.join(root, "node_modules", "scribbles-icons", "dist", "icons");
+const iconsDir = path.join(
+  root,
+  "node_modules",
+  "scribbles-icons",
+  "dist",
+  "icons",
+);
 const outDir = path.join(root, "public", "icons");
 
 // Split sprites by surface so `/` only preloads the 14 icons it actually uses

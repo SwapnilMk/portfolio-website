@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { notFoundConfig } from "@/config/not-found";
+import type { Metadata } from "next";
 import { NotFoundLoader } from "./not-found-loader";
 import styles from "./not-found.module.css";
 

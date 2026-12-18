@@ -1,5 +1,5 @@
-import type { SVGProps } from "react";
 import { cn } from "@/lib/utils";
+import type { SVGProps } from "react";
 import styles from "./logo.module.css";
 
 export interface LogoProps extends SVGProps<SVGSVGElement> {
@@ -42,8 +42,8 @@ for (let y = 0; y < 40; y++) {
       continue;
     }
 
-    const threshold = (DITHER[(y % 4) * 4 + x % 4] + 0.5) / 16;
-    const light = 1 - (x / 40 * 0.65 + y / 40 * 0.35);
+    const threshold = (DITHER[(y % 4) * 4 + (x % 4)] + 0.5) / 16;
+    const light = 1 - ((x / 40) * 0.65 + (y / 40) * 0.35);
     if (front && threshold > 0.84 + light * 0.14) {
       flush();
       continue;
@@ -51,7 +51,9 @@ for (let y = 0; y < 40; y++) {
 
     const shade = front
       ? Math.min(3, Math.floor(0.45 + light * 2.5 + threshold))
-      : threshold > 0.8 ? 1 : 0;
+      : threshold > 0.8
+        ? 1
+        : 0;
 
     if (shade === runShade) {
       runLen++;
@@ -80,7 +82,11 @@ export function Logo({ size = 20, className, ...props }: LogoProps) {
       {...props}
     >
       {PALETTE.map((shade, index) => (
-        <path key={shade} d={pixelPaths[index]} fill={`rgb(var(--footer-earth-${shade}))`} />
+        <path
+          key={shade}
+          d={pixelPaths[index]}
+          fill={`rgb(var(--footer-earth-${shade}))`}
+        />
       ))}
     </svg>
   );

@@ -12,7 +12,7 @@ export function AboutIllustration({
       viewBox="0 0 56 40"
       aria-hidden="true"
       focusable="false"
-      className={`${styles.illustration} mx-0.5 inline-block h-8 w-11 align-[-0.55em] overflow-visible`}
+      className={`${styles.illustration} mx-0.5 inline-block h-8 w-11 overflow-visible align-[-0.55em]`}
       data-kind={kind}
       fill="none"
       strokeLinecap="round"

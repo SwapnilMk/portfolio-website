@@ -12,7 +12,7 @@ export function Blog({ limit = 3 }: { limit?: number }) {
         {limit > 0 && (
           <Link
             href="/blog"
-            className="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 font-mono text-xs transition-colors"
           >
             View all
             <ArrowUpRight className="size-3.5" />
@@ -25,22 +25,22 @@ export function Blog({ limit = 3 }: { limit?: number }) {
           <Link
             key={post.slug}
             href={`/blog/${post.slug}`}
-            className="group relative block px-6 py-4 transition-colors hover:bg-muted/20 focus-visible:bg-muted/20 focus-visible:outline-none"
+            className="group hover:bg-muted/20 focus-visible:bg-muted/20 relative block px-6 py-4 transition-colors focus-visible:outline-none"
           >
             <div className="flex items-baseline justify-between gap-4">
-              <h3 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
+              <h3 className="text-foreground group-hover:text-primary text-sm font-semibold transition-colors">
                 {post.title}
               </h3>
-              <span className="shrink-0 font-mono text-[11px] text-muted-foreground">
+              <span className="text-muted-foreground shrink-0 font-mono text-[11px]">
                 {post.date}
               </span>
             </div>
-            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+            <p className="text-muted-foreground mt-1 line-clamp-2 text-xs leading-relaxed">
               {post.summary}
             </p>
-            <div className="mt-2 flex items-center justify-between font-mono text-[11px] text-muted-foreground">
+            <div className="text-muted-foreground mt-2 flex items-center justify-between font-mono text-[11px]">
               <span>{post.readingTime}</span>
-              <span className="inline-flex items-center gap-1 text-foreground/80 group-hover:text-primary">
+              <span className="text-foreground/80 group-hover:text-primary inline-flex items-center gap-1">
                 Read more <ArrowUpRight className="size-3" />
               </span>
             </div>

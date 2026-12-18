@@ -1,10 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import {
-  ArrowUpRight,
-  ImageIcon,
-} from "lucide-react";
+import { ArrowUpRight, ImageIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -131,7 +128,7 @@ function PaperFolderIcon({
       color="var(--cutout-ink, var(--foreground))"
       className={cn(
         "h-8 w-10 shrink-0 overflow-visible",
-        "[--cutout-paper:var(--background)] dark:[--cutout-paper:var(--foreground)] dark:[--cutout-ink:var(--background)]",
+        "[--cutout-paper:var(--background)] dark:[--cutout-ink:var(--background)] dark:[--cutout-paper:var(--foreground)]",
         className,
       )}
       fill="none"
@@ -192,11 +189,7 @@ function PaperFolderIcon({
           fillOpacity="0.7"
           stroke="none"
         />
-        <path
-          d="m12 28 20-1m-20 3 14-1"
-          strokeWidth="0.7"
-          opacity="0.55"
-        />
+        <path d="m12 28 20-1m-20 3 14-1" strokeWidth="0.7" opacity="0.55" />
       </g>
     </svg>
   );
@@ -232,7 +225,11 @@ interface PreviewHandlers {
   ) => void;
   onPreviewEnd: () => void;
   showHoverPreview: boolean;
-  onProjectClick?: (project: ProjectExplorerItem, targetType: "case_study" | "external_url", url: string) => void;
+  onProjectClick?: (
+    project: ProjectExplorerItem,
+    targetType: "case_study" | "external_url",
+    url: string,
+  ) => void;
   linkIcon?: ReactNode;
 }
 
@@ -247,12 +244,15 @@ function WorkRow({
   const [titleName, titleSubtitle] = project.title.split(" — ");
   const name = project.subtitle ? project.title : titleName;
   const subtitle = project.subtitle ?? titleSubtitle;
-  const href = project.href ?? project.liveUrl ?? (project.id ? `/project/${project.id}` : "#");
+  const href =
+    project.href ??
+    project.liveUrl ??
+    (project.id ? `/project/${project.id}` : "#");
   const isExternal = Boolean(
     project.liveUrl ||
-      (project.href &&
-        (project.href.startsWith("http://") ||
-          project.href.startsWith("https://"))),
+    (project.href &&
+      (project.href.startsWith("http://") ||
+        project.href.startsWith("https://"))),
   );
 
   const handleClick = () => {
@@ -285,15 +285,15 @@ function WorkRow({
             : undefined
         }
         onBlur={showHoverPreview ? onPreviewEnd : undefined}
-        className="group micro-transition flex min-h-11 items-center gap-2 rounded-sm px-3 py-2 hover:bg-muted/40 focus-visible:bg-muted/40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20"
+        className="group micro-transition hover:bg-muted/40 focus-visible:bg-muted/40 focus-visible:ring-foreground/20 flex min-h-11 items-center gap-2 rounded-sm px-3 py-2 focus-visible:ring-1 focus-visible:outline-none"
       >
-        <span className="min-w-0 flex-1 truncate text-sm font-medium transition-colors group-hover:text-primary group-focus-visible:text-primary">
+        <span className="group-hover:text-primary group-focus-visible:text-primary min-w-0 flex-1 truncate text-sm font-medium transition-colors">
           {subtitle ? (
             <>
-              <span className="inline font-medium text-foreground group-hover:text-primary group-focus-visible:text-primary">
+              <span className="text-foreground group-hover:text-primary group-focus-visible:text-primary inline font-medium">
                 {name}
               </span>
-              <span className="ml-2 inline font-normal text-muted-foreground md:ml-4">
+              <span className="text-muted-foreground ml-2 inline font-normal md:ml-4">
                 {subtitle}
               </span>
             </>
@@ -306,7 +306,7 @@ function WorkRow({
 
         <span
           aria-hidden="true"
-          className="inline-flex shrink-0 text-muted-foreground/30 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary group-focus-visible:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:text-primary"
+          className="text-muted-foreground/30 group-hover:text-primary group-focus-visible:text-primary inline-flex shrink-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5"
         >
           {linkIcon ?? <ArrowUpRight className="size-3.5" />}
         </span>
@@ -328,7 +328,11 @@ export type ProjectExplorerProps = {
   /** Enable or disable the floating cursor hover image preview card. Default: true */
   showHoverPreview?: boolean;
   /** Optional callback fired when a project link is clicked. */
-  onProjectClick?: (project: ProjectExplorerItem, targetType: "case_study" | "external_url", url: string) => void;
+  onProjectClick?: (
+    project: ProjectExplorerItem,
+    targetType: "case_study" | "external_url",
+    url: string,
+  ) => void;
   /** Optional callback fired when a year folder is expanded or collapsed. */
   onYearToggle?: (year: number, action: "expand" | "collapse") => void;
   /** Replace the arrow shown at the end of each row. Default: lucide `ArrowUpRight`. */
@@ -354,8 +358,10 @@ export function ProjectExplorer({
   yearIcon: YearIcon = PaperFolderIcon,
   className,
 }: ProjectExplorerProps) {
-  const [activeProject, setActiveProject] = useState<ProjectExplorerItem | null>(null);
-  const [renderedProject, setRenderedProject] = useState<ProjectExplorerItem | null>(null);
+  const [activeProject, setActiveProject] =
+    useState<ProjectExplorerItem | null>(null);
+  const [renderedProject, setRenderedProject] =
+    useState<ProjectExplorerItem | null>(null);
   const [previewVisible, setPreviewVisible] = useState(false);
 
   const previewRef = useRef<HTMLDivElement>(null);
@@ -379,15 +385,18 @@ export function ProjectExplorer({
       .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
     return enabledProjects
-      .reduce<{ year: number; projects: ProjectExplorerItem[] }[]>((groups, project) => {
-        const group = groups.find((g) => g.year === project.year);
-        if (group) {
-          group.projects.push(project);
-        } else {
-          groups.push({ year: project.year, projects: [project] });
-        }
-        return groups;
-      }, [])
+      .reduce<{ year: number; projects: ProjectExplorerItem[] }[]>(
+        (groups, project) => {
+          const group = groups.find((g) => g.year === project.year);
+          if (group) {
+            group.projects.push(project);
+          } else {
+            groups.push({ year: project.year, projects: [project] });
+          }
+          return groups;
+        },
+        [],
+      )
       .sort((a, b) => b.year - a.year);
   }, [projects]);
 
@@ -399,16 +408,19 @@ export function ProjectExplorer({
     return initial;
   });
 
-  const toggleYear = useCallback((year: number) => {
-    setOpenYears((prev) => {
-      const willBeOpen = !prev[year];
-      onYearToggle?.(year, willBeOpen ? "expand" : "collapse");
-      return {
-        ...prev,
-        [year]: willBeOpen,
-      };
-    });
-  }, [onYearToggle]);
+  const toggleYear = useCallback(
+    (year: number) => {
+      setOpenYears((prev) => {
+        const willBeOpen = !prev[year];
+        onYearToggle?.(year, willBeOpen ? "expand" : "collapse");
+        return {
+          ...prev,
+          [year]: willBeOpen,
+        };
+      });
+    },
+    [onYearToggle],
+  );
 
   const canHover = useSyncExternalStore(
     subscribeHoverCapability,
@@ -426,8 +438,10 @@ export function ProjectExplorer({
     const dt = Math.min(0.05, Math.max(0.001, (now - s.lastTime) / 1000));
     s.lastTime = now;
 
-    const ax = (-SPRING_STIFFNESS * (s.x - s.tx) - SPRING_DAMPING * s.vx) / SPRING_MASS;
-    const ay = (-SPRING_STIFFNESS * (s.y - s.ty) - SPRING_DAMPING * s.vy) / SPRING_MASS;
+    const ax =
+      (-SPRING_STIFFNESS * (s.x - s.tx) - SPRING_DAMPING * s.vx) / SPRING_MASS;
+    const ay =
+      (-SPRING_STIFFNESS * (s.y - s.ty) - SPRING_DAMPING * s.vy) / SPRING_MASS;
     s.vx += ax * dt;
     s.vy += ay * dt;
     s.x += s.vx * dt;
@@ -504,7 +518,8 @@ export function ProjectExplorer({
     return () => {
       window.removeEventListener("scroll", handlePreviewEnd);
       if (exitTimerRef.current) window.clearTimeout(exitTimerRef.current);
-      if (enterFrameRef.current) window.cancelAnimationFrame(enterFrameRef.current);
+      if (enterFrameRef.current)
+        window.cancelAnimationFrame(enterFrameRef.current);
       if (spring.rafId) {
         window.cancelAnimationFrame(spring.rafId);
       }
@@ -598,9 +613,7 @@ export function ProjectExplorer({
       className={cn(showHeading && "border-t border-dashed", "pt-6", className)}
     >
       {showHeading ? (
-        <h2 className="no-js-visible section-heading mb-3">
-          {title}
-        </h2>
+        <h2 className="no-js-visible section-heading mb-3">{title}</h2>
       ) : null}
 
       <div
@@ -617,16 +630,16 @@ export function ProjectExplorer({
                 type="button"
                 onClick={() => toggleYear(group.year)}
                 aria-expanded={isOpen}
-                className="group mb-1 flex min-h-10 cursor-pointer select-none items-center gap-1.5 rounded-sm px-1 py-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/40"
+                className="group focus-visible:ring-foreground/40 mb-1 flex min-h-10 cursor-pointer items-center gap-1.5 rounded-sm px-1 py-1 select-none focus-visible:ring-1 focus-visible:outline-none"
               >
                 <YearIcon
                   open={isOpen}
                   className="-rotate-6 transition-transform duration-200 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:-rotate-12 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:group-focus-visible:-rotate-12 motion-reduce:rotate-0 motion-reduce:transition-none"
                 />
-                <span className="relative isolate -rotate-2 px-2.5 py-1 font-serif text-xl italic leading-none text-foreground transition-transform duration-200 motion-safe:group-hover:rotate-0 motion-safe:group-focus-visible:rotate-0 motion-reduce:rotate-0 motion-reduce:transition-none">
+                <span className="text-foreground relative isolate -rotate-2 px-2.5 py-1 font-serif text-xl leading-none italic transition-transform duration-200 motion-safe:group-hover:rotate-0 motion-safe:group-focus-visible:rotate-0 motion-reduce:rotate-0 motion-reduce:transition-none">
                   <span
                     aria-hidden="true"
-                    className="absolute inset-0 -z-10 bg-muted/70"
+                    className="bg-muted/70 absolute inset-0 -z-10"
                     style={{ clipPath: PAPER_EDGE }}
                   />
                   <span
@@ -671,11 +684,11 @@ export function ProjectExplorer({
         <div
           ref={previewRef}
           aria-hidden="true"
-          className="pointer-events-none fixed left-0 top-0 z-50 w-[300px] drop-shadow-[2px_4px_6px_var(--border)] will-change-transform"
+          className="pointer-events-none fixed top-0 left-0 z-50 w-[300px] drop-shadow-[2px_4px_6px_var(--border)] will-change-transform"
         >
           <div
             className={cn(
-              "relative isolate bg-card p-3 text-card-foreground transition-[opacity,transform] duration-180 ease-[cubic-bezier(0.22,1,0.36,1)]",
+              "bg-card text-card-foreground relative isolate p-3 transition-[opacity,transform] duration-180 ease-[cubic-bezier(0.22,1,0.36,1)]",
               previewVisible
                 ? "scale-100 rotate-[1.5deg] opacity-100"
                 : "scale-[0.92] -rotate-2 opacity-0",
@@ -687,7 +700,7 @@ export function ProjectExplorer({
               className="pointer-events-none absolute inset-0 -z-10 opacity-[0.08]"
               style={PAPER_TEXTURE}
             />
-            <div className="relative overflow-hidden bg-muted/40">
+            <div className="bg-muted/40 relative overflow-hidden">
               {hasImage ? (
                 <Image
                   src={previewItem.image!}
@@ -698,8 +711,11 @@ export function ProjectExplorer({
                   className="aspect-video w-full object-cover saturate-[0.7]"
                 />
               ) : (
-                <div className="flex aspect-video w-full items-center justify-center text-muted-foreground">
-                  <ImageIcon aria-hidden="true" className="size-8 stroke-[1.25]" />
+                <div className="text-muted-foreground flex aspect-video w-full items-center justify-center">
+                  <ImageIcon
+                    aria-hidden="true"
+                    className="size-8 stroke-[1.25]"
+                  />
                 </div>
               )}
               <div
@@ -709,10 +725,10 @@ export function ProjectExplorer({
               />
             </div>
             <div className="flex items-start gap-3 pt-2">
-              <div className="line-clamp-2 min-w-0 flex-1 font-serif text-lg italic leading-5">
+              <div className="line-clamp-2 min-w-0 flex-1 font-serif text-lg leading-5 italic">
                 {previewItem.title}
               </div>
-              <span className="shrink-0 pt-1 font-mono text-[10px] text-muted-foreground">
+              <span className="text-muted-foreground shrink-0 pt-1 font-mono text-[10px]">
                 {previewItem.year}
               </span>
             </div>

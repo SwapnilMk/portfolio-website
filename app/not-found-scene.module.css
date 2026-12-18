@@ -15,9 +15,17 @@
 }
 
 :global(.dark) .scene {
-  --not-found-drawing-paper: color-mix(in oklch, var(--foreground) 84%, var(--background));
+  --not-found-drawing-paper: color-mix(
+    in oklch,
+    var(--foreground) 84%,
+    var(--background)
+  );
   --not-found-ink: var(--background);
-  --not-found-line: color-mix(in oklch, var(--foreground) 72%, var(--background));
+  --not-found-line: color-mix(
+    in oklch,
+    var(--foreground) 72%,
+    var(--background)
+  );
   --not-found-scarf: color-mix(in oklch, var(--success) 55%, var(--background));
   --not-found-route: color-mix(in oklch, var(--success) 75%, var(--background));
 }
@@ -182,7 +190,8 @@
   aspect-ratio: 150 / 80;
 }
 
-.scene[data-scene-motion="active"] :is(.travellerLayer, .question, .foxBreath, .sleep) {
+.scene[data-scene-motion="active"]
+  :is(.travellerLayer, .question, .foxBreath, .sleep) {
   animation-play-state: running;
 }
 
@@ -191,46 +200,117 @@
 }
 
 @keyframes hikerSway {
-  0%, 100% { transform: rotate(0deg); }
-  35% { transform: rotate(-1deg); }
-  70% { transform: rotate(1deg); }
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(-1deg);
+  }
+  70% {
+    transform: rotate(1deg);
+  }
 }
 
 @keyframes questionFloat {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-4px) rotate(4deg); }
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(4deg);
+  }
 }
 
 @keyframes foxBreathing {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.006, 1.016); }
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.006, 1.016);
+  }
 }
 
 @keyframes sleepingLetters {
-  0%, 100% { transform: translateY(0) rotate(-23deg); opacity: 0.6; }
-  50% { transform: translateY(-5px) rotate(-23deg); opacity: 1; }
+  0%,
+  100% {
+    transform: translateY(0) rotate(-23deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-5px) rotate(-23deg);
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .travellerLayer, .question, .foxBreath, .sleep { animation: none; }
+  .travellerLayer,
+  .question,
+  .foxBreath,
+  .sleep {
+    animation: none;
+  }
 }
 
 @media (max-width: 767px) {
-  .scene { --header-clearance: 3.75rem; }
-  .traveller { top: calc(2% + 33px + var(--header-clearance)); left: calc(60px - 0.5rem); width: calc(122px * var(--illustration-scale)); }
-  .snail { top: calc(11% + var(--header-clearance)); right: 5%; width: calc(125px * var(--illustration-scale)); }
-  .tree { display: none; }
-  .moleGroup { bottom: calc(5% + 4.5rem); left: 0; width: calc(175px * var(--illustration-scale)); }
-  .foxGroup { right: -1rem; width: calc(220px * var(--illustration-scale)); }
-  .grassTop { top: calc(3% + var(--header-clearance)); left: 60%; width: calc(65px * var(--illustration-scale)); }
-  .grassBottom { display: none; }
-  .annotation { font-size: 22px; top: -0.25rem; }
-  .annotation svg { width: 1.75rem; margin-top: 0; }
+  .scene {
+    --header-clearance: 3.75rem;
+  }
+  .traveller {
+    top: calc(2% + 33px + var(--header-clearance));
+    left: calc(60px - 0.5rem);
+    width: calc(122px * var(--illustration-scale));
+  }
+  .snail {
+    top: calc(11% + var(--header-clearance));
+    right: 5%;
+    width: calc(125px * var(--illustration-scale));
+  }
+  .tree {
+    display: none;
+  }
+  .moleGroup {
+    bottom: calc(5% + 4.5rem);
+    left: 0;
+    width: calc(175px * var(--illustration-scale));
+  }
+  .foxGroup {
+    right: -1rem;
+    width: calc(220px * var(--illustration-scale));
+  }
+  .grassTop {
+    top: calc(3% + var(--header-clearance));
+    left: 60%;
+    width: calc(65px * var(--illustration-scale));
+  }
+  .grassBottom {
+    display: none;
+  }
+  .annotation {
+    font-size: 22px;
+    top: -0.25rem;
+  }
+  .annotation svg {
+    width: 1.75rem;
+    margin-top: 0;
+  }
 }
 
 @media (max-width: 359px) {
-  .traveller { top: calc(2% + 29px + var(--header-clearance)); left: calc(52px - 0.5rem); width: calc(106px * var(--illustration-scale)); }
-  .snail { right: 2%; width: calc(105px * var(--illustration-scale)); }
-  .moleGroup { width: calc(145px * var(--illustration-scale)); }
-  .foxGroup { width: calc(180px * var(--illustration-scale)); }
+  .traveller {
+    top: calc(2% + 29px + var(--header-clearance));
+    left: calc(52px - 0.5rem);
+    width: calc(106px * var(--illustration-scale));
+  }
+  .snail {
+    right: 2%;
+    width: calc(105px * var(--illustration-scale));
+  }
+  .moleGroup {
+    width: calc(145px * var(--illustration-scale));
+  }
+  .foxGroup {
+    width: calc(180px * var(--illustration-scale));
+  }
 }

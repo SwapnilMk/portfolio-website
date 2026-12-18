@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Globe } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Globe } from "lucide-react";
+import { useMemo, useState } from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
 
 /**
@@ -24,13 +24,7 @@ export type WorldPoint = {
   countryCode?: string;
 };
 
-const DEFAULT_COLORS = [
-  "#22c55e",
-  "#84cc16",
-  "#eab308",
-  "#f97316",
-  "#ef4444",
-];
+const DEFAULT_COLORS = ["#22c55e", "#84cc16", "#eab308", "#f97316", "#ef4444"];
 
 // Natural Earth country geometry, sampled on a 120 × 60 equirectangular grid.
 // Keeping the land mask as ranges lets the map remain dependency-free while the
@@ -527,7 +521,7 @@ export function DottedWorldMap({
         ))}
       </svg>
       {showLegend ? (
-        <div className="flex items-center justify-end gap-1.5 text-[10px] text-muted-foreground">
+        <div className="text-muted-foreground flex items-center justify-end gap-1.5 text-[10px]">
           <span>{legendLabels?.low ?? "Less"}</span>
           {colorScale.map((color, index) => (
             <span
@@ -548,7 +542,9 @@ function CountryFlag({ code }: { code: string }) {
   const [failedCode, setFailedCode] = useState<string | null>(null);
 
   if (failedCode === code || !/^[A-Z]{2}$/.test(code)) {
-    return <Globe aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.8} />;
+    return (
+      <Globe aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.8} />
+    );
   }
 
   return (
@@ -627,7 +623,9 @@ function calculateHeatIntensity(
       const x = wrappedLngDistance * Math.cos((lat * Math.PI) / 180);
       const y = lat - point.lat;
       const radius = point.radius ?? 18;
-      return total + point.value * Math.exp(-(x * x + y * y) / (2 * radius * radius));
+      return (
+        total + point.value * Math.exp(-(x * x + y * y) / (2 * radius * radius))
+      );
     }, 0),
   );
 }

@@ -4,12 +4,7 @@ import { useEffect, useRef } from "react";
 
 type RgbTriplet = [number, number, number];
 
-const BAYER_4X4 = [
-  0, 8, 2, 10,
-  12, 4, 14, 6,
-  3, 11, 1, 9,
-  15, 7, 13, 5,
-];
+const BAYER_4X4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
 const BAYER_NORM = new Float32Array(BAYER_4X4.map((v) => (v + 0.5) / 16));
 const POW_135_LUT = new Float32Array(256);
@@ -202,9 +197,13 @@ export function HeroFluidDither({ className }: { className?: string }) {
 
       const t = time + TIME_SEED;
       const colSpan = Math.max(1, cols - 1);
-      const rawAppear = Math.max(0, Math.min(1, appearElapsed / APPEAR_DURATION));
+      const rawAppear = Math.max(
+        0,
+        Math.min(1, appearElapsed / APPEAR_DURATION),
+      );
       const fullyAppeared = rawAppear >= 1;
-      const appearEase = 1 - (1 - rawAppear) * (1 - rawAppear) * (1 - rawAppear);
+      const appearEase =
+        1 - (1 - rawAppear) * (1 - rawAppear) * (1 - rawAppear);
       const revealFloor = 0.14 + appearEase * 0.86;
       const revealTerm = revealFloor * 1.28;
 
@@ -271,8 +270,12 @@ export function HeroFluidDither({ className }: { className?: string }) {
           pointerBoost = influence * pointerStrength * 0.25;
         }
 
-        const clamped = edgeFrac < 0.14 ? 0.14 : edgeFrac > 0.94 ? 0.94 : edgeFrac;
-        const spike = Math.min(1, primarySpike * 0.85 + sharpSpike * 0.65 + pointerBoost);
+        const clamped =
+          edgeFrac < 0.14 ? 0.14 : edgeFrac > 0.94 ? 0.94 : edgeFrac;
+        const spike = Math.min(
+          1,
+          primarySpike * 0.85 + sharpSpike * 0.65 + pointerBoost,
+        );
         const edgeRow = clamped * rows;
         const scatterRows = 4.5 + spike * 5;
         const maxRow = Math.min(rows - 1, Math.ceil(edgeRow + scatterRows));
@@ -348,7 +351,11 @@ export function HeroFluidDither({ className }: { className?: string }) {
           const bb = broadGrid[bRow0 + bIx + 1];
           const bc = broadGrid[bRow1 + bIx];
           const bd = broadGrid[bRow1 + bIx + 1];
-          const voidBroad = ba + (bb - ba) * bFx + (bc - ba) * bFy + (ba - bb - bc + bd) * bFx * bFy;
+          const voidBroad =
+            ba +
+            (bb - ba) * bFx +
+            (bc - ba) * bFy +
+            (ba - bb - bc + bd) * bFx * bFy;
 
           const fIx = colFineIx[c];
           const fFx = colFineFx[c];
@@ -356,7 +363,11 @@ export function HeroFluidDither({ className }: { className?: string }) {
           const fb = fineGrid[fRow0 + fIx + 1];
           const fc = fineGrid[fRow1 + fIx];
           const fd = fineGrid[fRow1 + fIx + 1];
-          const voidFine = fa + (fb - fa) * fFx + (fc - fa) * fFy + (fa - fb - fc + fd) * fFx * fFy;
+          const voidFine =
+            fa +
+            (fb - fa) * fFx +
+            (fc - fa) * fFy +
+            (fa - fb - fc + fd) * fFx * fFy;
 
           const pocket = voidBroad * 0.66 + voidFine * 0.34;
 
@@ -365,7 +376,8 @@ export function HeroFluidDither({ className }: { className?: string }) {
             const xPx = colXPx[c];
             if (xPx < 94) {
               const logoDx = (xPx - 46) * (1 / 38);
-              const logoDistSq = logoDx * logoDx + logoDySq + (voidFine - 0.5) * 0.28;
+              const logoDistSq =
+                logoDx * logoDx + logoDySq + (voidFine - 0.5) * 0.28;
               if (logoDistSq < 1.35) {
                 const remain = 1 - logoDistSq * (1 / 1.35);
                 if (remain > 0) {
@@ -395,7 +407,8 @@ export function HeroFluidDither({ className }: { className?: string }) {
               colValley[c] * 0.14;
             const spaceCut = pocket < 0.42 ? (0.42 - pocket) * 2.05 : 0;
             const roughGrain = (voidFine - 0.5) * 0.36;
-            let rawDensity = bodyDensity + topAnchor + roughGrain - spaceCut - logoCut;
+            let rawDensity =
+              bodyDensity + topAnchor + roughGrain - spaceCut - logoCut;
             if (rawDensity < 0) rawDensity = 0;
             else if (rawDensity > 0.95) rawDensity = 0.95;
             lit = rawDensity * appearMask > bayer;
@@ -415,10 +428,12 @@ export function HeroFluidDither({ className }: { className?: string }) {
           if (!lit) continue;
 
           const bayerColor = BAYER_NORM[bayerColorRow + ((c + 1) & 3)];
-          const accentBase = spikeStrength > 0.36 ? (spikeStrength - 0.36) * 1.45 : 0;
+          const accentBase =
+            spikeStrength > 0.36 ? (spikeStrength - 0.36) * 1.45 : 0;
           const accentChance =
-            (accentBase > 0 ? accentBase * POW_135_LUT[(progress * 255) | 0] : 0) +
-            (distBelow > 0 && spikeStrength > 0.48 ? 0.32 : 0);
+            (accentBase > 0
+              ? accentBase * POW_135_LUT[(progress * 255) | 0]
+              : 0) + (distBelow > 0 && spikeStrength > 0.48 ? 0.32 : 0);
 
           let packedColor: number;
           if (accentChance > bayerColor) {
@@ -471,7 +486,9 @@ export function HeroFluidDither({ className }: { className?: string }) {
         return;
       }
 
-      const dt = lastTimestamp ? Math.min(0.1, (timestamp - lastTimestamp) / 1000) : 0;
+      const dt = lastTimestamp
+        ? Math.min(0.1, (timestamp - lastTimestamp) / 1000)
+        : 0;
       lastTimestamp = timestamp;
       elapsed += dt;
       if (appearElapsed < APPEAR_DURATION) {
@@ -505,7 +522,12 @@ export function HeroFluidDither({ className }: { className?: string }) {
       if (!hovering && !appearing) {
         ambientTimer = window.setTimeout(() => {
           ambientTimer = 0;
-          if (visible && !document.hidden && !reducedMotion.matches && !frameId) {
+          if (
+            visible &&
+            !document.hidden &&
+            !reducedMotion.matches &&
+            !frameId
+          ) {
             frameId = window.requestAnimationFrame(tick);
           }
         }, minInterval);
@@ -560,7 +582,10 @@ export function HeroFluidDither({ className }: { className?: string }) {
         canvasCssWidth = rect.width;
       }
       if (canvasCssWidth <= 0) return;
-      pointerX = Math.max(0, Math.min(1, (event.clientX - canvasCssLeft) / canvasCssWidth));
+      pointerX = Math.max(
+        0,
+        Math.min(1, (event.clientX - canvasCssLeft) / canvasCssWidth),
+      );
       wakeForHover();
     };
 
@@ -632,11 +657,5 @@ export function HeroFluidDither({ className }: { className?: string }) {
     };
   }, []);
 
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className={className}
-    />
-  );
+  return <canvas ref={canvasRef} aria-hidden="true" className={className} />;
 }

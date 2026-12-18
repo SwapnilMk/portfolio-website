@@ -78,13 +78,7 @@ export interface SiteMetaConfig {
   sitemap: Array<{
     url: string;
     changeFrequency:
-      | "always"
-      | "hourly"
-      | "daily"
-      | "weekly"
-      | "monthly"
-      | "yearly"
-      | "never";
+      "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
     priority: number;
   }>;
 }
@@ -136,7 +130,10 @@ export interface TrazoColophonConfig {
   href: string;
 }
 
-export type AboutGreetings = Record<"morning" | "afternoon" | "evening", string>;
+export type AboutGreetings = Record<
+  "morning" | "afternoon" | "evening",
+  string
+>;
 
 export interface AboutItem {
   id: string;
@@ -145,11 +142,7 @@ export interface AboutItem {
   body: string;
 }
 
-export type SkillCategory =
-  | "language"
-  | "frontend"
-  | "backend"
-  | "workflow-ai";
+export type SkillCategory = "language" | "frontend" | "backend" | "workflow-ai";
 
 export interface SkillCategoryConfig {
   id: SkillCategory;
@@ -589,5 +582,3 @@ export interface PortfolioConfig {
   };
   contact: ContactConfig;
 }
-
-

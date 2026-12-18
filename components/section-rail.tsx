@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { LazyMotion, m, useSpring } from "motion/react";
+import Link from "next/link";
 import {
   useEffect,
   useMemo,
@@ -90,7 +90,7 @@ function RailDash({
           : "motion-safe:group-hover/rail-mark:scale-x-125",
         isActive
           ? "bg-foreground"
-          : "bg-muted-foreground/40 group-hover/rail-mark:bg-muted-foreground"
+          : "bg-muted-foreground/40 group-hover/rail-mark:bg-muted-foreground",
       )}
       style={{ scaleX }}
     />
@@ -122,12 +122,12 @@ function SectionRailInner({
   const reducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
     getReducedMotionSnapshot,
-    getReducedMotionServerSnapshot
+    getReducedMotionServerSnapshot,
   );
 
   const scrollIds = useMemo(
     () => items.filter((item) => !item.href).map((item) => item.id),
-    [items]
+    [items],
   );
 
   useEffect(() => {
@@ -175,7 +175,7 @@ function SectionRailInner({
         root: scrollRoot,
         rootMargin: "-25% 0px -45% 0px",
         threshold: 0,
-      }
+      },
     );
 
     for (const id of scrollIds) {
@@ -186,7 +186,9 @@ function SectionRailInner({
     // The last section can be too short to cross the center band at max scroll.
     const onScroll = () => {
       const remaining = scrollRoot
-        ? scrollRoot.scrollHeight - scrollRoot.scrollTop - scrollRoot.clientHeight
+        ? scrollRoot.scrollHeight -
+          scrollRoot.scrollTop -
+          scrollRoot.clientHeight
         : document.documentElement.scrollHeight -
           window.scrollY -
           window.innerHeight;
@@ -235,12 +237,12 @@ function SectionRailInner({
           className={cn(
             "top-1/2 left-0 z-30 -translate-y-1/2 flex-col items-start gap-2",
             variant === "contained" ? "absolute flex" : "fixed hidden lg:flex",
-            className
+            className,
           )}
         >
           <div
             aria-hidden
-            className="absolute inset-y-1 left-0 border-l border-dashed border-border/60"
+            className="border-border/60 absolute inset-y-1 left-0 border-l border-dashed"
           />
           {items.map((item, index) => {
             const isActive = active === item.id;
@@ -251,7 +253,7 @@ function SectionRailInner({
             // the visible gap is unchanged) is what you actually click.
             const rowClass = cn(
               "group/rail-mark -my-1.5 flex w-14 cursor-pointer items-center py-1.5",
-              "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
             );
             return (
               <Tooltip key={item.id}>
@@ -292,23 +294,23 @@ function SectionRailInner({
                   style={{ animation: "none" }}
                   className={cn(
                     item.card &&
-                      "block w-60 rounded-xl bg-card p-3 text-card-foreground ring-1 ring-inset ring-foreground/10"
+                      "bg-card text-card-foreground ring-foreground/10 block w-60 rounded-xl p-3 ring-1 ring-inset",
                   )}
                 >
                   {item.card ? (
                     <div className="text-left">
                       <div className="flex items-center gap-1">
                         {item.card.icon ? (
-                          <span className="flex size-7 shrink-0 items-center justify-center rounded-sm bg-background text-muted-foreground ring-1 ring-inset ring-muted-foreground/10">
+                          <span className="bg-background text-muted-foreground ring-muted-foreground/10 flex size-7 shrink-0 items-center justify-center rounded-sm ring-1 ring-inset">
                             {item.card.icon}
                           </span>
                         ) : null}
-                        <p className="text-sm font-medium leading-snug">
+                        <p className="text-sm leading-snug font-medium">
                           {item.card.title}
                         </p>
                       </div>
                       {item.card.description ? (
-                        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                        <p className="text-muted-foreground mt-2 line-clamp-3 text-sm leading-relaxed">
                           {item.card.description}
                         </p>
                       ) : null}
@@ -330,7 +332,7 @@ export function SectionRail(props: SectionRailProps) {
   const isLg = useSyncExternalStore(
     subscribeLg,
     getLgSnapshot,
-    getLgServerSnapshot
+    getLgServerSnapshot,
   );
 
   // The viewport rail is display:none below lg; skip mounting its springs,

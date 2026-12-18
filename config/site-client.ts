@@ -24,7 +24,8 @@ export const personalClientConfig: PersonalInfo = {
 
 export const bannerClientConfig: PortfolioConfig["banner"] = {
   imageSrc: "/images/profile-banner-cutout.webp",
-  imageAlt: "Paper cutouts of a keyboard, notebook, paper plane, and coffee cup",
+  imageAlt:
+    "Paper cutouts of a keyboard, notebook, paper plane, and coffee cup",
   openSourceUrl: "https://github.com/SwapnilMk",
   openSourceTooltip: "Visit my GitHub profile",
   themeToggleLabel: "Toggle theme",

@@ -5,11 +5,11 @@
 
 import { experienceConfig } from "@/config/experience";
 import { projectsConfig } from "@/config/projects";
-import type { Project } from "@/config/types";
-import { skillsConfig, skillsSectionConfig } from "@/config/skills";
 import { siteConfig } from "@/config/site";
 import { siteUrl } from "@/config/site-client";
+import { skillsConfig, skillsSectionConfig } from "@/config/skills";
 import { socialsConfig } from "@/config/socials";
+import type { Project } from "@/config/types";
 
 function dedash(input: string): string {
   return input.replace(/\u2014/g, "-").replace(/\u2013/g, "-");
@@ -55,7 +55,8 @@ function contactLines(): string[] {
 
 function projectIndexLines(): string[] {
   return enabledProjects().map(
-    (p) => `- [${oneLine(p.title)}](${projectUrl(p)}): ${oneLine(p.description)}`,
+    (p) =>
+      `- [${oneLine(p.title)}](${projectUrl(p)}): ${oneLine(p.description)}`,
   );
 }
 
@@ -173,5 +174,8 @@ export async function buildLlmsFullTxt(): Promise<string> {
 
   sections.push("", "## Contact", "", ...contactLines(), "");
 
-  return `${sections.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd()}\n`;
+  return `${sections
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trimEnd()}\n`;
 }

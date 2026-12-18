@@ -1,10 +1,10 @@
 "use client";
 
+import { PaperCutIcon } from "@/components/showcase/component-icons";
+import { AccordionSection } from "@/components/ui/accordion-section";
 import { siteConfig } from "@/config/site";
 import type { WorkflowIcon } from "@/config/types";
-import { PaperCutIcon } from "@/components/showcase/component-icons";
 import { Signature } from "./signature";
-import { AccordionSection } from "@/components/ui/accordion-section";
 
 const workIcons: Record<WorkflowIcon, React.ReactElement> = {
   scope: (
@@ -41,7 +41,11 @@ const workIcons: Record<WorkflowIcon, React.ReactElement> = {
       silhouette="M52 10 12 28l17 6 5 15 8-12Z"
     >
       <path d="M52 10 29 34" />
-      <path d="M29 34l5 15 8-12Z" fill="var(--cutout-accent)" strokeWidth="1.5" />
+      <path
+        d="M29 34l5 15 8-12Z"
+        fill="var(--cutout-accent)"
+        strokeWidth="1.5"
+      />
     </PaperCutIcon>
   ),
 };
@@ -49,8 +53,8 @@ const workIcons: Record<WorkflowIcon, React.ReactElement> = {
 export function HowIWork() {
   return (
     <AccordionSection title={siteConfig.workflow.title}>
-      <div className="px-6 flex flex-col gap-4">
-        <ul className="space-y-2.5 text-sm text-muted-foreground">
+      <div className="flex flex-col gap-4 px-6">
+        <ul className="text-muted-foreground space-y-2.5 text-sm">
           {siteConfig.workflow.items.map((item) => (
             <li key={item.label} className="flex items-start gap-3">
               {item.icon && (
@@ -59,7 +63,7 @@ export function HowIWork() {
                 </span>
               )}
               <span>
-                <span className="font-medium text-foreground font-sans">
+                <span className="text-foreground font-sans font-medium">
                   {item.label}:
                 </span>{" "}
                 {item.description}

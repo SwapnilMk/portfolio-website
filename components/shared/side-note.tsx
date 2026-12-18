@@ -1,6 +1,6 @@
 import { handwriting } from "@/lib/fonts";
-import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
+import type { ComponentProps } from "react";
 import styles from "./side-note.module.css";
 
 export interface SideNoteProps extends ComponentProps<"aside"> {

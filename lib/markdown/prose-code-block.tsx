@@ -1,14 +1,14 @@
 "use client";
 
-import { useCallback, useRef, useState, type ReactNode } from "react";
-import { trackEvent } from "@/lib/analytics";
-import { playCopySound } from "@/lib/copy-sound";
+import { CopyStatusIcon } from "@/components/showcase/copy-status-icon";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { CopyStatusIcon } from "@/components/showcase/copy-status-icon";
+import { trackEvent } from "@/lib/analytics";
+import { playCopySound } from "@/lib/copy-sound";
+import { useCallback, useRef, useState, type ReactNode } from "react";
 
 /**
  * Wraps a markdown-rendered <pre> with a copy button. The <pre> arrives via
@@ -30,7 +30,10 @@ export function ProseCodeBlock({ children }: { children: ReactNode }) {
         playCopySound();
         setCopied(true);
         trackEvent("prose_code_copied", {
-          page_path: typeof window !== "undefined" ? window.location.pathname : undefined,
+          page_path:
+            typeof window !== "undefined"
+              ? window.location.pathname
+              : undefined,
         });
         window.clearTimeout(resetRef.current);
         resetRef.current = window.setTimeout(() => setCopied(false), 2000);
@@ -41,11 +44,11 @@ export function ProseCodeBlock({ children }: { children: ReactNode }) {
   return (
     <div
       ref={wrapperRef}
-      className="relative my-5 rounded-lg border bg-muted/10 p-0.5 group/prose-code"
+      className="bg-muted/10 group/prose-code relative my-5 rounded-lg border p-0.5"
     >
-      <div className="relative overflow-hidden border rounded-lg [&_pre]:no-scrollbar [&_pre]:[scrollbar-width:none] [&_pre::-webkit-scrollbar]:hidden">
+      <div className="[&_pre]:no-scrollbar relative overflow-hidden rounded-lg border [&_pre]:[scrollbar-width:none] [&_pre::-webkit-scrollbar]:hidden">
         <div className="blueprint-bg pointer-events-none absolute inset-0 opacity-40" />
-        <div className="pointer-events-none absolute inset-0 rounded-md ring-1 ring-inset ring-muted-foreground/5" />
+        <div className="ring-muted-foreground/5 pointer-events-none absolute inset-0 rounded-md ring-1 ring-inset" />
         <div className="relative min-w-0">
           {children}
           <Tooltip>
@@ -54,7 +57,7 @@ export function ProseCodeBlock({ children }: { children: ReactNode }) {
                 type="button"
                 onClick={handleCopy}
                 aria-label="Copy code"
-                className="absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-sm text-muted-foreground opacity-0 group-hover/prose-code:opacity-100 transition-opacity hover:bg-muted/40 hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                className="text-muted-foreground hover:bg-muted/40 hover:text-foreground focus-visible:ring-ring absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-sm opacity-0 transition-opacity group-hover/prose-code:opacity-100 focus-visible:opacity-100 focus-visible:ring-1 focus-visible:outline-none"
               >
                 <CopyStatusIcon status={copied ? "copied" : "idle"} />
               </button>

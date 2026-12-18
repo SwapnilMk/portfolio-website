@@ -1,5 +1,8 @@
 "use client";
 
+import type { BookshelfProps } from "@/components/ui/bookshelf";
+import styles from "@/components/ui/bookshelf.module.css";
+import { cn } from "@/lib/utils";
 import {
   useEffect,
   useRef,
@@ -7,9 +10,6 @@ import {
   type ComponentType,
   type CSSProperties,
 } from "react";
-import type { BookshelfProps } from "@/components/ui/bookshelf";
-import { cn } from "@/lib/utils";
-import styles from "@/components/ui/bookshelf.module.css";
 
 /* Renders the identical static SSR shelf markup so above-the-fold page loads
    do not download or hydrate motion/react's domMax layout engine. Once the
@@ -78,7 +78,7 @@ export function BookshelfLazy(props: BookshelfProps) {
         aria-label={label}
         className={cn(styles.shelf, className)}
       >
-        <p className="px-6 py-16 text-sm text-muted-foreground">
+        <p className="text-muted-foreground px-6 py-16 text-sm">
           {emptyMessage}
         </p>
       </div>

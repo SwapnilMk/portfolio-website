@@ -11,6 +11,7 @@ import {
 } from "react";
 import { SiReact } from "react-icons/si";
 
+import { CopyStatusIcon } from "@/components/showcase/copy-status-icon";
 import {
   highlightCode as tokenizeCode,
   type CodeLanguage,
@@ -24,7 +25,6 @@ import {
 import { trackEvent } from "@/lib/analytics";
 import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
-import { CopyStatusIcon } from "@/components/showcase/copy-status-icon";
 import styles from "./source-code-block.module.css";
 
 export type SourceCodeFile = {
@@ -87,7 +87,9 @@ const TOKEN_CLASS: Partial<Record<TokenType, string>> = {
 const sourcePromiseCache = new Map<string, Promise<Map<string, string>>>();
 const sourceResolvedCache = new Map<string, Map<string, string>>();
 
-function fetchRegistrySources(componentId: string): Promise<Map<string, string>> {
+function fetchRegistrySources(
+  componentId: string,
+): Promise<Map<string, string>> {
   const existing = sourcePromiseCache.get(componentId);
   if (existing) return existing;
 
@@ -140,10 +142,7 @@ function ReactFileIcon({ filePath }: { filePath: string }) {
   if (!isReactFile(filePath)) return null;
 
   return (
-    <SiReact
-      aria-hidden="true"
-      className="size-3 shrink-0 text-[#61dafb]"
-    />
+    <SiReact aria-hidden="true" className="size-3 shrink-0 text-[#61dafb]" />
   );
 }
 
@@ -186,7 +185,7 @@ function SourceFileTabs({
   if (files.length <= 1) return null;
 
   return (
-    <div className="flex w-fit flex-wrap items-center gap-1 rounded-t-lg border bg-background">
+    <div className="bg-background flex w-fit flex-wrap items-center gap-1 rounded-t-lg border">
       {files.map((file, index) => (
         <button
           key={file.path}
@@ -194,7 +193,7 @@ function SourceFileTabs({
           onClick={() => onSelect(index)}
           aria-pressed={index === activeIndex}
           className={cn(
-            "relative flex items-center gap-1.5 rounded-t-lg px-2 py-1 text-[10px] tracking-wider micro-transition",
+            "micro-transition relative flex items-center gap-1.5 rounded-t-lg px-2 py-1 text-[10px] tracking-wider",
             index === activeIndex
               ? "bg-background text-foreground"
               : "text-muted-foreground hover:text-foreground",
@@ -238,12 +237,12 @@ function SourceCodeViewport({
   }
   if (loadError) {
     return (
-      <div className="flex items-center justify-between gap-3 py-4 text-xs text-muted-foreground">
+      <div className="text-muted-foreground flex items-center justify-between gap-3 py-4 text-xs">
         <span>Could not load full source.</span>
         <button
           type="button"
           onClick={onRetry}
-          className="rounded-sm border px-2 py-1 text-foreground transition-colors hover:bg-muted/40"
+          className="text-foreground hover:bg-muted/40 rounded-sm border px-2 py-1 transition-colors"
         >
           Retry
         </button>
@@ -251,7 +250,7 @@ function SourceCodeViewport({
     );
   }
   return (
-    <p className="py-4 text-xs text-muted-foreground">
+    <p className="text-muted-foreground py-4 text-xs">
       {loading ? "Loading source..." : "Preparing source..."}
     </p>
   );
@@ -424,19 +423,19 @@ export function SourceCodeBlock({
 
       <div
         className={cn(
-          "relative border p-0.5 bg-muted/30",
+          "bg-muted/30 relative border p-0.5",
           files.length > 1
-            ? "rounded-tl-none rounded-b-lg rounded-r-lg"
+            ? "rounded-tl-none rounded-r-lg rounded-b-lg"
             : "rounded-lg",
         )}
       >
-        <div className="relative overflow-hidden rounded-md border bg-muted/30">
-          <div className="relative flex items-center gap-3 px-3 py-2 sm:px-4 mb-1">
-            <span className="flex min-w-0 flex-1 items-center gap-2 font-mono text-[11px] text-muted-foreground">
+        <div className="bg-muted/30 relative overflow-hidden rounded-md border">
+          <div className="relative mb-1 flex items-center gap-3 px-3 py-2 sm:px-4">
+            <span className="text-muted-foreground flex min-w-0 flex-1 items-center gap-2 font-mono text-[11px]">
               <ReactFileIcon filePath={active.path} />
               <span className="truncate">{active.path}</span>
             </span>
-            <span className="shrink-0 text-[8px] text-muted-foreground/60">
+            <span className="text-muted-foreground/60 shrink-0 text-[8px]">
               {lineCount} lines
             </span>
             <Tooltip>
@@ -445,7 +444,7 @@ export function SourceCodeBlock({
                   type="button"
                   onClick={handleCopy}
                   aria-label="Copy file to clipboard"
-                  className="flex size-7 shrink-0 items-center justify-center rounded-sm text-muted-foreground micro-transition hover:bg-muted/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                  className="text-muted-foreground micro-transition hover:bg-muted/40 hover:text-foreground focus-visible:ring-ring flex size-7 shrink-0 items-center justify-center rounded-sm focus-visible:ring-1 focus-visible:outline-none"
                 >
                   <CopyStatusIcon status={status} />
                 </button>
@@ -456,11 +455,11 @@ export function SourceCodeBlock({
             </Tooltip>
           </div>
 
-          <div className="relative rounded-t-lg bg-background">
+          <div className="bg-background relative rounded-t-lg">
             <div
               id={regionId}
               className={cn(
-                "no-scrollbar overflow-x-auto px-3 pb-3 pt-2 font-mono text-[12.5px] leading-relaxed sm:px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+                "no-scrollbar [scrollbar-width:none] overflow-x-auto px-3 pt-2 pb-3 font-mono text-[12.5px] leading-relaxed sm:px-4 [&::-webkit-scrollbar]:hidden",
                 isLong && !expanded && "max-h-72 overflow-y-hidden",
                 isLong && expanded && "max-h-[36rem] overflow-y-auto",
               )}
@@ -479,24 +478,24 @@ export function SourceCodeBlock({
               <>
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-linear-to-t from-background via-background/85 to-transparent"
+                  className="from-background via-background/85 pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-linear-to-t to-transparent"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-16 backdrop-blur-[2px] [mask-image:linear-gradient(to_top,black,transparent)]"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-16 [mask-image:linear-gradient(to_top,black,transparent)] backdrop-blur-[2px]"
                 />
               </>
             )}
           </div>
 
           {isLong && (
-            <div className="relative flex justify-center border-dashed bg-background">
+            <div className="bg-background relative flex justify-center border-dashed">
               <button
                 type="button"
                 onClick={toggle}
                 aria-expanded={expanded}
                 aria-controls={regionId}
-                className="flex items-center gap-1.5 px-3 py-2 text-[10px] tracking-wider text-muted-foreground micro-transition hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                className="text-muted-foreground micro-transition hover:text-foreground focus-visible:ring-ring flex items-center gap-1.5 px-3 py-2 text-[10px] tracking-wider focus-visible:ring-1 focus-visible:outline-none"
               >
                 {expanded ? "Show less" : "Show all"}
                 <ChevronDown

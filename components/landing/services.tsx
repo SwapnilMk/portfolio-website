@@ -12,11 +12,9 @@ export function Services() {
       transition={{ duration: 0.5 }}
       className="no-js-visible border-t border-dashed pt-6"
     >
-      <h2 className="section-heading mb-3">
-        {siteConfig.services.title}
-      </h2>
+      <h2 className="section-heading mb-3">{siteConfig.services.title}</h2>
       <div className="px-6">
-        <ul className="list-disc list-inside space-y-1.5 text-sm text-muted-foreground">
+        <ul className="text-muted-foreground list-inside list-disc space-y-1.5 text-sm">
           {siteConfig.services.items.map((item) => (
             <li key={item}>{item}</li>
           ))}

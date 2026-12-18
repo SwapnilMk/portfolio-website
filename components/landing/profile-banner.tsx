@@ -34,7 +34,7 @@ export function ProfileBanner() {
 
   return (
     <div className="px-6 pt-16 sm:pt-18">
-      <div className="relative h-[160px] w-full overflow-hidden border border-border/70 bg-muted">
+      <div className="border-border/70 bg-muted relative h-[160px] w-full overflow-hidden border">
         {BANNER_IMAGES.map((src, idx) => (
           <Image
             key={src}
@@ -54,8 +54,10 @@ export function ProfileBanner() {
         <button
           type="button"
           onClick={() => setPaused((p) => !p)}
-          aria-label={paused ? "Resume banner rotation" : "Pause banner rotation"}
-          className="absolute bottom-3 right-3 z-10 flex size-8 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/60 text-white backdrop-blur-sm transition-transform hover:scale-105"
+          aria-label={
+            paused ? "Resume banner rotation" : "Pause banner rotation"
+          }
+          className="absolute right-3 bottom-3 z-10 flex size-8 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/60 text-white backdrop-blur-sm transition-transform hover:scale-105"
         >
           {paused ? (
             <Play className="size-3.5 translate-x-0.5 fill-current" />

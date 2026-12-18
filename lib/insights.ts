@@ -45,9 +45,7 @@ function buildFallbackInsights(): InsightReport {
   const points: InsightPoint[] = Array.from(
     { length: insightsConfig.days },
     (_, index) => {
-      const date = new Date(
-        end - (insightsConfig.days - 1 - index) * DAY_MS,
-      )
+      const date = new Date(end - (insightsConfig.days - 1 - index) * DAY_MS)
         .toISOString()
         .slice(0, 10);
       return {

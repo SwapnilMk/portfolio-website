@@ -69,7 +69,9 @@ export function OnekoCat() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (reduced) return;
 
     const s = stateRef.current;
@@ -218,12 +220,12 @@ export function OnekoCat() {
       }}
     >
       {sleeping && (
-        <span className="pointer-events-none absolute -top-4 left-6 font-mono text-[10px] font-medium text-muted-foreground animate-pulse">
+        <span className="text-muted-foreground pointer-events-none absolute -top-4 left-6 animate-pulse font-mono text-[10px] font-medium">
           zzz
         </span>
       )}
       {hovered && (
-        <span className="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border bg-popover px-1.5 py-0.5 font-mono text-[10px] text-popover-foreground shadow-sm">
+        <span className="bg-popover text-popover-foreground pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 rounded-md border px-1.5 py-0.5 font-mono text-[10px] whitespace-nowrap shadow-sm">
           {sleeping ? "Wake up!" : "Sleep"}
         </span>
       )}

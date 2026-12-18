@@ -85,8 +85,12 @@ function ItemTooltip({
       <TooltipTrigger asChild>{children}</TooltipTrigger>
       <TooltipContent side="top" sideOffset={8} className="max-w-56">
         <div className="space-y-0.5">
-          <p className="font-medium">{item.label ? `${item.label} · ${value}` : value}</p>
-          {item.tooltip ? <div className="text-muted-foreground">{item.tooltip}</div> : null}
+          <p className="font-medium">
+            {item.label ? `${item.label} · ${value}` : value}
+          </p>
+          {item.tooltip ? (
+            <div className="text-muted-foreground">{item.tooltip}</div>
+          ) : null}
         </div>
       </TooltipContent>
     </Tooltip>
@@ -115,24 +119,40 @@ function BarChart({
 
   const fillClassName =
     "transition-opacity group-hover:opacity-70 group-focus-visible:opacity-70";
-  const trackClassName = "overflow-hidden ring-1 ring-inset ring-border/70 rounded-lg";
+  const trackClassName =
+    "overflow-hidden ring-1 ring-inset ring-border/70 rounded-lg";
 
   if (orientation === "horizontal") {
     return (
-      <section aria-label={ariaLabel} className={cn("w-full space-y-3", className)} role="list">
+      <section
+        aria-label={ariaLabel}
+        className={cn("w-full space-y-3", className)}
+        role="list"
+      >
         {items.map((item, index) => {
           const percentage = (clampValue(item.value, range) / range) * 100;
           const formatted = formatValue(item.value, range);
 
           return (
-            <ItemTooltip key={item.id} item={item} value={formatted} enabled={showTooltip}>
+            <ItemTooltip
+              key={item.id}
+              item={item}
+              value={formatted}
+              enabled={showTooltip}
+            >
               <div
                 role="listitem"
                 tabIndex={0}
-                aria-label={item.label ? `${item.label}, ${formatted}` : formatted}
-                className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5 outline-none focus-visible:ring-1 focus-visible:ring-ring sm:grid-cols-[minmax(6rem,0.5fr)_minmax(0,1fr)_3rem]"
+                aria-label={
+                  item.label ? `${item.label}, ${formatted}` : formatted
+                }
+                className="group focus-visible:ring-ring grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5 outline-none focus-visible:ring-1 sm:grid-cols-[minmax(6rem,0.5fr)_minmax(0,1fr)_3rem]"
               >
-                {item.label ? <p className="truncate text-sm leading-tight">{item.label}</p> : <span />}
+                {item.label ? (
+                  <p className="truncate text-sm leading-tight">{item.label}</p>
+                ) : (
+                  <span />
+                )}
                 {showValues ? (
                   <span className="col-start-2 row-start-1 text-right text-xs tabular-nums sm:col-start-3">
                     {formatted}
@@ -145,7 +165,10 @@ function BarChart({
                   aria-valuemax={range}
                   aria-valuetext={formatted}
                   aria-label={item.label || ariaLabel}
-                  className={cn("col-span-2 h-7 sm:col-span-1 sm:col-start-2 sm:row-start-1", trackClassName)}
+                  className={cn(
+                    "col-span-2 h-7 sm:col-span-1 sm:col-start-2 sm:row-start-1",
+                    trackClassName,
+                  )}
                 >
                   <motion.span
                     className={cn("block h-full", fillClassName)}
@@ -170,17 +193,25 @@ function BarChart({
 
   return (
     <section aria-label={ariaLabel} className={cn("w-full", className)}>
-      <div className={cn("grid min-w-0 gap-x-3", showScale ? "grid-cols-[2.5rem_minmax(0,1fr)]" : "grid-cols-1")}>
+      <div
+        className={cn(
+          "grid min-w-0 gap-x-3",
+          showScale ? "grid-cols-[2.5rem_minmax(0,1fr)]" : "grid-cols-1",
+        )}
+      >
         {showScale ? (
           <div
             aria-hidden="true"
-            className="relative mt-7 text-right font-mono text-[10px] tabular-nums text-muted-foreground"
+            className="text-muted-foreground relative mt-7 text-right font-mono text-[10px] tabular-nums"
             style={{ height }}
           >
             {SCALE_STEPS.map((step) => (
               <span
                 key={step}
-                className={cn("absolute right-0 leading-none", step === 0 ? "translate-y-1/2" : "-translate-y-1/2")}
+                className={cn(
+                  "absolute right-0 leading-none",
+                  step === 0 ? "translate-y-1/2" : "-translate-y-1/2",
+                )}
                 style={{ bottom: `${step}%` }}
               >
                 {formatValue((step / 100) * range, range)}
@@ -193,11 +224,15 @@ function BarChart({
             instead of fixed-width bars so it always fits its container. */}
         <div className="min-w-0 pt-7 pb-1">
           <div className="relative min-w-0">
-            <div aria-hidden="true" className="absolute inset-x-0 top-0" style={{ height }}>
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0"
+              style={{ height }}
+            >
               {SCALE_STEPS.filter((step) => step > 0).map((step) => (
                 <span
                   key={step}
-                  className="absolute inset-x-0  border-dashed border-border/80"
+                  className="border-border/80 absolute inset-x-0 border-dashed"
                   style={{ bottom: `${step}%` }}
                 />
               ))}
@@ -206,19 +241,29 @@ function BarChart({
             <div
               className="relative grid min-w-0 gap-x-1.5 sm:gap-x-3"
               role="list"
-              style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
+              style={{
+                gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))`,
+              }}
             >
               {items.map((item, index) => {
-                const percentage = (clampValue(item.value, range) / range) * 100;
+                const percentage =
+                  (clampValue(item.value, range) / range) * 100;
                 const formatted = formatValue(item.value, range);
 
                 return (
-                  <ItemTooltip key={item.id} item={item} value={formatted} enabled={showTooltip}>
+                  <ItemTooltip
+                    key={item.id}
+                    item={item}
+                    value={formatted}
+                    enabled={showTooltip}
+                  >
                     <div
                       role="listitem"
                       tabIndex={0}
-                      aria-label={item.label ? `${item.label}, ${formatted}` : formatted}
-                      className="group min-w-0 outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                      aria-label={
+                        item.label ? `${item.label}, ${formatted}` : formatted
+                      }
+                      className="group focus-visible:ring-ring min-w-0 outline-none focus-visible:ring-1"
                     >
                       <div className="relative" style={{ height }}>
                         {showValues ? (
@@ -236,10 +281,16 @@ function BarChart({
                           aria-valuemax={range}
                           aria-valuetext={formatted}
                           aria-label={item.label || ariaLabel}
-                          className={cn("absolute inset-x-px bottom-0 top-0 sm:inset-x-1.5", trackClassName)}
+                          className={cn(
+                            "absolute inset-x-px top-0 bottom-0 sm:inset-x-1.5",
+                            trackClassName,
+                          )}
                         >
                           <motion.span
-                            className={cn("absolute inset-x-0 bottom-0", fillClassName)}
+                            className={cn(
+                              "absolute inset-x-0 bottom-0",
+                              fillClassName,
+                            )}
                             style={fill}
                             initial={shouldAnimate ? { height: "0%" } : false}
                             whileInView={{ height: `${percentage}%` }}
@@ -270,11 +321,17 @@ function BarChart({
 }
 
 /** Bars filled with etched horizontal rules. */
-export function ProgressBars({ ariaLabel = "Progress bars", ...props }: ProgressBarsProps) {
+export function ProgressBars({
+  ariaLabel = "Progress bars",
+  ...props
+}: ProgressBarsProps) {
   return <BarChart {...props} fill={LINE_FILL} ariaLabel={ariaLabel} />;
 }
 
 /** The same bars filled with a matrix of dots instead of rules. */
-export function DotProgress({ ariaLabel = "Dot progress", ...props }: ProgressBarsProps) {
+export function DotProgress({
+  ariaLabel = "Dot progress",
+  ...props
+}: ProgressBarsProps) {
   return <BarChart {...props} fill={DOT_FILL} ariaLabel={ariaLabel} />;
 }

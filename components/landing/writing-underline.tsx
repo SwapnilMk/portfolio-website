@@ -12,10 +12,10 @@ export function WritingUnderline({
   delay = 0.5,
 }: WritingUnderlineProps) {
   return (
-    <span className="relative inline-block group">
+    <span className="group relative inline-block">
       {children}
       <svg
-        className="absolute -bottom-1 left-0 w-full h-[6px]"
+        className="absolute -bottom-1 left-0 h-[6px] w-full"
         viewBox="0 0 200 6"
         preserveAspectRatio="none"
       >

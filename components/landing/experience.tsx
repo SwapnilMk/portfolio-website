@@ -15,7 +15,7 @@ export function Experience() {
   return (
     <section className="border-t border-dashed pt-6">
       <h2 className="section-heading mb-3">{experienceSectionConfig.title}</h2>
-      <div className="px-6 space-y-4">
+      <div className="space-y-4 px-6">
         {enabledExperience.map((item, idx) => (
           <motion.article
             key={item.id}
@@ -26,13 +26,13 @@ export function Experience() {
             className="border border-dashed p-4"
           >
             <h3 className="text-base font-semibold">{item.role}</h3>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-muted-foreground text-sm">
               {item.company} ·{" "}
               <span className="font-mono text-xs">{item.period}</span>
             </p>
-            <p className="mt-2 text-sm text-muted-foreground">{item.summary}</p>
+            <p className="text-muted-foreground mt-2 text-sm">{item.summary}</p>
             {item.highlights?.length ? (
-              <ul className="mt-2 list-disc pl-4 text-sm text-muted-foreground space-y-1">
+              <ul className="text-muted-foreground mt-2 list-disc space-y-1 pl-4 text-sm">
                 {item.highlights.map((highlight) => (
                   <li key={highlight}>{highlight}</li>
                 ))}

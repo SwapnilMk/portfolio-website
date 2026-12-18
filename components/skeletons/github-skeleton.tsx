@@ -15,7 +15,7 @@ export function GitSkeleton() {
         />
       </div>
       <div className="mt-2 flex h-4 items-center justify-center">
-        <div className="h-2 w-24 rounded-md bg-muted" />
+        <div className="bg-muted h-2 w-24 rounded-md" />
       </div>
     </div>
   );

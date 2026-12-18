@@ -1,6 +1,6 @@
+import { NextRequest } from "next/server";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { NextRequest } from "next/server";
 
 import { proxy } from "@/proxy";
 
@@ -30,12 +30,21 @@ describe("proxy rate limiting", () => {
     const freshIp = "198.51.100.31";
 
     for (let i = 0; i < 30; i += 1) {
-      assert.equal(proxy(makeRequest("/api/discord-status", exhaustedIp)).status, 200);
+      assert.equal(
+        proxy(makeRequest("/api/discord-status", exhaustedIp)).status,
+        200,
+      );
     }
-    assert.equal(proxy(makeRequest("/api/discord-status", exhaustedIp)).status, 429);
+    assert.equal(
+      proxy(makeRequest("/api/discord-status", exhaustedIp)).status,
+      429,
+    );
 
     // A different IP still has a full bucket.
-    assert.equal(proxy(makeRequest("/api/discord-status", freshIp)).status, 200);
+    assert.equal(
+      proxy(makeRequest("/api/discord-status", freshIp)).status,
+      200,
+    );
 
     // Non-API paths bypass the rate limiter even for an exhausted IP.
     assert.equal(proxy(makeRequest("/", exhaustedIp)).status, 200);

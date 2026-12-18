@@ -28,13 +28,13 @@ export function AccordionSection({
     <motion.section
       id={id}
       {...reveal({ y: 16, margin: "-80px" })}
-      className={cn("pt-6 border-t border-dashed", className)}
+      className={cn("border-t border-dashed pt-6", className)}
     >
       <h2>
         <button
           type="button"
           onClick={() => setIsExpanded(!isExpanded)}
-          className="group w-full flex items-center justify-between no-js-visible section-heading hover:bg-muted/40 transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring mb-3"
+          className="group no-js-visible section-heading hover:bg-muted/40 focus-visible:ring-ring mb-3 flex w-full cursor-pointer items-center justify-between transition-colors outline-none focus-visible:ring-2"
           aria-expanded={isExpanded}
           aria-controls={contentId}
         >
@@ -44,7 +44,7 @@ export function AccordionSection({
             animate={{ rotate: isExpanded ? 45 : 0 }}
             transition={{ type: "spring", stiffness: 260, damping: 20 }}
           >
-            <Plus className="w-5 h-5 text-muted-foreground group-hover:text-foreground transition-colors" />
+            <Plus className="text-muted-foreground group-hover:text-foreground h-5 w-5 transition-colors" />
           </motion.div>
         </button>
       </h2>

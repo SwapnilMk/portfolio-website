@@ -1,24 +1,29 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import landPolygons from "@/components/landing/footer-earth-land.json";
+import { useEffect, useRef } from "react";
 
 const DITHER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 const PIXEL_SIZE = 2;
 const ORBIT_DURATION = 32000;
 
-function satelliteOrbit(width: number, height: number, visibleWidth: number): Keyframe[] {
+function satelliteOrbit(
+  width: number,
+  height: number,
+  visibleWidth: number,
+): Keyframe[] {
   const radius = width * 0.68;
-  const centerY = height + Math.sqrt(radius * radius - width * width / 4);
+  const centerY = height + Math.sqrt(radius * radius - (width * width) / 4);
 
   return Array.from({ length: 97 }, (_, index) => {
-    const angle = index / 96 * Math.PI * 2 - 0.8;
+    const angle = (index / 96) * Math.PI * 2 - 0.8;
     const depth = Math.cos(angle);
     const x = Math.sin(angle) * Math.min(width, visibleWidth) * 0.34;
     const y = height * (0.27 + Math.sin(angle) * 0.09 - depth * 0.15);
     const horizon = centerY - Math.sqrt(radius * radius - x * x);
     // The far side of the orbit disappears behind the Earth's silhouette.
-    const opacity = depth >= 0 ? 1 : Math.max(0, Math.min(1, (horizon - y - 6) / 18));
+    const opacity =
+      depth >= 0 ? 1 : Math.max(0, Math.min(1, (horizon - y - 6) / 18));
 
     return {
       offset: index / 96,
@@ -29,7 +34,11 @@ function satelliteOrbit(width: number, height: number, visibleWidth: number): Ke
 }
 
 function readColor(element: Element, name: string): number[] {
-  return getComputedStyle(element).getPropertyValue(name).trim().split(/\s+/).map(Number);
+  return getComputedStyle(element)
+    .getPropertyValue(name)
+    .trim()
+    .split(/\s+/)
+    .map(Number);
 }
 
 export function FooterEarth() {
@@ -139,7 +148,10 @@ export function FooterEarth() {
             map.height - 1,
             Math.floor((0.5 - latitude / Math.PI) * map.height),
           );
-          const light = Math.max(0, Math.min(1, 0.22 + x * 0.4 + y * 0.06 + z * 0.4));
+          const light = Math.max(
+            0,
+            Math.min(1, 0.22 + x * 0.4 + y * 0.06 + z * 0.4),
+          );
           const threshold = (DITHER[ditherRow + (column & 3)] + 0.5) / 16;
           const edge = Math.min(1, z * 3.5);
 
@@ -214,7 +226,8 @@ export function FooterEarth() {
         const detail = (isLand ? 0.12 + terrain : 0) + cloudDetail;
         const brightness = Math.min(0.99, light * 0.8 + detail);
         const threshold = spThreshold[i];
-        if (threshold > spEdge[i] * Math.min(1, 0.48 + brightness * 0.75)) continue;
+        if (threshold > spEdge[i] * Math.min(1, 0.48 + brightness * 0.75))
+          continue;
 
         const shade = Math.floor(brightness * 3 + threshold);
         const level =
@@ -246,11 +259,18 @@ export function FooterEarth() {
       }
       const orbitTime = orbit?.currentTime ?? 0;
       orbit?.cancel();
-      orbit = satelliteRef.current?.animate(satelliteOrbit(bounds.width, bounds.height, footer?.clientWidth ?? bounds.width), {
-        duration: ORBIT_DURATION,
-        iterations: Infinity,
-        easing: "linear",
-      });
+      orbit = satelliteRef.current?.animate(
+        satelliteOrbit(
+          bounds.width,
+          bounds.height,
+          footer?.clientWidth ?? bounds.width,
+        ),
+        {
+          duration: ORBIT_DURATION,
+          iterations: Infinity,
+          easing: "linear",
+        },
+      );
       if (orbit) orbit.currentTime = orbitTime;
       updateOrbit();
       draw();
@@ -273,7 +293,8 @@ export function FooterEarth() {
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
       lastFrame = 0;
-      if (visible && !document.hidden && !reducedMotion.matches) frame = requestAnimationFrame(tick);
+      if (visible && !document.hidden && !reducedMotion.matches)
+        frame = requestAnimationFrame(tick);
       else draw();
     };
     const intersection = new IntersectionObserver(([entry]) => {
@@ -298,45 +319,94 @@ export function FooterEarth() {
     };
   }, []);
 
-  return <>
-    <div
-      ref={satelliteRef}
-      aria-hidden="true"
-      className="pointer-events-none absolute left-1/2 top-0 h-9 w-12"
-      style={{ transform: "translate(-120px, 12px) rotate(-28deg)" }}
-    >
-      <svg viewBox="0 0 64 48" className="h-full w-full" fill="none">
-        <g stroke="rgb(var(--footer-earth-deep))" strokeWidth="1.4" strokeLinejoin="round">
-          <path d="M21 26h23" />
-          <path d="m3 19 17-3 3 17-17 3zm38-6 17-3 3 17-17 3z" fill="rgb(var(--footer-earth-ocean))" />
-          <path d="m5 21 13-2 2 12-13 2zm38-6 13-2 2 12-13 2z" fill="rgb(var(--footer-earth-light))" />
-          <path d="m10 20 2 12m2-13 2 12M6 25l13-2M7 29l13-2m27-13 2 12m2-13 2 12m-9-7 13-2m-12 6 13-2" stroke="rgb(var(--footer-earth-ocean))" strokeWidth="1" />
-          <path d="m24 19 10-2 7 7-2 13-11 2-6-7z" fill="var(--muted)" />
-          <path d="m24 19 7 7 10-2-7-7z" fill="rgb(var(--footer-earth-cloud))" />
-          <path d="m31 26 10-2-2 13-11 2z" fill="rgb(var(--footer-earth-light))" />
-          <path d="m31 26-3 13m4-22 1-6" />
-          <path d="m26 8 13-2c0 5-3 8-6 8s-6-2-7-6Z" fill="rgb(var(--footer-earth-cloud))" />
-          <path d="m33 9 3-6m-1 0h2" strokeLinecap="round" />
-        </g>
-        <path d="M25 27h2v2h-2zm1 5h2v2h-2zm7-3h2v2h-2zm2 4h2v2h-2z" fill="rgb(var(--footer-earth-ocean))" opacity="0.65" />
-      </svg>
-    </div>
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="block h-full w-full"
-      style={{ imageRendering: "pixelated" }}
-    />
-    <noscript>
-      <svg viewBox="0 0 720 200" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
-        <defs>
-          <pattern id="earth-static-dither" width="4" height="4" patternUnits="userSpaceOnUse">
-            <rect width="2" height="2" fill="rgb(var(--footer-earth-ocean))" />
-            <rect x="2" y="2" width="2" height="2" fill="rgb(var(--footer-earth-light))" />
-          </pattern>
-        </defs>
-        <circle cx="360" cy="532" r="490" fill="url(#earth-static-dither)" />
-      </svg>
-    </noscript>
-  </>;
+  return (
+    <>
+      <div
+        ref={satelliteRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-1/2 h-9 w-12"
+        style={{ transform: "translate(-120px, 12px) rotate(-28deg)" }}
+      >
+        <svg viewBox="0 0 64 48" className="h-full w-full" fill="none">
+          <g
+            stroke="rgb(var(--footer-earth-deep))"
+            strokeWidth="1.4"
+            strokeLinejoin="round"
+          >
+            <path d="M21 26h23" />
+            <path
+              d="m3 19 17-3 3 17-17 3zm38-6 17-3 3 17-17 3z"
+              fill="rgb(var(--footer-earth-ocean))"
+            />
+            <path
+              d="m5 21 13-2 2 12-13 2zm38-6 13-2 2 12-13 2z"
+              fill="rgb(var(--footer-earth-light))"
+            />
+            <path
+              d="m10 20 2 12m2-13 2 12M6 25l13-2M7 29l13-2m27-13 2 12m2-13 2 12m-9-7 13-2m-12 6 13-2"
+              stroke="rgb(var(--footer-earth-ocean))"
+              strokeWidth="1"
+            />
+            <path d="m24 19 10-2 7 7-2 13-11 2-6-7z" fill="var(--muted)" />
+            <path
+              d="m24 19 7 7 10-2-7-7z"
+              fill="rgb(var(--footer-earth-cloud))"
+            />
+            <path
+              d="m31 26 10-2-2 13-11 2z"
+              fill="rgb(var(--footer-earth-light))"
+            />
+            <path d="m31 26-3 13m4-22 1-6" />
+            <path
+              d="m26 8 13-2c0 5-3 8-6 8s-6-2-7-6Z"
+              fill="rgb(var(--footer-earth-cloud))"
+            />
+            <path d="m33 9 3-6m-1 0h2" strokeLinecap="round" />
+          </g>
+          <path
+            d="M25 27h2v2h-2zm1 5h2v2h-2zm7-3h2v2h-2zm2 4h2v2h-2z"
+            fill="rgb(var(--footer-earth-ocean))"
+            opacity="0.65"
+          />
+        </svg>
+      </div>
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="block h-full w-full"
+        style={{ imageRendering: "pixelated" }}
+      />
+      <noscript>
+        <svg
+          viewBox="0 0 720 200"
+          preserveAspectRatio="none"
+          className="absolute inset-0 h-full w-full"
+          aria-hidden="true"
+        >
+          <defs>
+            <pattern
+              id="earth-static-dither"
+              width="4"
+              height="4"
+              patternUnits="userSpaceOnUse"
+            >
+              <rect
+                width="2"
+                height="2"
+                fill="rgb(var(--footer-earth-ocean))"
+              />
+              <rect
+                x="2"
+                y="2"
+                width="2"
+                height="2"
+                fill="rgb(var(--footer-earth-light))"
+              />
+            </pattern>
+          </defs>
+          <circle cx="360" cy="532" r="490" fill="url(#earth-static-dither)" />
+        </svg>
+      </noscript>
+    </>
+  );
 }

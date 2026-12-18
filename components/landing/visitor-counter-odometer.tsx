@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { SiteSticker } from "@/components/shared/site-sticker";
+import { useEffect, useState } from "react";
 
 /* Odometer digits roll inside a fixed-height cell with a subtle spring settle
    so the counter speaks the site's motion language without a JS runtime. */
@@ -47,13 +47,14 @@ export function VisitorCounterOdometer({ visitors }: { visitors: number }) {
   }, []);
 
   return (
-    <p
-      className="liquid-glass flex flex-wrap items-center justify-center rounded-full px-5 py-1.5 font-mono text-[11px] tracking-[0.15em] text-muted-foreground"
-    >
+    <p className="liquid-glass text-muted-foreground flex flex-wrap items-center justify-center rounded-full px-5 py-1.5 font-mono text-[11px] tracking-[0.15em]">
       {/* The odometer stacks all numerals 0-9 per column to animate the roll,
           so assistive tech / crawlers would otherwise read the entire digit
           wheel. Hide the animated visual and expose the real number below. */}
-      <span aria-hidden="true" className="flex flex-wrap items-center justify-center">
+      <span
+        aria-hidden="true"
+        className="flex flex-wrap items-center justify-center"
+      >
         <span>Say hi to</span>
         <SiteSticker
           name="app-badge"
@@ -66,7 +67,7 @@ export function VisitorCounterOdometer({ visitors }: { visitors: number }) {
         {/* tracking-normal plus an explicit gap: the digits are separate flex
             items, so inherited letter-spacing would space them unevenly. The
             gap mirrors the 0.15em rhythm of the surrounding text. */}
-        <span className="ml-1.5 flex items-center gap-[0.15em] font-medium tracking-normal text-foreground">
+        <span className="text-foreground ml-1.5 flex items-center gap-[0.15em] font-medium tracking-normal">
           <span className="leading-none">+</span>
           {chars.map((char, index) =>
             char >= "0" && char <= "9" ? (

@@ -74,7 +74,10 @@ export const Home = createSiteIcon("house", "extra-icons");
 export const ImagePlus = createSiteIcon("image-plus", "extra-icons");
 export const Layers = createSiteIcon("layers", "extra-icons");
 export const Link = createSiteIcon("link", "extra-icons");
-export const MessageSquareQuote = createSiteIcon("message-square-quote", "extra-icons");
+export const MessageSquareQuote = createSiteIcon(
+  "message-square-quote",
+  "extra-icons",
+);
 export const Monitor = createSiteIcon("monitor", "extra-icons");
 export const RotateCcw = createSiteIcon("rotate-ccw", "extra-icons");
 export const Send = createSiteIcon("send", "extra-icons");

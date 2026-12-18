@@ -5,14 +5,11 @@ import { useEffect, useRef, useState } from "react";
 
 export function PresenceSkeleton() {
   return (
-    <div
-      aria-hidden="true"
-      className="flex animate-pulse items-center gap-2.5"
-    >
-      <div className="size-7 shrink-0 rounded-md bg-muted" />
+    <div aria-hidden="true" className="flex animate-pulse items-center gap-2.5">
+      <div className="bg-muted size-7 shrink-0 rounded-md" />
       <div className="flex-1 space-y-1.5">
-        <div className="h-2 w-20 rounded bg-muted" />
-        <div className="h-2.5 w-32 rounded bg-muted" />
+        <div className="bg-muted h-2 w-20 rounded" />
+        <div className="bg-muted h-2.5 w-32 rounded" />
       </div>
     </div>
   );
@@ -63,11 +60,7 @@ export function DiscordStatus() {
 
   return (
     <div ref={ref}>
-      {mounted ? (
-        <PresenceCard poll={nearViewport} />
-      ) : (
-        <PresenceSkeleton />
-      )}
+      {mounted ? <PresenceCard poll={nearViewport} /> : <PresenceSkeleton />}
     </div>
   );
 }

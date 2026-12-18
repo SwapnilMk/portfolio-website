@@ -426,7 +426,6 @@ export function Snake({
       }
     };
 
-
     const step = () => {
       const direction = turnQueueRef.current.shift() ?? directionRef.current;
       directionRef.current = direction;
@@ -507,7 +506,7 @@ export function Snake({
 
   return (
     <div className="w-full">
-      <div className="mb-2 flex items-baseline justify-between font-mono text-xs text-muted-foreground">
+      <div className="text-muted-foreground mb-2 flex items-baseline justify-between font-mono text-xs">
         <span>
           Score{" "}
           {/* Keyed on the score so every change remounts the number and
@@ -560,21 +559,14 @@ export function Snake({
               style={{
                 backgroundColor: "var(--popover, #ffffff)",
                 opacity: 0.78,
-                filter:"blur(8px)"
+                filter: "blur(8px)",
               }}
             />
-            <div
-              className="relative flex flex-col items-center gap-2 px-4 text-center"
-
-            >
-              <VscSnake className="size-6"/>
-              <p className="text-sm font-medium font-serif">Game over</p>
-              <Button
-                type="button"
-                onClick={restart}
-size={"sm"}
-              >
-                Play again <PlayCircleIcon className="size-4"/>
+            <div className="relative flex flex-col items-center gap-2 px-4 text-center">
+              <VscSnake className="size-6" />
+              <p className="font-serif text-sm font-medium">Game over</p>
+              <Button type="button" onClick={restart} size={"sm"}>
+                Play again <PlayCircleIcon className="size-4" />
               </Button>
             </div>
           </div>

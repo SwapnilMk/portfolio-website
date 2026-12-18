@@ -283,14 +283,14 @@ export function GlyphCard({
   const content = (
     <>
       <div className="relative z-10 flex min-w-0 items-start justify-between gap-3">
-        <span className="min-w-0 rounded-sm bg-card/90 px-1.5 py-0.5 font-mono text-xs text-muted-foreground backdrop-blur-[1px] [overflow-wrap:anywhere]">
+        <span className="bg-card/90 text-muted-foreground min-w-0 rounded-sm px-1.5 py-0.5 font-mono text-xs [overflow-wrap:anywhere] backdrop-blur-[1px]">
           {eyebrow}
         </span>
         {href ? (
-          <span className="grid size-6 shrink-0 place-items-center rounded-full bg-card/90 backdrop-blur-[1px]">
+          <span className="bg-card/90 grid size-6 shrink-0 place-items-center rounded-full backdrop-blur-[1px]">
             <ArrowUpRight
               aria-hidden="true"
-              className="size-3.5 transition-transform duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:group-focus-visible:translate-x-0.5"
+              className="size-3.5 transition-transform duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-focus-visible:translate-x-0.5 motion-safe:group-focus-visible:-translate-y-0.5"
             />
             {isExternal && (
               <span className="sr-only">(opens external link)</span>
@@ -302,11 +302,13 @@ export function GlyphCard({
       <div aria-hidden="true" className="min-h-40 sm:min-h-48" />
 
       <div className="relative z-10 grid min-w-0 gap-1 [overflow-wrap:anywhere]">
-        <h3 className="text-base leading-snug font-medium tracking-tight text-card-foreground">
+        <h3 className="text-card-foreground text-base leading-snug font-medium tracking-tight">
           {title}
         </h3>
         {subtitle ? (
-          <p className="text-sm leading-relaxed text-muted-foreground">{subtitle}</p>
+          <p className="text-muted-foreground text-sm leading-relaxed">
+            {subtitle}
+          </p>
         ) : null}
       </div>
     </>

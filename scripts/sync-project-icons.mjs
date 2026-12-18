@@ -5,8 +5,14 @@ import sharp from "sharp";
 
 import { projectsConfig } from "../config/projects.ts";
 
-const iconDirectory = new URL("../public/images/project-favicons/", import.meta.url);
-const manifestFile = new URL("../config/project-favicons.generated.json", import.meta.url);
+const iconDirectory = new URL(
+  "../public/images/project-favicons/",
+  import.meta.url,
+);
+const manifestFile = new URL(
+  "../config/project-favicons.generated.json",
+  import.meta.url,
+);
 const previous = JSON.parse(await readFile(manifestFile, "utf8"));
 const maxResponseBytes = 2 * 1024 * 1024;
 
@@ -36,7 +42,9 @@ async function fetchAsset(url) {
   for await (const chunk of response.body) {
     size += chunk.byteLength;
     if (size > maxResponseBytes) {
-      throw new Error(`Response exceeds ${maxResponseBytes} bytes at ${response.url}`);
+      throw new Error(
+        `Response exceeds ${maxResponseBytes} bytes at ${response.url}`,
+      );
     }
     chunks.push(chunk);
   }
@@ -62,18 +70,24 @@ async function findIconUrls(liveUrl) {
 
     const links = head.childNodes
       .filter((node) => node.nodeName === "link")
-      .map((node) => Object.fromEntries(node.attrs.map(({ name, value }) => [name, value])))
+      .map((node) =>
+        Object.fromEntries(node.attrs.map(({ name, value }) => [name, value])),
+      )
       .reverse();
 
     for (const relation of ["icon", "apple-touch-icon"]) {
       for (const { rel, href } of links) {
-        if (!href || !rel?.toLowerCase().split(/\s+/).includes(relation)) continue;
+        if (!href || !rel?.toLowerCase().split(/\s+/).includes(relation))
+          continue;
         const url = URL.parse(href, baseUrl);
-        if (url && ["https:", "http:"].includes(url.protocol)) urls.push(url.href);
+        if (url && ["https:", "http:"].includes(url.protocol))
+          urls.push(url.href);
       }
     }
   } catch (error) {
-    console.warn(`Could not read icon declarations for ${liveUrl}. ${error.message}`);
+    console.warn(
+      `Could not read icon declarations for ${liveUrl}. ${error.message}`,
+    );
   }
 
   urls.push(new URL("/favicon.ico", pageUrl).href);
@@ -86,14 +100,16 @@ async function syncIcon(project) {
   for (const href of await findIconUrls(project.liveUrl)) {
     try {
       const { bytes } = await fetchAsset(new URL(href));
-      const isIco = bytes.length >= 22 &&
-        bytes.readUInt32LE(0) === 0x00010000 && bytes.readUInt16LE(4) > 0;
+      const isIco =
+        bytes.length >= 22 &&
+        bytes.readUInt32LE(0) === 0x00010000 &&
+        bytes.readUInt16LE(4) > 0;
       const icon = isIco
         ? bytes
         : await sharp(bytes, { limitInputPixels: 4_194_304 })
-          .resize(48, 48, { fit: "contain", background: "transparent" })
-          .png()
-          .toBuffer();
+            .resize(48, 48, { fit: "contain", background: "transparent" })
+            .png()
+            .toBuffer();
       const filename = `${project.id}.${isIco ? "ico" : "png"}`;
       await replaceFile(new URL(filename, iconDirectory), icon);
       console.log(`${project.title}: ${href} → ${filename}`);
@@ -105,7 +121,9 @@ async function syncIcon(project) {
 
   process.exitCode = 1;
   const existing = previous[project.id];
-  console.warn(`${project.title}: ${existing ? "Keeping the saved icon" : "Using the folder icon"}. ${failures.join(". ")}`);
+  console.warn(
+    `${project.title}: ${existing ? "Keeping the saved icon" : "Using the folder icon"}. ${failures.join(". ")}`,
+  );
   return [project.id, existing];
 }
 

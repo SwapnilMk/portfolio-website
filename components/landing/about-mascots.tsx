@@ -111,19 +111,16 @@ const MASCOTS: Mascot[] = [
     eyes: { kind: "dot", left: [26, 33], right: [34, 33] },
     cheeks: false,
     details: (
-      <ellipse
-        className={styles.snoutFill}
-        cx="37"
-        cy="40"
-        rx="6.5"
-        ry="4.5"
-      />
+      <ellipse className={styles.snoutFill} cx="37" cy="40" rx="6.5" ry="4.5" />
     ),
     accessory: (
       <g className={styles.glass}>
         <path d="M51.5 35 55 42" className={styles.glassHandle} />
         <circle cx="47" cy="30" r="6.5" className={styles.glassLens} />
-        <path d="M43.5 27a4.5 4.5 0 0 1 3.5-1.8" className={styles.glassGlint} />
+        <path
+          d="M43.5 27a4.5 4.5 0 0 1 3.5-1.8"
+          className={styles.glassGlint}
+        />
       </g>
     ),
   },
@@ -147,7 +144,10 @@ function nextIndex(current: number, taken: number) {
 function Eye({ kind, x, y }: { kind: EyeKind; x: number; y: number }) {
   if (kind === "happy") {
     return (
-      <path d={`M${x - 2.7} ${y + 1.3}q2.7-3.6 5.4 0`} className={styles.line} />
+      <path
+        d={`M${x - 2.7} ${y + 1.3}q2.7-3.6 5.4 0`}
+        className={styles.line}
+      />
     );
   }
 
@@ -185,8 +185,20 @@ function MascotArt({ mascot, seed }: { mascot: Mascot; seed: number }) {
           patternUnits="userSpaceOnUse"
           patternTransform={`rotate(${(seed * 17) % 90})`}
         >
-          <circle cx="1" cy="1" r="0.55" fill="var(--mascot-ink)" fillOpacity="0.18" />
-          <circle cx="3" cy="2.8" r="0.45" fill="var(--mascot-glint)" fillOpacity="0.22" />
+          <circle
+            cx="1"
+            cy="1"
+            r="0.55"
+            fill="var(--mascot-ink)"
+            fillOpacity="0.18"
+          />
+          <circle
+            cx="3"
+            cy="2.8"
+            r="0.45"
+            fill="var(--mascot-glint)"
+            fillOpacity="0.22"
+          />
         </pattern>
         <radialGradient id={`${uid}-light`} cx="34%" cy="22%" r="72%">
           <stop offset="0" className={styles.lightStop} stopOpacity="0.46" />
@@ -203,11 +215,7 @@ function MascotArt({ mascot, seed }: { mascot: Mascot; seed: number }) {
           <g className={styles.base}>{mascot.shape}</g>
           <g clipPath={`url(#${uid}-shape)`}>
             <rect width="64" height="56" fill={`url(#${uid}-light)`} />
-            <rect
-              width="64"
-              height="56"
-              fill={`url(#${uid}-grain)`}
-            />
+            <rect width="64" height="56" fill={`url(#${uid}-grain)`} />
             <g className={styles.rim}>{mascot.shape}</g>
           </g>
           <g className={styles.face}>
@@ -293,7 +301,8 @@ export function AboutMascots() {
     let frame = 0;
     let listening = false;
     let pointer = { x: 0, y: 0 };
-    const clamp = (value: number) => Math.max(-1, Math.min(1, value)).toFixed(3);
+    const clamp = (value: number) =>
+      Math.max(-1, Math.min(1, value)).toFixed(3);
 
     const update = () => {
       frame = 0;
@@ -341,9 +350,7 @@ export function AboutMascots() {
   }, []);
 
   const setDuck = (slot: number, value: boolean) =>
-    setDucking((current) =>
-      slot ? [current[0], value] : [value, current[1]],
-    );
+    setDucking((current) => (slot ? [current[0], value] : [value, current[1]]));
 
   const swap = (slot: number) => {
     if (ducking[slot]) return;

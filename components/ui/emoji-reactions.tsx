@@ -55,21 +55,37 @@ export function EmojiReactions({
   const ids = new Set<string>();
 
   for (const reaction of reactions) {
-    if (!reaction.id.trim() || ids.has(reaction.id) || typeof reaction.emoji !== "string" || !reaction.emoji.trim() || !reaction.label.trim()) {
-      throw new Error("EmojiReactions requires unique, non-empty ids, non-empty emoji strings, and non-empty labels.");
+    if (
+      !reaction.id.trim() ||
+      ids.has(reaction.id) ||
+      typeof reaction.emoji !== "string" ||
+      !reaction.emoji.trim() ||
+      !reaction.label.trim()
+    ) {
+      throw new Error(
+        "EmojiReactions requires unique, non-empty ids, non-empty emoji strings, and non-empty labels.",
+      );
     }
     ids.add(reaction.id);
   }
   if (selectedId !== null && !ids.has(selectedId)) {
-    throw new Error(`EmojiReactions value "${selectedId}" does not match a reaction id.`);
+    throw new Error(
+      `EmojiReactions value "${selectedId}" does not match a reaction id.`,
+    );
   }
 
   const selected = reactions.find((reaction) => reaction.id === selectedId);
-  const unavailable = disabled || reactions.length === 0 || (value !== undefined && !onValueChange);
+  const unavailable =
+    disabled ||
+    reactions.length === 0 ||
+    (value !== undefined && !onValueChange);
   // Disabling an open picker closes it without reopening when enabled again.
   if (unavailable && open) setOpen(false);
   const isOpen = open && !unavailable;
-  const tabbableId = focusedId && ids.has(focusedId) ? focusedId : selectedId ?? reactions[0]?.id;
+  const tabbableId =
+    focusedId && ids.has(focusedId)
+      ? focusedId
+      : (selectedId ?? reactions[0]?.id);
   const still = reduceMotion || keyboardSelection;
   const selectionTransition = still
     ? { duration: reduceMotion ? 0.1 : 0 }
@@ -116,10 +132,14 @@ export function EmojiReactions({
         <motion.button
           type="button"
           disabled={unavailable}
-          aria-label={selected ? `Change reaction, ${selected.label} selected` : "Add reaction"}
+          aria-label={
+            selected
+              ? `Change reaction, ${selected.label} selected`
+              : "Add reaction"
+          }
           whileTap={reduceMotion || unavailable ? undefined : { scale: 0.97 }}
           className={cn(
-            "relative inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-background p-2 text-muted-foreground shadow-xs ring-1 ring-inset ring-border outline-none transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50",
+            "bg-background text-muted-foreground ring-border hover:bg-muted focus-visible:outline-ring relative inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full p-2 shadow-xs ring-1 transition-colors outline-none ring-inset focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
             selected && "text-primary",
             className,
           )}
@@ -128,10 +148,18 @@ export function EmojiReactions({
             <motion.span
               key={selectedId ?? "empty"}
               aria-hidden="true"
-              initial={{ opacity: 0, y: still ? 0 : 6, scale: still ? 1 : 0.95, rotate: still ? 0 : -10 }}
+              initial={{
+                opacity: 0,
+                y: still ? 0 : 6,
+                scale: still ? 1 : 0.95,
+                rotate: still ? 0 : -10,
+              }}
               animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
               exit={{ opacity: 0, transition: { duration: still ? 0 : 0.08 } }}
-              transition={{ ...selectionTransition, opacity: { duration: still && !reduceMotion ? 0 : 0.1 } }}
+              transition={{
+                ...selectionTransition,
+                opacity: { duration: still && !reduceMotion ? 0 : 0.1 },
+              }}
               className="pointer-events-none absolute inset-0 flex items-center justify-center text-xl leading-none"
             >
               {selected?.emoji ?? "🙂"}
@@ -154,33 +182,57 @@ export function EmojiReactions({
               aria-label="Choose a reaction"
               onOpenAutoFocus={(event) => {
                 event.preventDefault();
-                const index = Math.max(0, reactions.findIndex((reaction) => reaction.id === selectedId));
+                const index = Math.max(
+                  0,
+                  reactions.findIndex((reaction) => reaction.id === selectedId),
+                );
                 buttons.current[index]?.focus();
               }}
             >
               <motion.div
-                initial={{ opacity: 0, y: reduceMotion ? 0 : -6, scale: reduceMotion ? 1 : 0.95 }}
+                initial={{
+                  opacity: 0,
+                  y: reduceMotion ? 0 : -6,
+                  scale: reduceMotion ? 1 : 0.95,
+                }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: reduceMotion ? 0 : -4, scale: reduceMotion ? 1 : 0.95, transition: { duration: reduceMotion ? 0.1 : 0.12 } }}
-                transition={{ duration: reduceMotion ? 0.1 : 0.18, ease: [0.23, 1, 0.32, 1] }}
+                exit={{
+                  opacity: 0,
+                  y: reduceMotion ? 0 : -4,
+                  scale: reduceMotion ? 1 : 0.95,
+                  transition: { duration: reduceMotion ? 0.1 : 0.12 },
+                }}
+                transition={{
+                  duration: reduceMotion ? 0.1 : 0.18,
+                  ease: [0.23, 1, 0.32, 1],
+                }}
                 className="z-50 max-w-[min(20rem,var(--radix-popover-content-available-width))] origin-(--radix-popover-content-transform-origin) outline-none data-[state=closed]:pointer-events-none"
               >
-                <div role="toolbar" aria-label="Reactions" className="flex flex-wrap justify-center gap-1 rounded-3xl bg-popover p-1.5 text-popover-foreground shadow-lg ring-1 ring-inset ring-border">
+                <div
+                  role="toolbar"
+                  aria-label="Reactions"
+                  className="bg-popover text-popover-foreground ring-border flex flex-wrap justify-center gap-1 rounded-3xl p-1.5 shadow-lg ring-1 ring-inset"
+                >
                   {reactions.map((reaction, index) => (
                     <motion.button
                       key={reaction.id}
-                      ref={(button) => { buttons.current[index] = button; }}
+                      ref={(button) => {
+                        buttons.current[index] = button;
+                      }}
                       type="button"
                       aria-label={reaction.label}
                       aria-pressed={selectedId === reaction.id}
                       tabIndex={reaction.id === tabbableId ? 0 : -1}
                       onFocus={() => setFocusedId(reaction.id)}
                       onKeyDown={(event) => moveFocus(event, index)}
-                      onClick={(event) => selectReaction(reaction.id, event.detail === 0)}
+                      onClick={(event) =>
+                        selectReaction(reaction.id, event.detail === 0)
+                      }
                       whileTap={reduceMotion ? undefined : { scale: 0.97 }}
                       className={cn(
-                        "relative flex size-9 cursor-pointer items-center justify-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-                        selectedId === reaction.id && "text-primary hover:text-primary",
+                        "text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-ring relative flex size-9 cursor-pointer items-center justify-center rounded-full transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2",
+                        selectedId === reaction.id &&
+                          "text-primary hover:text-primary",
                       )}
                     >
                       {selectedId === reaction.id && (
@@ -188,15 +240,28 @@ export function EmojiReactions({
                           layoutId={`${instanceId}-reaction`}
                           initial={false}
                           transition={selectionTransition}
-                          className="pointer-events-none absolute inset-0 rounded-full bg-muted"
+                          className="bg-muted pointer-events-none absolute inset-0 rounded-full"
                         />
                       )}
-                      <span aria-hidden="true" className="relative text-xl leading-none">{reaction.emoji}</span>
+                      <span
+                        aria-hidden="true"
+                        className="relative text-xl leading-none"
+                      >
+                        {reaction.emoji}
+                      </span>
                     </motion.button>
                   ))}
                 </div>
-                <PopoverPrimitive.Arrow width={10} height={5} className="fill-popover" />
-                <span role="status" className="sr-only">{selected ? `${selected.label} selected` : "No reaction selected"}</span>
+                <PopoverPrimitive.Arrow
+                  width={10}
+                  height={5}
+                  className="fill-popover"
+                />
+                <span role="status" className="sr-only">
+                  {selected
+                    ? `${selected.label} selected`
+                    : "No reaction selected"}
+                </span>
               </motion.div>
             </PopoverPrimitive.Content>
           )}

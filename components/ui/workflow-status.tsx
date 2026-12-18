@@ -12,14 +12,10 @@ export const workflowStatuses = [
 ] as const;
 
 export type LegacyWorkflowStatus =
-  | "pending"
-  | "in-progress"
-  | "in-review"
-  | "expired";
+  "pending" | "in-progress" | "in-review" | "expired";
 
 export type WorkflowStatus =
-  | (typeof workflowStatuses)[number]
-  | LegacyWorkflowStatus;
+  (typeof workflowStatuses)[number] | LegacyWorkflowStatus;
 
 export type WorkflowStatusValue = WorkflowStatus | (string & {});
 export type WorkflowStatusBadgeSize = "sm" | "default";
@@ -65,7 +61,10 @@ type StatusPresentation = {
 const CIRCLE_OUTER = "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z";
 
 function createStatusIcon(d: string): WorkflowStatusIcon {
-  return function StatusGlyph({ className, ...props }: SVGProps<SVGSVGElement>) {
+  return function StatusGlyph({
+    className,
+    ...props
+  }: SVGProps<SVGSVGElement>) {
     return (
       <svg
         viewBox="0 0 24 24"
@@ -221,7 +220,11 @@ export const workflowStatusPresentations: Record<
   StatusPresentation
 > = {
   success: definePresentation("Successful", SuccessSealIcon, SUCCESS_STYLES),
-  refreshed: definePresentation("Refreshed", RefreshedCircleIcon, REFRESHED_STYLES),
+  refreshed: definePresentation(
+    "Refreshed",
+    RefreshedCircleIcon,
+    REFRESHED_STYLES,
+  ),
   failed: definePresentation("Failure", FailureCircleIcon, FAILED_STYLES),
   alert: definePresentation("Alert", AlertTriangleIcon, ALERT_STYLES),
   unknown: definePresentation("Unknown", UnknownCircleIcon, UNKNOWN_STYLES),
@@ -251,7 +254,9 @@ export function getWorkflowStatusLabel(status: WorkflowStatusValue): string {
     : humanizeStatus(status);
 }
 
-function isWorkflowStatus(status: WorkflowStatusValue): status is WorkflowStatus {
+function isWorkflowStatus(
+  status: WorkflowStatusValue,
+): status is WorkflowStatus {
   return status in workflowStatusPresentations;
 }
 
@@ -294,7 +299,7 @@ export function WorkflowStatusBadge({
       data-status={status}
       data-variant={variant}
       className={cn(
-        "inline-flex shrink-0 select-none items-center justify-center rounded-full font-medium leading-none tracking-[-0.01em]",
+        "inline-flex shrink-0 items-center justify-center rounded-full leading-none font-medium tracking-[-0.01em] select-none",
         variant === "outline" &&
           (size === "sm" ? "ring-1 ring-inset" : "ring-[1.5px] ring-inset"),
         iconOnly
@@ -302,8 +307,8 @@ export function WorkflowStatusBadge({
             ? "size-6"
             : "size-9"
           : size === "sm"
-            ? "min-h-6 gap-1.5 pl-1.5 pr-2.5 py-0.5 text-xs"
-            : "min-h-9 gap-2 pl-2.5 pr-3.5 py-1.5 text-sm",
+            ? "min-h-6 gap-1.5 py-0.5 pr-2.5 pl-1.5 text-xs"
+            : "min-h-9 gap-2 py-1.5 pr-3.5 pl-2.5 text-sm",
         colorClassName ?? variantStyles.badgeClassName,
         className,
       )}
@@ -320,7 +325,11 @@ export function WorkflowStatusBadge({
           iconClassName,
         )}
       />
-      {iconOnly ? <span className="sr-only">{resolvedLabel}</span> : resolvedLabel}
+      {iconOnly ? (
+        <span className="sr-only">{resolvedLabel}</span>
+      ) : (
+        resolvedLabel
+      )}
     </span>
   );
 }

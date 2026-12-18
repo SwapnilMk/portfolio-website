@@ -2,7 +2,7 @@
 
 import { getPostHog } from "@/lib/analytics";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect, Suspense, type ReactNode } from "react";
+import { Suspense, useEffect, type ReactNode } from "react";
 
 /** Resolves once deferred initialization has been triggered, so the first
     page view rides the load-and-idle schedule instead of starting the
@@ -55,6 +55,17 @@ function onIdle(callback: () => void): () => void {
 export function PostHogProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (typeof window === "undefined") return;
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker
+        .getRegistrations()
+        .then((registrations) => {
+          for (const registration of registrations) {
+            void registration.unregister();
+          }
+        })
+        .catch(() => {});
+    }
 
     const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY;
     if (!posthogKey) {

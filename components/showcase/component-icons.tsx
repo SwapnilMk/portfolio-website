@@ -1,7 +1,10 @@
-import type { ComponentType, CSSProperties, ReactNode, SVGProps } from "react";
-import { PortfolioSticker, type NavigationStickerName } from "@/components/shared/portfolio-sticker";
+import {
+  PortfolioSticker,
+  type NavigationStickerName,
+} from "@/components/shared/portfolio-sticker";
 import type { SiteNavigationItem } from "@/config/types";
 import { cn } from "@/lib/utils";
+import type { ComponentType, CSSProperties, ReactNode, SVGProps } from "react";
 
 interface ComponentIconProps extends SVGProps<SVGSVGElement> {
   size?: number | string;
@@ -40,17 +43,23 @@ export function PaperCutIcon({
       aria-hidden="true"
       focusable="false"
       className={cn(
-        "[--cutout-paper:var(--background)] dark:[--cutout-paper:var(--foreground)] dark:[--cutout-ink:var(--background)]",
+        "[--cutout-paper:var(--background)] dark:[--cutout-ink:var(--background)] dark:[--cutout-paper:var(--foreground)]",
         className,
       )}
-      style={{
-        "--cutout-accent": accent,
-        "--cutout-wash": `color-mix(in oklch, ${accent} 18%, var(--cutout-paper))`,
-        ...style,
-      } as CSSProperties}
+      style={
+        {
+          "--cutout-accent": accent,
+          "--cutout-wash": `color-mix(in oklch, ${accent} 18%, var(--cutout-paper))`,
+          ...style,
+        } as CSSProperties
+      }
       {...props}
     >
-      <g transform={`rotate(${tilt} 32 32)`} color="var(--cutout-ink, currentColor)" stroke="currentColor">
+      <g
+        transform={`rotate(${tilt} 32 32)`}
+        color="var(--cutout-ink, currentColor)"
+        stroke="currentColor"
+      >
         <path
           d={silhouette}
           transform="translate(1 2)"
@@ -59,7 +68,12 @@ export function PaperCutIcon({
           strokeWidth="10"
           opacity="0.1"
         />
-        <path d={silhouette} fill="var(--cutout-paper)" stroke="var(--cutout-paper)" strokeWidth="9" />
+        <path
+          d={silhouette}
+          fill="var(--cutout-paper)"
+          stroke="var(--cutout-paper)"
+          strokeWidth="9"
+        />
         <path d={silhouette} fill="var(--cutout-wash)" />
         {children}
       </g>
@@ -69,7 +83,12 @@ export function PaperCutIcon({
 
 export function PrintDots({ x, y }: { x: number; y: number }) {
   return (
-    <g transform={`translate(${x} ${y})`} fill="currentColor" stroke="none" opacity="0.35">
+    <g
+      transform={`translate(${x} ${y})`}
+      fill="currentColor"
+      stroke="none"
+      opacity="0.35"
+    >
       <circle r="0.8" />
       <circle cx="4" r="0.8" />
       <circle cx="8" r="0.8" />
@@ -87,7 +106,10 @@ function createNavigationIcon(name: NavigationStickerName) {
     return <PortfolioSticker name={name} className={className} />;
   };
 }
-const navigationIcons: Record<SiteNavigationItem["icon"], ComponentType<ComponentIconProps>> = {
+const navigationIcons: Record<
+  SiteNavigationItem["icon"],
+  ComponentType<ComponentIconProps>
+> = {
   home: createNavigationIcon("nav-home"),
   stack: createNavigationIcon("nav-components"),
   testimonial: createNavigationIcon("nav-testimonials"),

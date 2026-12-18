@@ -1,7 +1,7 @@
-import type { Components } from "react-markdown";
-import { Children, cloneElement, isValidElement, type ReactNode } from "react";
 import { ProseCodeBlock } from "@/lib/markdown/prose-code-block";
 import { cn } from "@/lib/utils";
+import { Children, cloneElement, isValidElement, type ReactNode } from "react";
+import type { Components } from "react-markdown";
 
 interface AstNode {
   type?: string;
@@ -11,7 +11,8 @@ interface AstNode {
 }
 
 function nodeText(node: AstNode): string {
-  if (typeof node.value === "string" && node.children === undefined) return node.value;
+  if (typeof node.value === "string" && node.children === undefined)
+    return node.value;
   if (node.tagName === "br" || node.type === "break") return " ";
   return (node.children ?? []).map(nodeText).join("");
 }
@@ -36,7 +37,9 @@ function isPropsTable(node: unknown): boolean {
   const headerRow = findFirstRow(node as AstNode);
   const cells = (headerRow?.children ?? []).filter(
     (child) =>
-      child.tagName === "th" || child.tagName === "td" || child.type === "tableCell"
+      child.tagName === "th" ||
+      child.tagName === "td" ||
+      child.type === "tableCell",
   );
   const [first, second] = cells
     .slice(0, 2)
@@ -55,14 +58,19 @@ function childText(children: ReactNode): string {
       if (isValidElement<TableElementProps>(child)) {
         return childText(child.props.children);
       }
-      return typeof child === "string" || typeof child === "number" ? String(child) : "";
+      return typeof child === "string" || typeof child === "number"
+        ? String(child)
+        : "";
     })
     .join("");
 }
 
 function isRequiredRow(child: ReactNode): boolean {
-  return isValidElement<TableElementProps>(child) &&
-    child.type === "tr" && child.props["data-required-prop"] !== undefined;
+  return (
+    isValidElement<TableElementProps>(child) &&
+    child.type === "tr" &&
+    child.props["data-required-prop"] !== undefined
+  );
 }
 
 function formatPropsTable(children: ReactNode): ReactNode {
@@ -71,11 +79,12 @@ function formatPropsTable(children: ReactNode): ReactNode {
     if (child.type !== "tr") {
       const formatted = formatPropsTable(child.props.children);
       // Stable sorting keeps each group's authored order and leaves headers alone.
-      const ordered = child.type === "tbody"
-        ? Children.toArray(formatted).sort(
-            (a, b) => Number(isRequiredRow(b)) - Number(isRequiredRow(a)),
-          )
-        : formatted;
+      const ordered =
+        child.type === "tbody"
+          ? Children.toArray(formatted).sort(
+              (a, b) => Number(isRequiredRow(b)) - Number(isRequiredRow(a)),
+            )
+          : formatted;
       return cloneElement(child, {}, ordered);
     }
 
@@ -95,15 +104,17 @@ function formatPropsTable(children: ReactNode): ReactNode {
       child,
       { "data-required-prop": "" },
       Children.map(child.props.children, (cell) => {
-        if (!isValidElement<TableElementProps>(cell) || cell.type !== "td") return cell;
+        if (!isValidElement<TableElementProps>(cell) || cell.type !== "td")
+          return cell;
         const index = cellIndex++;
         if (index === 0) {
-          return cloneElement(cell, {}, (
+          return cloneElement(
+            cell,
+            {},
             <>
-              {cell.props.children}{" "}
-              <sup data-required-label="">Required</sup>
-            </>
-          ));
+              {cell.props.children} <sup data-required-label="">Required</sup>
+            </>,
+          );
         }
         return index === 2 ? cloneElement(cell, {}, "-") : cell;
       }),

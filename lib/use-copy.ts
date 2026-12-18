@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
 import { playCopySound } from "@/lib/copy-sound";
+import { useCallback, useEffect, useState } from "react";
 
 export type CopyStatus = "idle" | "copied" | "error";
 

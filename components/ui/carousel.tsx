@@ -132,7 +132,7 @@ export function Carousel({
         aria-label={ariaLabel}
         tabIndex={0}
         onKeyDown={handleKeyDown}
-        className="rounded-md outline-none focus-visible:ring-1 focus-visible:ring-ring/50"
+        className="focus-visible:ring-ring/50 rounded-md outline-none focus-visible:ring-1"
       >
         {/* Viewport — slides share one grid cell so height never collapses
             mid-transition. */}
@@ -161,7 +161,7 @@ export function Carousel({
               <div className="mb-5 space-y-1">
                 <h3 className="text-sm font-medium">{active.title}</h3>
                 {active.description ? (
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-muted-foreground text-sm">
                     {active.description}
                   </p>
                 ) : null}
@@ -189,8 +189,8 @@ export function Carousel({
                 className={cn(
                   "h-1.5 rounded-full transition-all duration-200 motion-reduce:transition-none",
                   itemIndex === index
-                    ? "w-5 bg-foreground/80"
-                    : "w-1.5 bg-muted-foreground/30 group-hover:bg-muted-foreground/60",
+                    ? "bg-foreground/80 w-5"
+                    : "bg-muted-foreground/30 group-hover:bg-muted-foreground/60 w-1.5",
                 )}
               />
             </button>
@@ -200,11 +200,10 @@ export function Carousel({
         <div className="flex items-center gap-1.5">
           <span
             aria-hidden="true"
-            className="text-xs tabular-nums text-muted-foreground mr-1"
+            className="text-muted-foreground mr-1 text-xs tabular-nums"
           >
             {pad(index + 1)} / {pad(total)}
           </span>
-
         </div>
       </div>
 

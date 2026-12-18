@@ -42,4 +42,3 @@ export const initialGuestbookEntries: GuestbookEntry[] = [
     likes: 4,
   },
 ];
-

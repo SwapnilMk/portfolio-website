@@ -8,9 +8,7 @@
   --tray-bg: rgb(244 244 243);
   --tray-ring: rgb(37 35 36 / 0.055);
   --card-bg: rgb(255 255 255);
-  --card-shadow:
-    0 1px 2px rgb(37 35 36 / 0.04),
-    0 0 0 1px rgb(37 35 36 / 0.05);
+  --card-shadow: 0 1px 2px rgb(37 35 36 / 0.04), 0 0 0 1px rgb(37 35 36 / 0.05);
   --copy-hover-bg: rgb(37 35 36 / 0.065);
   --copy-check: rgb(34 122 75);
   --copy-check-bg: rgb(34 122 75 / 0.11);
@@ -45,9 +43,7 @@
   --tray-bg: rgb(20 20 23);
   --tray-ring: rgb(244 241 234 / 0.075);
   --card-bg: rgb(9 9 11);
-  --card-shadow:
-    0 1px 2px rgb(0 0 0 / 0.4),
-    0 0 0 1px rgb(244 241 234 / 0.075);
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 0 0 1px rgb(244 241 234 / 0.075);
   --copy-hover-bg: rgb(244 241 234 / 0.09);
   --copy-check: rgb(110 231 168);
   --copy-check-bg: rgb(110 231 168 / 0.14);
@@ -97,21 +93,41 @@
   height: 15px;
 }
 
-.reactIcon { color: rgb(8 126 164); }
-:global(.dark) .reactIcon { color: rgb(88 196 220); }
+.reactIcon {
+  color: rgb(8 126 164);
+}
+:global(.dark) .reactIcon {
+  color: rgb(88 196 220);
+}
 
-.typescriptIcon { color: rgb(49 120 198); }
-:global(.dark) .typescriptIcon { color: rgb(96 165 250); }
+.typescriptIcon {
+  color: rgb(49 120 198);
+}
+:global(.dark) .typescriptIcon {
+  color: rgb(96 165 250);
+}
 
-.javascriptIcon { color: rgb(234 179 8); }
+.javascriptIcon {
+  color: rgb(234 179 8);
+}
 
-.terminalIcon { color: var(--muted-ink); }
+.terminalIcon {
+  color: var(--muted-ink);
+}
 
-.jsonIcon { color: rgb(194 109 24); }
-:global(.dark) .jsonIcon { color: rgb(245 158 11); }
+.jsonIcon {
+  color: rgb(194 109 24);
+}
+:global(.dark) .jsonIcon {
+  color: rgb(245 158 11);
+}
 
-.htmlIcon { color: rgb(217 83 47); }
-:global(.dark) .htmlIcon { color: rgb(251 146 60); }
+.htmlIcon {
+  color: rgb(217 83 47);
+}
+:global(.dark) .htmlIcon {
+  color: rgb(251 146 60);
+}
 
 .separator {
   flex: none;
@@ -195,7 +211,9 @@
   stroke-width: 1.65;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: opacity 150ms var(--ease-out), transform 170ms var(--ease-out);
+  transition:
+    opacity 150ms var(--ease-out),
+    transform 170ms var(--ease-out);
 }
 
 .copyCheck,
@@ -248,7 +266,8 @@
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-family:
+    ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
   font-size: 0.8125rem;
   font-weight: 450;
   line-height: 1.65;
@@ -271,17 +290,40 @@
   white-space: pre;
 }
 
-.keyword { color: var(--syn-keyword); }
-.string { color: var(--syn-string); }
-.comment { color: var(--syn-comment); font-style: italic; }
-.number { color: var(--syn-number); }
-.tag { color: var(--syn-tag); }
-.component { color: var(--syn-component); }
-.attr { color: var(--syn-attr); }
-.fn { color: var(--syn-fn); }
-.punct { color: var(--syn-punct); }
-.flag { color: var(--syn-flag); }
-.property { color: var(--syn-property); }
+.keyword {
+  color: var(--syn-keyword);
+}
+.string {
+  color: var(--syn-string);
+}
+.comment {
+  color: var(--syn-comment);
+  font-style: italic;
+}
+.number {
+  color: var(--syn-number);
+}
+.tag {
+  color: var(--syn-tag);
+}
+.component {
+  color: var(--syn-component);
+}
+.attr {
+  color: var(--syn-attr);
+}
+.fn {
+  color: var(--syn-fn);
+}
+.punct {
+  color: var(--syn-punct);
+}
+.flag {
+  color: var(--syn-flag);
+}
+.property {
+  color: var(--syn-property);
+}
 
 .status {
   position: absolute;

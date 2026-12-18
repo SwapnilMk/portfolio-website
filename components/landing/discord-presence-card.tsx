@@ -1,20 +1,6 @@
 "use client";
 
 import {
-  ActivityType,
-  getActivityImageUrl,
-  getPrimaryActivity,
-  statusDotColorMap,
-  type DiscordStatus as DiscordStatusType,
-  type LanyardData,
-} from "@/lib/discord-status";
-import { personalClientConfig } from "@/config/site-client";
-import { socialsConfig } from "@/config/socials";
-import { trackEvent } from "@/lib/analytics";
-import { useQuery } from "@/lib/react-query";
-import { useCopy } from "@/lib/use-copy";
-import { cn } from "@/lib/utils";
-import {
   CodingActivityIcon,
   CompetingActivityIcon,
   GenericActivityIcon,
@@ -25,7 +11,21 @@ import {
 } from "@/components/landing/discord-activity-icons";
 import { PresenceSkeleton } from "@/components/landing/discord-status";
 import { CopyStatusIcon } from "@/components/showcase/copy-status-icon";
+import { personalClientConfig } from "@/config/site-client";
+import { socialsConfig } from "@/config/socials";
+import { trackEvent } from "@/lib/analytics";
+import {
+  ActivityType,
+  getActivityImageUrl,
+  getPrimaryActivity,
+  statusDotColorMap,
+  type DiscordStatus as DiscordStatusType,
+  type LanyardData,
+} from "@/lib/discord-status";
+import { useQuery } from "@/lib/react-query";
 import type { CopyStatus } from "@/lib/use-copy";
+import { useCopy } from "@/lib/use-copy";
+import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { useState, type CSSProperties } from "react";
 import styles from "./discord-presence-card.module.css";
@@ -127,7 +127,13 @@ function describePresence(data: LanyardData | undefined): Presence {
   };
 }
 
-function Artwork({ presence, active }: { presence: Presence; active: boolean }) {
+function Artwork({
+  presence,
+  active,
+}: {
+  presence: Presence;
+  active: boolean;
+}) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const FallbackIcon = presence.fallbackIcon ?? GenericActivityIcon;
   const showImage = presence.image && failedSrc !== presence.image;
@@ -137,7 +143,7 @@ function Artwork({ presence, active }: { presence: Presence; active: boolean }) 
       <div
         key={presence.image ?? presence.title}
         className={cn(
-          "absolute inset-0 flex items-center justify-center text-muted-foreground",
+          "text-muted-foreground absolute inset-0 flex items-center justify-center",
           styles.artworkEnter,
         )}
       >
@@ -161,7 +167,10 @@ function Artwork({ presence, active }: { presence: Presence; active: boolean }) 
         )}
       </div>
       {presence.status && (
-        <span aria-hidden="true" className="absolute -bottom-0.5 -right-0.5 size-2">
+        <span
+          aria-hidden="true"
+          className="absolute -right-0.5 -bottom-0.5 size-2"
+        >
           {presence.status === "online" && active && (
             /* A slow halo says "live" without pulling focus from the quote. */
             <span
@@ -175,7 +184,7 @@ function Artwork({ presence, active }: { presence: Presence; active: boolean }) 
           <span
             key={presence.status}
             className={cn(
-              "absolute inset-0 rounded-full ring-[1.5px] ring-background",
+              "ring-background absolute inset-0 rounded-full ring-[1.5px]",
               statusDotColorMap[presence.status],
               styles.statusDotPop,
             )}
@@ -190,18 +199,23 @@ const STATIC_BAR_SCALES = [0.5, 0.9, 0.65] as const;
 
 function ListeningBars({ active }: { active: boolean }) {
   return (
-    <span aria-hidden="true" className="inline-flex h-2 shrink-0 items-end gap-px">
+    <span
+      aria-hidden="true"
+      className="inline-flex h-2 shrink-0 items-end gap-px"
+    >
       {[0, 1, 2].map((bar) => (
         <span
           key={bar}
           className={cn(
-            "h-full w-0.5 origin-bottom rounded-full bg-success",
+            "bg-success h-full w-0.5 origin-bottom rounded-full",
             active && styles.listeningBar,
           )}
           style={
             active
               ? ({ animationDelay: `${bar * 160}ms` } as CSSProperties)
-              : ({ transform: `scaleY(${STATIC_BAR_SCALES[bar]})` } as CSSProperties)
+              : ({
+                  transform: `scaleY(${STATIC_BAR_SCALES[bar]})`,
+                } as CSSProperties)
           }
         />
       ))}
@@ -241,7 +255,7 @@ function CopyHandleButton() {
         type="button"
         onClick={handleCopy}
         aria-label={`Copy Discord username ${discordSocial.copyValue}`}
-        className="micro-transition inline-flex h-6 shrink-0 cursor-pointer items-center gap-1 rounded-md px-1.5 font-mono text-[10px] text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20 motion-safe:active:scale-95"
+        className="micro-transition text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-foreground/20 inline-flex h-6 shrink-0 cursor-pointer items-center gap-1 rounded-md px-1.5 font-mono text-[10px] focus-visible:ring-1 focus-visible:outline-none motion-safe:active:scale-95"
       >
         <CopyStatusIcon
           status={status}
@@ -266,7 +280,9 @@ function CopyHandleButton() {
                 )}
                 style={{
                   opacity: isActive ? 1 : 0,
-                  transform: isActive ? "translateY(0)" : `translateY(${offset}px)`,
+                  transform: isActive
+                    ? "translateY(0)"
+                    : `translateY(${offset}px)`,
                 }}
               >
                 {labels[labelStatus]}
@@ -308,11 +324,11 @@ export function PresenceCard({ poll }: { poll: boolean }) {
           key={`${presence.title}\n${presence.subtitle}`}
           className={styles.presenceEnter}
         >
-          <p className="truncate text-xs font-medium leading-tight tracking-tight text-foreground">
+          <p className="text-foreground truncate text-xs leading-tight font-medium tracking-tight">
             {presence.title}
           </p>
           {presence.subtitle && (
-            <p className="flex min-w-0 items-center gap-1.5 text-[11px] leading-tight text-muted-foreground">
+            <p className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-[11px] leading-tight">
               {presence.listening && <ListeningBars active={poll} />}
               <span className="truncate">{presence.subtitle}</span>
             </p>

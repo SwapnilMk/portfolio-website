@@ -15,8 +15,16 @@
 .utility,
 .githubLink {
   --surface-fill: var(--secondary);
-  --surface-top: color-mix(in oklch, var(--surface-fill) 62%, var(--background));
-  --surface-bottom: color-mix(in oklch, var(--surface-fill) 94%, var(--foreground));
+  --surface-top: color-mix(
+    in oklch,
+    var(--surface-fill) 62%,
+    var(--background)
+  );
+  --surface-bottom: color-mix(
+    in oklch,
+    var(--surface-fill) 94%,
+    var(--foreground)
+  );
   --surface-highlight: color-mix(in oklch, var(--background) 85%, transparent);
   --surface-lip: color-mix(in oklch, var(--foreground) 7%, transparent);
   --surface-ring: color-mix(in oklch, var(--foreground) 12%, transparent);
@@ -28,8 +36,16 @@
 :global(.dark) .tab,
 :global(.dark) .utility,
 :global(.dark) .githubLink {
-  --surface-top: color-mix(in oklch, var(--surface-fill) 92%, var(--foreground));
-  --surface-bottom: color-mix(in oklch, var(--surface-fill) 86%, var(--background));
+  --surface-top: color-mix(
+    in oklch,
+    var(--surface-fill) 92%,
+    var(--foreground)
+  );
+  --surface-bottom: color-mix(
+    in oklch,
+    var(--surface-fill) 86%,
+    var(--background)
+  );
   --surface-highlight: color-mix(in oklch, var(--foreground) 14%, transparent);
   --surface-lip: color-mix(in oklch, var(--background) 42%, transparent);
   --surface-ring: color-mix(in oklch, var(--foreground) 13%, transparent);
@@ -63,7 +79,11 @@
   height: 28.8px;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(180deg, var(--surface-top), var(--surface-bottom));
+  background: linear-gradient(
+    180deg,
+    var(--surface-top),
+    var(--surface-bottom)
+  );
   box-shadow:
     inset 0 1px 0 var(--surface-highlight),
     inset 0 -1px 0 var(--surface-lip),
@@ -105,7 +125,11 @@
 :global(.dark) .accent {
   --surface-fill: color-mix(in oklch, var(--primary) 17%, var(--background));
   --surface-top: color-mix(in oklch, var(--surface-fill) 88%, var(--primary));
-  --surface-bottom: color-mix(in oklch, var(--surface-fill) 84%, var(--background));
+  --surface-bottom: color-mix(
+    in oklch,
+    var(--surface-fill) 84%,
+    var(--background)
+  );
   --surface-highlight: color-mix(in oklch, var(--primary) 28%, transparent);
   --surface-ring: color-mix(in oklch, var(--primary) 30%, transparent);
 }
@@ -126,7 +150,11 @@
 :global(.dark) .tab[data-state="open"],
 :global(.dark) .mobileTrigger {
   --surface-top: var(--foreground);
-  --surface-bottom: color-mix(in oklch, var(--foreground) 88%, var(--background));
+  --surface-bottom: color-mix(
+    in oklch,
+    var(--foreground) 88%,
+    var(--background)
+  );
   --surface-highlight: color-mix(in oklch, var(--foreground) 65%, transparent);
   --surface-lip: color-mix(in oklch, var(--background) 20%, transparent);
   --surface-ring: color-mix(in oklch, var(--foreground) 30%, transparent);
@@ -134,9 +162,17 @@
 
 .accent[data-active="true"] {
   --surface-fill: var(--primary);
-  --surface-top: color-mix(in oklch, var(--primary) 88%, var(--primary-foreground));
+  --surface-top: color-mix(
+    in oklch,
+    var(--primary) 88%,
+    var(--primary-foreground)
+  );
   --surface-bottom: color-mix(in oklch, var(--primary) 92%, var(--foreground));
-  --surface-highlight: color-mix(in oklch, var(--primary-foreground) 26%, transparent);
+  --surface-highlight: color-mix(
+    in oklch,
+    var(--primary-foreground) 26%,
+    transparent
+  );
   --surface-lip: color-mix(in oklch, var(--foreground) 18%, transparent);
   --surface-ring: color-mix(in oklch, var(--primary) 45%, transparent);
   --tab-ink: var(--primary-foreground);
@@ -144,9 +180,17 @@
 
 :global(.dark) .accent[data-active="true"] {
   --surface-top: color-mix(in oklch, var(--primary) 88%, var(--foreground));
-  --surface-bottom: color-mix(in oklch, var(--primary) 86%, var(--primary-foreground));
+  --surface-bottom: color-mix(
+    in oklch,
+    var(--primary) 86%,
+    var(--primary-foreground)
+  );
   --surface-highlight: color-mix(in oklch, var(--foreground) 32%, transparent);
-  --surface-lip: color-mix(in oklch, var(--primary-foreground) 35%, transparent);
+  --surface-lip: color-mix(
+    in oklch,
+    var(--primary-foreground) 35%,
+    transparent
+  );
   --surface-ring: color-mix(in oklch, var(--primary) 45%, transparent);
 }
 
@@ -199,20 +243,48 @@
   .tab:hover,
   .utility:hover,
   .githubLink:hover {
-    --surface-fill: color-mix(in oklch, var(--secondary) 92%, var(--foreground));
+    --surface-fill: color-mix(
+      in oklch,
+      var(--secondary) 92%,
+      var(--foreground)
+    );
     --surface-ring: color-mix(in oklch, var(--foreground) 18%, transparent);
-    --surface-shadow-sm: color-mix(in oklch, var(--foreground) 14%, transparent);
-    --surface-shadow-lg: color-mix(in oklch, var(--foreground) 12%, transparent);
+    --surface-shadow-sm: color-mix(
+      in oklch,
+      var(--foreground) 14%,
+      transparent
+    );
+    --surface-shadow-lg: color-mix(
+      in oklch,
+      var(--foreground) 12%,
+      transparent
+    );
   }
 
   :global(.dark) .tab:hover,
   :global(.dark) .utility:hover,
   :global(.dark) .githubLink:hover {
-    --surface-fill: color-mix(in oklch, var(--secondary) 86%, var(--foreground));
-    --surface-highlight: color-mix(in oklch, var(--foreground) 20%, transparent);
+    --surface-fill: color-mix(
+      in oklch,
+      var(--secondary) 86%,
+      var(--foreground)
+    );
+    --surface-highlight: color-mix(
+      in oklch,
+      var(--foreground) 20%,
+      transparent
+    );
     --surface-ring: color-mix(in oklch, var(--foreground) 20%, transparent);
-    --surface-shadow-sm: color-mix(in oklch, var(--background) 85%, transparent);
-    --surface-shadow-lg: color-mix(in oklch, var(--background) 65%, transparent);
+    --surface-shadow-sm: color-mix(
+      in oklch,
+      var(--background) 85%,
+      transparent
+    );
+    --surface-shadow-lg: color-mix(
+      in oklch,
+      var(--background) 65%,
+      transparent
+    );
   }
 
   .accent:hover {
@@ -276,8 +348,10 @@
 
   .menuItemReveal {
     animation:
-      menu-item-rise 240ms var(--motion-ease-standard) var(--item-delay, 0ms) backwards,
-      header-fade 180ms var(--motion-ease-standard) var(--item-delay, 0ms) backwards;
+      menu-item-rise 240ms var(--motion-ease-standard) var(--item-delay, 0ms)
+        backwards,
+      header-fade 180ms var(--motion-ease-standard) var(--item-delay, 0ms)
+        backwards;
   }
 }
 

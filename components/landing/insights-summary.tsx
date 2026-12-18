@@ -44,7 +44,7 @@ function Trend({
     <span
       title={insightsConfig.comparisonLabel}
       className={cn(
-        "inline-flex items-center gap-0.5 font-mono tabular-nums text-muted-foreground",
+        "text-muted-foreground inline-flex items-center gap-0.5 font-mono tabular-nums",
         positive && "text-success",
         negative && "text-destructive",
         className,
@@ -84,18 +84,18 @@ function MetricCard({
   const value = summary[metric.key];
 
   return (
-    <div className="group relative min-w-0 px-4.5 py-3.5 transition-colors hover:bg-muted/10">
+    <div className="group hover:bg-muted/10 relative min-w-0 px-4.5 py-3.5 transition-colors">
       <div
         aria-hidden="true"
         className="blueprint-bg pointer-events-none absolute inset-0 opacity-50 transition-opacity group-hover:opacity-100"
       />
       <div className="relative z-10">
-        <p className="text-xs text-muted-foreground">{metric.label}</p>
+        <p className="text-muted-foreground text-xs">{metric.label}</p>
         <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2">
           <span
             className={cn(
-              "text-[22px]/7 font-medium tracking-tight tabular-nums text-foreground",
-              value === null && "text-sm text-muted-foreground",
+              "text-foreground text-[22px]/7 font-medium tracking-tight tabular-nums",
+              value === null && "text-muted-foreground text-sm",
             )}
           >
             {format(metric.key, value)}
@@ -127,24 +127,24 @@ export function InsightsSummary({
     <div
       role="group"
       aria-label={insightsConfig.periodLabel}
-      className="relative mt-2.5 flex flex-col gap-[15px] sm:grid sm:grid-cols-4 sm:border-y sm:border-border"
+      className="sm:border-border relative mt-2.5 flex flex-col gap-[15px] sm:grid sm:grid-cols-4 sm:border-y"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-1/2 w-[15px] -translate-x-1/2 border-x border-border"
+        className="border-border pointer-events-none absolute inset-y-0 left-1/2 w-[15px] -translate-x-1/2 border-x"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-[calc(25%-11.25px)] hidden w-[15px] border-x border-border sm:block"
+        className="border-border pointer-events-none absolute inset-y-0 left-[calc(25%-11.25px)] hidden w-[15px] border-x sm:block"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-[calc(75%-3.75px)] hidden w-[15px] border-x border-border sm:block"
+        className="border-border pointer-events-none absolute inset-y-0 left-[calc(75%-3.75px)] hidden w-[15px] border-x sm:block"
       />
       {rows.map((row) => (
         <div
           key={row[0].key}
-          className="grid grid-cols-2 gap-[15px] border-y border-border sm:contents"
+          className="border-border grid grid-cols-2 gap-[15px] border-y sm:contents"
         >
           {row.map((metric) => (
             <MetricCard

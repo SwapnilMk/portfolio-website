@@ -91,7 +91,7 @@ export function Guestbook({ limit = 4 }: { limit?: number }) {
           <button
             type="button"
             onClick={() => setShowForm((s) => !s)}
-            className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-dashed px-2.5 py-1 font-mono text-[11px] text-muted-foreground transition-colors hover:bg-muted/30 hover:text-foreground"
+            className="text-muted-foreground hover:bg-muted/30 hover:text-foreground inline-flex cursor-pointer items-center gap-1 rounded-md border border-dashed px-2.5 py-1 font-mono text-[11px] transition-colors"
           >
             <Plus className="size-3" />
             Leave a note
@@ -99,7 +99,7 @@ export function Guestbook({ limit = 4 }: { limit?: number }) {
           {limit > 0 && (
             <Link
               href="/guestbook"
-              className="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+              className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 font-mono text-xs transition-colors"
             >
               View all
               <ArrowUpRight className="size-3.5" />
@@ -111,7 +111,7 @@ export function Guestbook({ limit = 4 }: { limit?: number }) {
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="space-y-3 border-t border-dashed bg-muted/10 px-6 py-4"
+          className="bg-muted/10 space-y-3 border-t border-dashed px-6 py-4"
         >
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <input
@@ -120,7 +120,7 @@ export function Guestbook({ limit = 4 }: { limit?: number }) {
               placeholder="Your name"
               value={author}
               onChange={(e) => setAuthor(e.target.value)}
-              className="h-9 rounded-md border bg-background px-3 text-sm outline-none focus:border-primary"
+              className="bg-background focus:border-primary h-9 rounded-md border px-3 text-sm outline-none"
             />
             <input
               type="text"
@@ -128,20 +128,20 @@ export function Guestbook({ limit = 4 }: { limit?: number }) {
               placeholder="Write a short note..."
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="h-9 rounded-md border bg-background px-3 text-sm outline-none focus:border-primary"
+              className="bg-background focus:border-primary h-9 rounded-md border px-3 text-sm outline-none"
             />
           </div>
           <div className="flex justify-end gap-2">
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="cursor-pointer px-3 py-1 font-mono text-xs text-muted-foreground hover:text-foreground"
+              className="text-muted-foreground hover:text-foreground cursor-pointer px-3 py-1 font-mono text-xs"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="cursor-pointer rounded-md bg-foreground px-3.5 py-1 font-mono text-xs text-background hover:opacity-90"
+              className="bg-foreground text-background cursor-pointer rounded-md px-3.5 py-1 font-mono text-xs hover:opacity-90"
             >
               Post note
             </button>
@@ -160,18 +160,20 @@ export function Guestbook({ limit = 4 }: { limit?: number }) {
           >
             <div className="space-y-2">
               {entry.pinned && (
-                <span className="inline-flex items-center gap-1 rounded-sm border border-dashed px-1.5 py-0.5 font-mono text-[10px] text-primary">
+                <span className="text-primary inline-flex items-center gap-1 rounded-sm border border-dashed px-1.5 py-0.5 font-mono text-[10px]">
                   <Pin className="size-2.5" />
                   Pinned
                 </span>
               )}
-              <p className="text-sm leading-relaxed text-foreground">
+              <p className="text-foreground text-sm leading-relaxed">
                 &ldquo;{entry.message}&rdquo;
               </p>
             </div>
 
-            <div className="mt-4 flex items-center justify-between text-xs text-muted-foreground">
-              <span className="font-medium text-foreground">{entry.author}</span>
+            <div className="text-muted-foreground mt-4 flex items-center justify-between text-xs">
+              <span className="text-foreground font-medium">
+                {entry.author}
+              </span>
               <div className="flex items-center gap-3">
                 <button
                   type="button"
@@ -182,10 +184,7 @@ export function Guestbook({ limit = 4 }: { limit?: number }) {
                   )}
                 >
                   <Heart
-                    className={cn(
-                      "size-3",
-                      liked[entry.id] && "fill-current",
-                    )}
+                    className={cn("size-3", liked[entry.id] && "fill-current")}
                   />
                   <span>{entry.likes}</span>
                 </button>

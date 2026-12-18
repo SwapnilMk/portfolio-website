@@ -1,5 +1,8 @@
 "use client";
 
+import { insightsConfig } from "@/config/insights";
+import type { InsightPoint } from "@/config/types";
+import { cn } from "@/lib/utils";
 import {
   useEffect,
   useId,
@@ -8,9 +11,6 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
-import { insightsConfig } from "@/config/insights";
-import type { InsightPoint } from "@/config/types";
-import { cn } from "@/lib/utils";
 
 const FALLBACK_WIDTH = 720;
 const HEIGHT = 117;
@@ -173,15 +173,11 @@ export function InsightsChart({ points }: { points: InsightPoint[] }) {
 
   return (
     <figure className="mt-5 min-w-0">
-      <figcaption className="mb-1 flex items-center gap-4 px-4.5 text-[10px] text-muted-foreground">
+      <figcaption className="text-muted-foreground mb-1 flex items-center gap-4 px-4.5 text-[10px]">
         {SERIES.map((metric) => (
           <span key={metric.key} className="inline-flex items-center gap-1.5">
             <svg aria-hidden="true" width="16" height="8" viewBox="0 0 16 8">
-              <path
-                d="M0 4H16"
-                stroke={metric.color}
-                strokeWidth={2}
-              />
+              <path d="M0 4H16" stroke={metric.color} strokeWidth={2} />
             </svg>
             {metric.label}
           </span>
@@ -200,7 +196,7 @@ export function InsightsChart({ points }: { points: InsightPoint[] }) {
         aria-valuemax={points.length - 1}
         aria-valuenow={sliderIndex}
         aria-valuetext={`${fullDate.format(new Date(`${sliderPoint.date}T00:00:00Z`))} UTC, ${number.format(sliderPoint.visitors)} ${sliderPoint.visitors === 1 ? insightsConfig.visitor : insightsConfig.visitors}, ${number.format(sliderPoint.pageviews)} ${sliderPoint.pageviews === 1 ? insightsConfig.view : insightsConfig.views}`}
-        className="relative touch-pan-y outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        className="focus-visible:ring-ring relative touch-pan-y outline-none focus-visible:ring-2 focus-visible:ring-inset"
         style={{ height: TOP + HEIGHT }}
         onPointerMove={selectAtPointer}
         onPointerDown={(event) => {
@@ -261,7 +257,7 @@ export function InsightsChart({ points }: { points: InsightPoint[] }) {
         <div aria-hidden="true" className="pointer-events-none select-none">
           <span className={cn(FADE, active ? "opacity-0" : "opacity-100")}>
             <span
-              className="absolute top-2 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] text-muted-foreground"
+              className="text-muted-foreground absolute top-2 -translate-x-1/2 font-mono text-[10px] whitespace-nowrap"
               style={{ left: clampLeft(peak.x) }}
             >
               {insightsConfig.peakLabel}{" "}
@@ -270,7 +266,7 @@ export function InsightsChart({ points }: { points: InsightPoint[] }) {
               </span>
             </span>
             <span
-              className="absolute w-px bg-foreground/15"
+              className="bg-foreground/15 absolute w-px"
               style={{
                 left: peak.x,
                 top: 24,
@@ -282,7 +278,7 @@ export function InsightsChart({ points }: { points: InsightPoint[] }) {
               style={{ left: today.x - 4, top: TOP + today.y }}
             >
               <span className="absolute inset-0 rounded-full bg-[rgb(var(--footer-earth-ocean))] opacity-50 motion-safe:animate-ping" />
-              <span className="absolute inset-0 rounded-full bg-[rgb(var(--footer-earth-ocean))] ring-2 ring-background" />
+              <span className="ring-background absolute inset-0 rounded-full bg-[rgb(var(--footer-earth-ocean))] ring-2" />
             </span>
           </span>
           <span className={cn(FADE, active ? "opacity-100" : "opacity-0")}>
@@ -298,7 +294,7 @@ export function InsightsChart({ points }: { points: InsightPoint[] }) {
             />
             <span
               className={cn(
-                "absolute left-0 top-2 whitespace-nowrap rounded-full bg-foreground px-2.5 py-1 text-[11px] font-medium tabular-nums text-background",
+                "bg-foreground text-background absolute top-2 left-0 rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap tabular-nums",
                 motion,
               )}
               style={{ transform: `translateX(${pillX}px) translateX(-50%)` }}
@@ -323,7 +319,7 @@ export function InsightsChart({ points }: { points: InsightPoint[] }) {
               <span
                 key={metric.key}
                 className={cn(
-                  "absolute left-0 top-0 size-2.5 rounded-full ring-[3px] ring-background",
+                  "ring-background absolute top-0 left-0 size-2.5 rounded-full ring-[3px]",
                   motion,
                 )}
                 style={{

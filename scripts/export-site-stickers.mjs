@@ -3,6 +3,7 @@ import path from "node:path";
 import zlib from "node:zlib";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { AppBadgeSticker, CoffeeSticker, PeaceHandSticker } from "stick-it-up";
 import {
   asteriskDef,
   earthDef,
@@ -19,11 +20,6 @@ import {
   sunBurstDef,
   toSvgString,
 } from "trazo-stickers/svg";
-import {
-  AppBadgeSticker,
-  CoffeeSticker,
-  PeaceHandSticker,
-} from "stick-it-up";
 
 const OUTPUT_DIR = path.resolve(process.cwd(), "public/images/stickers");
 

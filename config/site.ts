@@ -1,3 +1,4 @@
+import { BookmarkCheckIcon } from "@/components/shared/site-icons";
 import {
   bannerClientConfig,
   footerClientConfig,
@@ -13,10 +14,14 @@ import type {
   PortfolioConfig,
   TrazoColophonConfig,
 } from "@/config/types";
-import { BookmarkCheckIcon } from "@/components/shared/site-icons";
 import X from "@/public/x-icon";
 import { FaYoutube } from "react-icons/fa";
-import { SiCoursera, SiFreecodecamp, SiHackerrank, SiUdemy } from "react-icons/si";
+import {
+  SiCoursera,
+  SiFreecodecamp,
+  SiHackerrank,
+  SiUdemy,
+} from "react-icons/si";
 
 export const aboutGreetings: AboutGreetings = {
   morning: "Good morning !",

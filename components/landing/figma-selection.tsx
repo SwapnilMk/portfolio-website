@@ -25,14 +25,14 @@ export function FigmaSelection({
       {children}
       <motion.span
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-[3px] bg-primary/5 ring-1 ring-primary shadow-[0_0_12px_-4px_var(--primary)]"
+        className="bg-primary/5 ring-primary pointer-events-none absolute -inset-[3px] shadow-[0_0_12px_-4px_var(--primary)] ring-1"
         initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.35, delay: 0.32, ease: MOTION_EASE }}
       >
         {label ? (
           <motion.span
-            className="absolute -top-[13px] left-0 rounded-[3px] bg-primary px-1.5 py-0.5 font-mono text-[9px] font-medium leading-none text-primary-foreground"
+            className="bg-primary text-primary-foreground absolute -top-[13px] left-0 rounded-[3px] px-1.5 py-0.5 font-mono text-[9px] leading-none font-medium"
             initial={reduceMotion ? false : { opacity: 0, y: 3 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25, delay: 0.5, ease: MOTION_EASE }}
@@ -43,7 +43,7 @@ export function FigmaSelection({
         {HANDLES.map((position, index) => (
           <motion.span
             key={position}
-            className={`absolute size-[5px] bg-background ring-1 ring-primary ${position}`}
+            className={`bg-background ring-primary absolute size-[5px] ring-1 ${position}`}
             initial={reduceMotion ? false : { opacity: 0, scale: 0 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{

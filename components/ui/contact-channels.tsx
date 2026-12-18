@@ -47,7 +47,7 @@ const COLUMN_CLASSES: Record<1 | 2 | 3, string> = {
 /** Inline kbd, styled for use inside a tooltip. */
 function Kbd({ children }: { children: ReactNode }) {
   return (
-    <kbd className="pointer-events-none ml-1 inline-flex h-5 min-w-5 select-none items-center justify-center rounded-sm bg-background/20 px-1 font-sans text-xs font-medium text-background">
+    <kbd className="bg-background/20 text-background pointer-events-none ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-sm px-1 font-sans text-xs font-medium select-none">
       {children}
     </kbd>
   );
@@ -78,20 +78,23 @@ export function ContactChannels({
     [items],
   );
 
-  const handleCopy = useCallback((item: ContactChannelItem) => {
-    if (!item.copyValue) {
-      return;
-    }
-    navigator.clipboard
-      .writeText(item.copyValue)
-      .then(() => playCopySound(copySoundSrc))
-      .catch(() => {});
-    setCopied((prev) => ({ ...prev, [item.id]: true }));
-    window.setTimeout(
-      () => setCopied((prev) => ({ ...prev, [item.id]: false })),
-      2000,
-    );
-  }, [copySoundSrc]);
+  const handleCopy = useCallback(
+    (item: ContactChannelItem) => {
+      if (!item.copyValue) {
+        return;
+      }
+      navigator.clipboard
+        .writeText(item.copyValue)
+        .then(() => playCopySound(copySoundSrc))
+        .catch(() => {});
+      setCopied((prev) => ({ ...prev, [item.id]: true }));
+      window.setTimeout(
+        () => setCopied((prev) => ({ ...prev, [item.id]: false })),
+        2000,
+      );
+    },
+    [copySoundSrc],
+  );
 
   // Single-key copy shortcuts. Ignored while typing in editable targets.
   useEffect(() => {
@@ -141,26 +144,26 @@ export function ContactChannels({
               delay: idx * 0.045,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="relative flex h-full items-center gap-3 overflow-hidden p-4 text-left transition-colors group-hover:bg-muted/10 group-focus-visible:bg-muted/10"
+            className="group-hover:bg-muted/10 group-focus-visible:bg-muted/10 relative flex h-full items-center gap-3 overflow-hidden p-4 text-left transition-colors"
           >
             <div className="blueprint-bg pointer-events-none absolute inset-0 opacity-45 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
 
-            <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-muted-foreground/5 transition-colors group-hover:ring-muted-foreground/10 group-focus-visible:ring-muted-foreground/10" />
+            <div className="ring-muted-foreground/5 group-hover:ring-muted-foreground/10 group-focus-visible:ring-muted-foreground/10 pointer-events-none absolute inset-0 ring-1 transition-colors ring-inset" />
 
             <div className="relative z-10 flex w-full items-center gap-3">
               {item.icon ? (
-                <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-background text-muted-foreground transition-all group-hover:-translate-y-0.5 group-focus-visible:-translate-y-0.5 group-hover:text-foreground group-focus-visible:text-foreground">
+                <div className="bg-background text-muted-foreground group-hover:text-foreground group-focus-visible:text-foreground relative flex h-9 w-9 shrink-0 items-center justify-center rounded-sm transition-all group-hover:-translate-y-0.5 group-focus-visible:-translate-y-0.5">
                   {item.icon}
-                  <div className="pointer-events-none absolute inset-0 rounded-sm ring-1 ring-inset ring-muted-foreground/5" />
+                  <div className="ring-muted-foreground/5 pointer-events-none absolute inset-0 rounded-sm ring-1 ring-inset" />
                 </div>
               ) : null}
 
               <div className="flex min-w-0 flex-col">
-                <span className="text-sm font-medium leading-none">
+                <span className="text-sm leading-none font-medium">
                   {item.platform}
                 </span>
                 {item.handle ? (
-                  <span className="mt-1 truncate font-mono text-xs text-muted-foreground">
+                  <span className="text-muted-foreground mt-1 truncate font-mono text-xs">
                     {item.handle}
                   </span>
                 ) : null}
@@ -171,11 +174,11 @@ export function ContactChannels({
                   {isCopied ? (
                     <Check className="h-3.5 w-3.5 text-green-500" />
                   ) : (
-                    <Copy className="h-3.5 w-3.5 text-muted-foreground transition-colors group-hover:text-foreground group-focus-visible:text-foreground" />
+                    <Copy className="text-muted-foreground group-hover:text-foreground group-focus-visible:text-foreground h-3.5 w-3.5 transition-colors" />
                   )}
                 </div>
               ) : (
-                <ArrowRightIcon className="ml-auto size-3.5 text-muted-foreground/30 transition-transform group-hover:translate-x-0.5 group-hover:-rotate-45 group-hover:text-primary group-focus-visible:translate-x-0.5 group-focus-visible:-rotate-45 group-focus-visible:text-primary" />
+                <ArrowRightIcon className="text-muted-foreground/30 group-hover:text-primary group-focus-visible:text-primary ml-auto size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-rotate-45 group-focus-visible:translate-x-0.5 group-focus-visible:-rotate-45" />
               )}
             </div>
           </motion.div>
@@ -188,14 +191,14 @@ export function ContactChannels({
                 <button
                   type="button"
                   onClick={() => handleCopy(item)}
-                  className="group block w-full border-b border-r border-dashed text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20 focus-visible:ring-offset-0"
+                  className="group focus-visible:ring-foreground/20 block w-full border-r border-b border-dashed text-left focus-visible:ring-1 focus-visible:ring-offset-0 focus-visible:outline-none"
                 >
                   {cellContent}
                 </button>
               </TooltipTrigger>
               <TooltipContent>
                 <p>
-                  {isCopied ? "Copied!" : item.tooltip ?? "Copy"}
+                  {isCopied ? "Copied!" : (item.tooltip ?? "Copy")}
                   {item.shortcutKey ? <Kbd>{item.shortcutKey}</Kbd> : null}
                 </p>
               </TooltipContent>
@@ -210,7 +213,7 @@ export function ContactChannels({
                 href={item.href ?? "#"}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block border-b border-r border-dashed focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20 focus-visible:ring-offset-0"
+                className="group focus-visible:ring-foreground/20 block border-r border-b border-dashed focus-visible:ring-1 focus-visible:ring-offset-0 focus-visible:outline-none"
               >
                 {cellContent}
               </a>

@@ -1,5 +1,6 @@
 "use client";
 
+import { MusicPlayer } from "@/components/landing/music-player";
 import { SiteSticker } from "@/components/shared/site-sticker";
 import { heroConfig } from "@/config/hero";
 import { personalClientConfig } from "@/config/site-client";
@@ -30,11 +31,7 @@ const SiteCommandPalette = dynamic(
   { ssr: false },
 );
 
-const ROLES = [
-  "Full Stack Developer",
-  "Software Engineer",
-  "UI/UX Designer",
-];
+const ROLES = ["Full Stack Developer", "Software Engineer", "UI/UX Designer"];
 
 const locationTimeFormatter = new Intl.DateTimeFormat("en-US", {
   timeZone: personalClientConfig.location.timeZone,
@@ -128,7 +125,7 @@ export function Hero() {
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
   return (
-    <section className="relative z-20 space-y-4 px-6 pb-2 pt-0">
+    <section className="relative z-20 space-y-4 px-6 pt-0 pb-2">
       {/* Avatar overlapping banner + Live clock */}
       <div className="relative -mt-11 flex items-end justify-between">
         <div className="flex items-end gap-2.5">
@@ -141,7 +138,7 @@ export function Hero() {
                 opacity: revealed ? 1 : 0,
               }}
               transition={{ type: "spring", stiffness: 320, damping: 22 }}
-              className="pointer-events-none absolute -inset-1.5 rounded-full border-2 border-muted-foreground/50"
+              className="border-muted-foreground/50 pointer-events-none absolute -inset-1.5 rounded-full border-2"
             />
             <motion.button
               type="button"
@@ -152,12 +149,16 @@ export function Hero() {
               aria-label={
                 revealed ? "Show illustrated avatar" : "Reveal profile photo"
               }
-              className="relative size-20 shrink-0 cursor-pointer overflow-hidden rounded-full border-4 border-background bg-muted shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="border-background bg-muted focus-visible:ring-ring relative size-20 shrink-0 cursor-pointer overflow-hidden rounded-full border-4 shadow-sm focus-visible:ring-2 focus-visible:outline-none"
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={revealed ? "real" : "mascot"}
-                  initial={{ opacity: 0, scale: 0.84, rotate: revealed ? -8 : 8 }}
+                  initial={{
+                    opacity: 0,
+                    scale: 0.84,
+                    rotate: revealed ? -8 : 8,
+                  }}
                   animate={{ opacity: 1, scale: 1, rotate: 0 }}
                   exit={{ opacity: 0, scale: 0.84, rotate: revealed ? 8 : -8 }}
                   transition={{ type: "spring", stiffness: 380, damping: 24 }}
@@ -174,7 +175,7 @@ export function Hero() {
                     sizes="80px"
                     className={cn(
                       "object-cover",
-                      revealed && "grayscale contrast-110",
+                      revealed && "contrast-110 grayscale",
                     )}
                     priority
                   />
@@ -183,11 +184,11 @@ export function Hero() {
             </motion.button>
           </div>
 
-          <div className="mb-2 hidden select-none items-center gap-1.5 font-serif text-sm italic text-muted-foreground sm:flex">
+          <div className="text-muted-foreground mb-2 hidden items-center gap-1.5 font-serif text-sm italic select-none sm:flex">
             <motion.svg
               viewBox="0 0 28 16"
               fill="none"
-              className="h-3.5 w-6 text-muted-foreground/70"
+              className="text-muted-foreground/70 h-3.5 w-6"
               aria-hidden="true"
               animate={{ x: revealed ? -2 : 0 }}
               transition={{ type: "spring", stiffness: 350, damping: 20 }}
@@ -214,7 +215,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="mb-2 flex flex-wrap items-center justify-end gap-2 font-mono text-xs text-muted-foreground">
+        <div className="text-muted-foreground mb-2 flex flex-wrap items-center justify-end gap-2 font-mono text-xs">
           <span className="inline-flex items-center gap-1">
             <MapPin className="size-3.5 shrink-0" />
             <span>{personalClientConfig.location.label}</span>
@@ -222,7 +223,7 @@ export function Hero() {
           <span aria-hidden="true" className="text-muted-foreground/50">
             ·
           </span>
-          <span className="inline-flex items-center gap-1 border-b border-dotted border-muted-foreground/50 pb-px">
+          <span className="border-muted-foreground/50 inline-flex items-center gap-1 border-b border-dotted pb-px">
             <AnimatedClock time={locationTime} />
             <span>IST</span>
           </span>
@@ -246,7 +247,7 @@ export function Hero() {
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               exit={{ opacity: 0, y: -8, filter: "blur(4px)" }}
               transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-              className="text-sm font-medium text-muted-foreground"
+              className="text-muted-foreground text-sm font-medium"
             >
               {ROLES[roleIndex]}
             </motion.p>
@@ -260,14 +261,14 @@ export function Hero() {
           href="/resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-8 items-center gap-1.5 rounded-full bg-foreground px-3.5 text-xs font-medium text-background transition-opacity hover:opacity-90"
+          className="bg-foreground text-background inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-xs font-medium transition-opacity hover:opacity-90"
         >
           <FileText className="size-3.5" />
           Resume
         </Link>
         <Link
           href="/#contact"
-          className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+          className="border-border bg-background text-foreground hover:bg-muted inline-flex h-8 items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors"
         >
           <MessageCircle className="size-3.5" />
           Let&apos;s Talk
@@ -277,7 +278,7 @@ export function Hero() {
       {/* Headline + Description matching adityaojha-main design */}
       <div className="space-y-1.5 pt-1">
         <h2
-          className={`${styles.headline} no-js-visible text-lg font-semibold leading-[1.05] tracking-tight text-balance`}
+          className={`${styles.headline} no-js-visible text-lg leading-[1.05] font-semibold tracking-tight text-balance`}
         >
           <span className="whitespace-nowrap">
             {heroConfig.headlineBefore}{" "}
@@ -297,14 +298,14 @@ export function Hero() {
         </h2>
 
         <p
-          className={`${styles.description} no-js-visible text-sm text-muted-foreground max-sm:text-xs`}
+          className={`${styles.description} no-js-visible text-muted-foreground text-sm max-sm:text-xs`}
         >
           {afterHighlight === undefined ? (
             heroConfig.description
           ) : (
             <>
               {beforeHighlight}
-              <span className="underline decoration-border/50 underline-offset-4">
+              <span className="decoration-border/50 underline underline-offset-4">
                 {heroConfig.descriptionHighlight}
               </span>
               {afterHighlight}
@@ -316,7 +317,7 @@ export function Hero() {
       <div>
         <Link
           href="/#about"
-          className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+          className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-xs font-medium transition-colors"
         >
           More about me <ArrowRight className="size-3.5" />
         </Link>
@@ -329,10 +330,12 @@ export function Hero() {
             key={social.id}
             href={social.href ?? "#"}
             target={social.action === "external" ? "_blank" : undefined}
-            rel={social.action === "external" ? "noopener noreferrer" : undefined}
+            rel={
+              social.action === "external" ? "noopener noreferrer" : undefined
+            }
             aria-label={social.platform}
             title={`${social.platform} (${social.handle})`}
-            className="text-muted-foreground transition-colors hover:text-foreground"
+            className="text-muted-foreground hover:text-foreground transition-colors"
           >
             {socialIconMap[social.icon]}
           </Link>
@@ -344,7 +347,7 @@ export function Hero() {
           rel="noopener noreferrer"
           aria-label="Resume PDF"
           title="Resume PDF"
-          className="text-muted-foreground transition-colors hover:text-foreground"
+          className="text-muted-foreground hover:text-foreground transition-colors"
         >
           <FileText className="size-4" />
         </Link>
@@ -357,11 +360,13 @@ export function Hero() {
           }}
           aria-label="Open command terminal"
           title="Open command palette (⌘K)"
-          className="cursor-pointer text-muted-foreground transition-colors hover:text-foreground"
+          className="text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
         >
           <Terminal className="size-4" />
         </button>
       </div>
+
+      <MusicPlayer />
 
       {paletteMounted && (
         <SiteCommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />

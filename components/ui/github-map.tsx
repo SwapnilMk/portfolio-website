@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/lib/utils";
 import { Star } from "lucide-react";
 import {
   memo,
@@ -32,7 +33,6 @@ import {
   sunBurstDef,
   type StickerDef,
 } from "trazo-stickers/svg";
-import { cn } from "@/lib/utils";
 
 const DAY_MS = 86_400_000;
 const CELL_SIZE = 13;
@@ -78,15 +78,7 @@ export interface GitHubCalendarLabels {
   newRepository?: string;
   star?: string;
   stars?: string;
-  weekdays?: readonly [
-    string,
-    string,
-    string,
-    string,
-    string,
-    string,
-    string,
-  ];
+  weekdays?: readonly [string, string, string, string, string, string, string];
 }
 
 export interface GitHubCalendarProps {
@@ -408,7 +400,7 @@ const CalendarGrid = memo(function CalendarGrid({
                 {day.upcoming && (
                   <span
                     aria-hidden="true"
-                    className="size-3 rounded-full ring-1 ring-inset ring-border"
+                    className="ring-border size-3 rounded-full ring-1 ring-inset"
                   />
                 )}
                 {day.inRange && (
@@ -419,7 +411,7 @@ const CalendarGrid = memo(function CalendarGrid({
                     data-index={index}
                     data-date={day.date}
                     data-count={day.count ?? "missing"}
-                    className="group relative flex size-full cursor-pointer items-center justify-center rounded-full outline-none hover:z-10 focus-visible:z-10 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-foreground"
+                    className="group focus-visible:ring-foreground relative flex size-full cursor-pointer items-center justify-center rounded-full outline-none hover:z-10 focus-visible:z-10 focus-visible:ring-1 focus-visible:ring-inset"
                   >
                     {stickerDef ? (
                       <span
@@ -437,8 +429,8 @@ const CalendarGrid = memo(function CalendarGrid({
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "pointer-events-none inline-flex size-3 select-none items-center justify-center rounded-full font-mono font-semibold leading-none tabular-nums group-hover:ring-1 group-hover:ring-foreground/60",
-                          day.count === null && "ring-1 ring-inset ring-border",
+                          "group-hover:ring-foreground/60 pointer-events-none inline-flex size-3 items-center justify-center rounded-full font-mono leading-none font-semibold tabular-nums select-none group-hover:ring-1",
+                          day.count === null && "ring-border ring-1 ring-inset",
                           showCounts &&
                             day.count !== null &&
                             day.count > 0 &&
@@ -530,7 +522,8 @@ function GitHubCalendarView({
   const monthSpans = useMemo(() => {
     const leadingColumns = calendar.months[0]?.column ?? 0;
     const items = calendar.months.map(({ date, column }, index) => {
-      const nextColumn = calendar.months[index + 1]?.column ?? calendar.weekCount;
+      const nextColumn =
+        calendar.months[index + 1]?.column ?? calendar.weekCount;
       return {
         date,
         column,
@@ -843,14 +836,14 @@ function GitHubCalendarView({
         ref={scroller}
         onScroll={() => hideTooltip(true)}
         style={scrollerWidth ? { maxWidth: scrollerWidth } : undefined}
-        className="no-scrollbar mx-auto snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="no-scrollbar mx-auto snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto overflow-y-hidden overscroll-x-contain pb-1 [&::-webkit-scrollbar]:hidden"
       >
         <div
           className="mx-auto w-max"
           style={{ width: calendar.weekCount * CELL_SIZE }}
         >
           <div
-            className="mb-1 flex h-4 items-center font-mono text-[10px] text-muted-foreground"
+            className="text-muted-foreground mb-1 flex h-4 items-center font-mono text-[10px]"
             aria-hidden="true"
           >
             {monthSpans.leadingColumns > 0 && (
@@ -897,7 +890,7 @@ function GitHubCalendarView({
           role="tooltip"
           aria-hidden={!tooltipVisible}
           className={cn(
-            "pointer-events-none absolute left-0 top-0 z-50 w-max max-w-xs rounded-md bg-foreground px-3 py-1.5 text-xs text-background will-change-transform",
+            "bg-foreground text-background pointer-events-none absolute top-0 left-0 z-50 w-max max-w-xs rounded-md px-3 py-1.5 text-xs will-change-transform",
             tooltipMotion,
             tooltipVisible ? "opacity-100" : "opacity-0",
           )}
@@ -928,7 +921,7 @@ function GitHubCalendarView({
           <span
             aria-hidden="true"
             className={cn(
-              "absolute left-0 size-2 rounded-[1.5px] bg-foreground",
+              "bg-foreground absolute left-0 size-2 rounded-[1.5px]",
               tooltipGliding
                 ? "transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
                 : undefined,
@@ -945,7 +938,7 @@ function GitHubCalendarView({
 
       {showLegend && (
         <div
-          className="mt-2 flex items-center justify-center gap-1.5 font-mono text-[10px] text-muted-foreground"
+          className="text-muted-foreground mt-2 flex items-center justify-center gap-1.5 font-mono text-[10px]"
           aria-label={copy.legend}
         >
           <span>{copy.less}</span>

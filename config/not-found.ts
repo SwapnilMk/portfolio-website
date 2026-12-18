@@ -3,8 +3,7 @@ export const notFoundConfig = {
   code: "404",
   label: "Page not found",
   heading: "Took a wrong turn.",
-  description:
-    "This page isn't here. Let's get you back on familiar ground.",
+  description: "This page isn't here. Let's get you back on familiar ground.",
   moleNote: "This way?",
   foundNote: "Found it!",
   foxNote: "z z z",

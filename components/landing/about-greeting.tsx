@@ -1,7 +1,7 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import type { AboutGreetings } from "@/config/types";
+import { useSyncExternalStore } from "react";
 
 function subscribe(onChange: () => void) {
   const interval = window.setInterval(onChange, 60_000);

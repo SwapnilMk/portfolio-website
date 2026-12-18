@@ -4,7 +4,7 @@ export const VisitorCounterSkeleton = () => {
   return (
     <div
       aria-hidden="true"
-      className="h-10 w-52 animate-pulse rounded-full bg-muted"
+      className="bg-muted h-10 w-52 animate-pulse rounded-full"
     />
   );
 };

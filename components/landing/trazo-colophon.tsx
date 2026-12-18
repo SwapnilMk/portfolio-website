@@ -13,7 +13,7 @@ export function TrazoColophon({ className }: { className?: string }) {
       asChild
       variant="secondary"
       className={cn(
-        "group/trazo h-9 w-fit shrink-0 gap-2 rounded-full pl-2.5 pr-3.5 text-[13px] font-medium",
+        "group/trazo h-9 w-fit shrink-0 gap-2 rounded-full pr-3.5 pl-2.5 text-[13px] font-medium",
         className,
       )}
     >
@@ -30,7 +30,7 @@ export function TrazoColophon({ className }: { className?: string }) {
           <span
             className={cn(
               stickerMotion,
-              "translate-x-0.5 -rotate-12 scale-90 motion-safe:pointer-fine:group-hover/trazo:-translate-x-0.5 motion-safe:pointer-fine:group-hover/trazo:-translate-y-px motion-safe:pointer-fine:group-hover/trazo:-rotate-20 motion-safe:pointer-fine:group-hover/trazo:scale-95 motion-safe:group-focus-visible/trazo:-translate-x-0.5 motion-safe:group-focus-visible/trazo:-rotate-20",
+              "translate-x-0.5 scale-90 -rotate-12 motion-safe:group-focus-visible/trazo:-translate-x-0.5 motion-safe:group-focus-visible/trazo:-rotate-20 motion-safe:pointer-fine:group-hover/trazo:-translate-x-0.5 motion-safe:pointer-fine:group-hover/trazo:-translate-y-px motion-safe:pointer-fine:group-hover/trazo:scale-95 motion-safe:pointer-fine:group-hover/trazo:-rotate-20",
             )}
           >
             <SiteSticker
@@ -43,7 +43,7 @@ export function TrazoColophon({ className }: { className?: string }) {
           <span
             className={cn(
               stickerMotion,
-              "relative z-10 motion-safe:pointer-fine:group-hover/trazo:-translate-y-0.5 motion-safe:pointer-fine:group-hover/trazo:rotate-6 motion-safe:pointer-fine:group-hover/trazo:scale-105 motion-safe:group-focus-visible/trazo:-translate-y-0.5 motion-safe:group-focus-visible/trazo:rotate-6",
+              "relative z-10 motion-safe:group-focus-visible/trazo:-translate-y-0.5 motion-safe:group-focus-visible/trazo:rotate-6 motion-safe:pointer-fine:group-hover/trazo:-translate-y-0.5 motion-safe:pointer-fine:group-hover/trazo:scale-105 motion-safe:pointer-fine:group-hover/trazo:rotate-6",
             )}
           >
             <SiteSticker
@@ -56,7 +56,7 @@ export function TrazoColophon({ className }: { className?: string }) {
           <span
             className={cn(
               stickerMotion,
-              "-translate-x-0.5 rotate-12 scale-90 motion-safe:pointer-fine:group-hover/trazo:translate-x-0.5 motion-safe:pointer-fine:group-hover/trazo:-translate-y-px motion-safe:pointer-fine:group-hover/trazo:rotate-20 motion-safe:pointer-fine:group-hover/trazo:scale-95 motion-safe:group-focus-visible/trazo:translate-x-0.5 motion-safe:group-focus-visible/trazo:rotate-20",
+              "-translate-x-0.5 scale-90 rotate-12 motion-safe:group-focus-visible/trazo:translate-x-0.5 motion-safe:group-focus-visible/trazo:rotate-20 motion-safe:pointer-fine:group-hover/trazo:translate-x-0.5 motion-safe:pointer-fine:group-hover/trazo:-translate-y-px motion-safe:pointer-fine:group-hover/trazo:scale-95 motion-safe:pointer-fine:group-hover/trazo:rotate-20",
             )}
           >
             <SiteSticker
@@ -68,7 +68,7 @@ export function TrazoColophon({ className }: { className?: string }) {
           </span>
         </span>
         <span>{trazoColophonConfig.ctaLabel}</span>
-        <ArrowUpRightCircle className="size-3.5 shrink-0 text-muted-foreground transition-colors group-hover/trazo:text-foreground" />
+        <ArrowUpRightCircle className="text-muted-foreground group-hover/trazo:text-foreground size-3.5 shrink-0 transition-colors" />
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
     </Button>

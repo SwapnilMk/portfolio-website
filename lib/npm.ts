@@ -1,4 +1,5 @@
-const NPM_DOWNLOADS_ENDPOINT = "https://api.npmjs.org/downloads/point/last-week";
+const NPM_DOWNLOADS_ENDPOINT =
+  "https://api.npmjs.org/downloads/point/last-week";
 
 export async function getNpmWeeklyDownloads(
   packageName: string,

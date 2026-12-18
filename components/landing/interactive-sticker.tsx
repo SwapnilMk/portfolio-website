@@ -1,6 +1,11 @@
 "use client";
 
-import { motion, useReducedMotion, useSpring, useTransform } from "motion/react";
+import {
+  motion,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "motion/react";
 import Image from "next/image";
 import { useRef, type PointerEvent } from "react";
 
@@ -46,7 +51,8 @@ export function InteractiveSticker({
   };
 
   const followPointer = (event: PointerEvent<HTMLButtonElement>) => {
-    if (reduceMotion || event.pointerType !== "mouse" || !bounds.current) return;
+    if (reduceMotion || event.pointerType !== "mouse" || !bounds.current)
+      return;
 
     const rect = bounds.current;
     const horizontal = Math.max(
@@ -66,10 +72,12 @@ export function InteractiveSticker({
       <motion.button
         type="button"
         aria-label={label}
-        className="relative block size-full touch-pan-y rounded-lg outline-none [-webkit-tap-highlight-color:transparent] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+        className="focus-visible:ring-primary focus-visible:ring-offset-background relative block size-full touch-pan-y rounded-lg outline-none [-webkit-tap-highlight-color:transparent] focus-visible:ring-2 focus-visible:ring-offset-4"
         initial={false}
         style={reduceMotion ? undefined : { x, y, rotateX, rotateY }}
-        whileHover={reduceMotion ? { opacity: 0.8 } : { scale: 1.075, rotate: tilt }}
+        whileHover={
+          reduceMotion ? { opacity: 0.8 } : { scale: 1.075, rotate: tilt }
+        }
         whileTap={
           reduceMotion
             ? { opacity: 0.65 }
@@ -91,15 +99,13 @@ export function InteractiveSticker({
           alt={alt}
           fill
           sizes={sizes}
-          className="pointer-events-none select-none object-contain"
+          className="pointer-events-none object-contain select-none"
           draggable={false}
           preload={preload}
           loading={preload ? undefined : "eager"}
         />
       </motion.button>
-      {soundSrc ? (
-        <audio ref={audioRef} src={soundSrc} preload="none" />
-      ) : null}
+      {soundSrc ? <audio ref={audioRef} src={soundSrc} preload="none" /> : null}
     </>
   );
 }

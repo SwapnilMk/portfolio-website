@@ -1,6 +1,6 @@
+import { cn } from "@/lib/utils";
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { cn } from "@/lib/utils";
 
 const STICKER_DIMENSIONS = {
   "sun-burst": { width: 256, height: 256 },
@@ -68,7 +68,7 @@ export function SiteSticker({
       draggable={false}
       unoptimized
       aria-hidden={ariaHidden}
-      className={cn("inline-block select-none object-contain", className)}
+      className={cn("inline-block object-contain select-none", className)}
       style={{
         width: resolvedWidth,
         height: resolvedHeight,

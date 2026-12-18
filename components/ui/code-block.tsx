@@ -37,7 +37,14 @@ function LanguageLogo({ language }: { language: CodeLanguage }) {
           aria-hidden="true"
         >
           <circle cx="12" cy="12" r="2.1" fill="currentColor" />
-          <ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="currentColor" strokeWidth="1.5" />
+          <ellipse
+            cx="12"
+            cy="12"
+            rx="9.5"
+            ry="3.8"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          />
           <ellipse
             cx="12"
             cy="12"
@@ -67,7 +74,14 @@ function LanguageLogo({ language }: { language: CodeLanguage }) {
           fill="none"
           aria-hidden="true"
         >
-          <rect x="2" y="2" width="16" height="16" rx="3.5" fill="currentColor" />
+          <rect
+            x="2"
+            y="2"
+            width="16"
+            height="16"
+            rx="3.5"
+            fill="currentColor"
+          />
           <path
             d="M5.75 9.25h4.5M8 9.25v5.5M14.75 10.6c-.3-.55-.85-.85-1.5-.85-.85 0-1.45.45-1.45 1.15 0 .65.45.95 1.35 1.25l.45.15c.75.25 1.2.55 1.2 1.25 0 .85-.7 1.35-1.7 1.35-.85 0-1.5-.35-1.85-1"
             stroke="white"
@@ -86,7 +100,14 @@ function LanguageLogo({ language }: { language: CodeLanguage }) {
           fill="none"
           aria-hidden="true"
         >
-          <rect x="2" y="2" width="16" height="16" rx="3.5" fill="currentColor" />
+          <rect
+            x="2"
+            y="2"
+            width="16"
+            height="16"
+            rx="3.5"
+            fill="currentColor"
+          />
           <path
             d="M9.2 9.25v3.95c0 .95-.5 1.55-1.4 1.55-.65 0-1.1-.3-1.35-.75M14.8 10.5c-.25-.5-.8-.8-1.45-.8-.8 0-1.35.42-1.35 1.08 0 .6.4.9 1.25 1.18l.42.14c.75.25 1.18.55 1.18 1.22 0 .82-.68 1.33-1.65 1.33-.8 0-1.42-.32-1.78-.92"
             stroke="rgb(30 27 24)"
@@ -188,8 +209,14 @@ export function CodeBlock({
   filename,
   compact = false,
 }: CodeBlockProps) {
-  const cleanCode = useMemo(() => code.replace(/^(?:\r?\n)+|(?:\r?\n)+$/g, ""), [code]);
-  const tokens = useMemo(() => highlightCode(cleanCode, language), [cleanCode, language]);
+  const cleanCode = useMemo(
+    () => code.replace(/^(?:\r?\n)+|(?:\r?\n)+$/g, ""),
+    [code],
+  );
+  const tokens = useMemo(
+    () => highlightCode(cleanCode, language),
+    [cleanCode, language],
+  );
   const [copyResult, setCopyResult] = useState<{
     code: string;
     status: "copied" | "error";
@@ -217,7 +244,12 @@ export function CodeBlock({
   }
 
   const displayLabel = label ?? LANGUAGE_LABELS[language];
-  const copyMessage = copyStatus === "copied" ? "Copied to clipboard" : copyStatus === "error" ? "Could not copy code" : "";
+  const copyMessage =
+    copyStatus === "copied"
+      ? "Copied to clipboard"
+      : copyStatus === "error"
+        ? "Could not copy code"
+        : "";
 
   const copyButton = (
     <button
@@ -283,13 +315,15 @@ export function CodeBlock({
                 <span key={idx} className={styles[token.type]}>
                   {token.value}
                 </span>
-              )
+              ),
             )}
           </code>
         </pre>
         {compact && copyButton}
       </div>
-      <span className={styles.status} role="status">{copyMessage}</span>
+      <span className={styles.status} role="status">
+        {copyMessage}
+      </span>
     </div>
   );
 }

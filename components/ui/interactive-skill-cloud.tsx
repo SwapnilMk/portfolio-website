@@ -3,8 +3,8 @@
 import { cn } from "@/lib/utils";
 import Matter from "matter-js";
 import {
-  type RefObject,
   type ReactNode,
+  type RefObject,
   useEffect,
   useRef,
   useSyncExternalStore,
@@ -119,7 +119,7 @@ export function InteractiveSkillCloud({
           {items.map((item) => (
             <span
               key={item.id}
-              className="inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1.5 font-mono text-xs font-medium text-foreground"
+              className="bg-card text-foreground inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-xs font-medium"
             >
               {item.icon}
               {item.name}
@@ -203,16 +203,37 @@ function PhysicsLayer({
     const wall = 64;
     const padding = 6;
     const walls = [
-      Matter.Bodies.rectangle(width / 2, -wall / 2 + padding, width + wall * 2, wall, { isStatic: true }),
-      Matter.Bodies.rectangle(width / 2, height + wall / 2 - padding, width + wall * 2, wall, { isStatic: true }),
-      Matter.Bodies.rectangle(-wall / 2 + padding, height / 2, wall, height + wall * 2, { isStatic: true }),
-      Matter.Bodies.rectangle(width + wall / 2 - padding, height / 2, wall, height + wall * 2, { isStatic: true }),
+      Matter.Bodies.rectangle(
+        width / 2,
+        -wall / 2 + padding,
+        width + wall * 2,
+        wall,
+        { isStatic: true },
+      ),
+      Matter.Bodies.rectangle(
+        width / 2,
+        height + wall / 2 - padding,
+        width + wall * 2,
+        wall,
+        { isStatic: true },
+      ),
+      Matter.Bodies.rectangle(
+        -wall / 2 + padding,
+        height / 2,
+        wall,
+        height + wall * 2,
+        { isStatic: true },
+      ),
+      Matter.Bodies.rectangle(
+        width + wall / 2 - padding,
+        height / 2,
+        wall,
+        height + wall * 2,
+        { isStatic: true },
+      ),
     ];
 
-    Matter.Composite.add(engine.world, [
-      ...pills.map((p) => p.body),
-      ...walls,
-    ]);
+    Matter.Composite.add(engine.world, [...pills.map((p) => p.body), ...walls]);
 
     // Mouse drag + fling. Matter's Mouse binds its own mousemove updates.
     const mouseConstraint = Matter.MouseConstraint.create(engine, {
@@ -274,10 +295,22 @@ function PhysicsLayer({
 
     const handleResize = () => {
       const newWidth = container.clientWidth || 640;
-      Matter.Body.setPosition(walls[0], { x: newWidth / 2, y: -wall / 2 + padding });
-      Matter.Body.setPosition(walls[1], { x: newWidth / 2, y: height + wall / 2 - padding });
-      Matter.Body.setPosition(walls[2], { x: -wall / 2 + padding, y: height / 2 });
-      Matter.Body.setPosition(walls[3], { x: newWidth + wall / 2 - padding, y: height / 2 });
+      Matter.Body.setPosition(walls[0], {
+        x: newWidth / 2,
+        y: -wall / 2 + padding,
+      });
+      Matter.Body.setPosition(walls[1], {
+        x: newWidth / 2,
+        y: height + wall / 2 - padding,
+      });
+      Matter.Body.setPosition(walls[2], {
+        x: -wall / 2 + padding,
+        y: height / 2,
+      });
+      Matter.Body.setPosition(walls[3], {
+        x: newWidth + wall / 2 - padding,
+        y: height / 2,
+      });
     };
 
     const ro = new ResizeObserver(handleResize);
@@ -340,7 +373,7 @@ function PhysicsLayer({
             <div
               key={item.id}
               data-pill={item.id}
-              className="absolute left-0 top-0 flex items-center gap-2 rounded-full border bg-card px-3 py-1.5 font-mono text-xs font-medium text-foreground will-change-transform"
+              className="bg-card text-foreground absolute top-0 left-0 flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-xs font-medium will-change-transform"
               style={{
                 width: dims.width,
                 height: dims.height,

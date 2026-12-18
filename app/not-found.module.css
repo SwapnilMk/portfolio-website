@@ -7,7 +7,8 @@
   overflow: clip;
   background: var(--not-found-paper);
   color: var(--foreground);
-  padding: max(13rem, env(safe-area-inset-top)) 1.5rem max(13rem, env(safe-area-inset-bottom));
+  padding: max(13rem, env(safe-area-inset-top)) 1.5rem
+    max(13rem, env(safe-area-inset-bottom));
 }
 
 .content {
@@ -83,12 +84,20 @@
 }
 
 :global(.dark) .buttonFox {
-  --not-found-drawing-paper: color-mix(in oklch, var(--foreground) 84%, var(--background));
+  --not-found-drawing-paper: color-mix(
+    in oklch,
+    var(--foreground) 84%,
+    var(--background)
+  );
   --not-found-ink: var(--background);
 }
 
 .homeButton:hover {
-  background: color-mix(in oklch, var(--not-found-button), var(--foreground) 7%);
+  background: color-mix(
+    in oklch,
+    var(--not-found-button),
+    var(--foreground) 7%
+  );
 }
 
 .homeButton:focus-visible {
@@ -98,14 +107,32 @@
 }
 
 @media (max-width: 767px) {
-  .page { min-height: max(100svh, 43rem); }
-  .content { max-width: 23rem; }
-  .label { margin-bottom: 1.75rem; font-size: 0.875rem; }
-  .description { max-width: 19rem; font-size: 0.875rem; }
-  .homeButton { margin-top: 2rem; font-size: 0.875rem; }
-  .buttonFox { width: 3.675rem; }
+  .page {
+    min-height: max(100svh, 43rem);
+  }
+  .content {
+    max-width: 23rem;
+  }
+  .label {
+    margin-bottom: 1.75rem;
+    font-size: 0.875rem;
+  }
+  .description {
+    max-width: 19rem;
+    font-size: 0.875rem;
+  }
+  .homeButton {
+    margin-top: 2rem;
+    font-size: 0.875rem;
+  }
+  .buttonFox {
+    width: 3.675rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .homeButton { transition: none; transform: none; }
+  .homeButton {
+    transition: none;
+    transform: none;
+  }
 }

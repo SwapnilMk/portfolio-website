@@ -1,10 +1,17 @@
 "use client";
 
 import { Command as CommandPrimitive } from "cmdk";
-import { ArrowLeft, ArrowUp, ChevronRight, CornerDownLeft, Search, X, ArrowDown } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowUp,
+  ChevronRight,
+  CornerDownLeft,
+  Search,
+  X,
+} from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Dialog as DialogPrimitive } from "radix-ui";
-import { Kbd } from "./kbd";
 import React, {
   useCallback,
   useEffect,
@@ -13,6 +20,7 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
+import { Kbd } from "./kbd";
 
 import { cn } from "@/lib/utils";
 
@@ -194,7 +202,7 @@ const PaletteRow = React.memo(function PaletteRow({
       value={`${scope}:${item.id}`}
       keywords={[item.label, ...(item.keywords ?? [])]}
       onSelect={() => onRun(item)}
-      className="group/row flex h-9 cursor-pointer select-none items-center gap-2.5 rounded-md px-2.5 text-sm outline-none transition-colors data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground"
+      className="group/row data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground flex h-9 cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-sm transition-colors outline-none select-none"
     >
       {item.icon && (
         <span className="flex size-4 shrink-0 items-center justify-center opacity-70 [&_svg]:size-4">
@@ -203,7 +211,7 @@ const PaletteRow = React.memo(function PaletteRow({
       )}
       <span className="flex-1 truncate">{item.label}</span>
       {item.badge && (
-        <span className="shrink-0 rounded-sm bg-muted px-1.5 py-0.5 font-sans text-[11px] text-muted-foreground">
+        <span className="bg-muted text-muted-foreground shrink-0 rounded-sm px-1.5 py-0.5 font-sans text-[11px]">
           {item.badge}
         </span>
       )}
@@ -213,7 +221,7 @@ const PaletteRow = React.memo(function PaletteRow({
       {item.page && (
         <ChevronRight
           aria-hidden
-          className="size-3.5 shrink-0 text-muted-foreground opacity-0 transition-opacity group-data-[selected=true]/row:opacity-100"
+          className="text-muted-foreground size-3.5 shrink-0 opacity-0 transition-opacity group-data-[selected=true]/row:opacity-100"
         />
       )}
     </CommandPrimitive.Item>
@@ -326,7 +334,8 @@ export function CommandPalette({
 
   /* -- recents ------------------------------------------------------------ */
   const getRecentIds = useCallback(
-    () => (recents ? getRecentsSnapshot(storageKey, maxRecents) : EMPTY_RECENTS),
+    () =>
+      recents ? getRecentsSnapshot(storageKey, maxRecents) : EMPTY_RECENTS,
     [recents, storageKey, maxRecents],
   );
   const recentIds = useSyncExternalStore(
@@ -361,10 +370,7 @@ export function CommandPalette({
     if (!key) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.repeat) return;
-      if (
-        event.key.toLowerCase() === key &&
-        (event.metaKey || event.ctrlKey)
-      ) {
+      if (event.key.toLowerCase() === key && (event.metaKey || event.ctrlKey)) {
         event.preventDefault();
         toggleOpen();
       }
@@ -503,183 +509,197 @@ export function CommandPalette({
                 }}
                 className="pointer-events-none fixed inset-0 z-50 grid place-items-center p-4 max-sm:place-items-end max-sm:p-0"
               >
-              <motion.div
-                initial={{ opacity: 0, scale: 0.98, y: 4 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.98, y: 2 }}
-                transition={{
-                  duration: prefersReducedMotion ? 0 : 0.15,
-                  ease: EASE,
-                }}
-                className={cn(
-                  "pointer-events-auto flex max-h-[min(56vh,432px)] w-full max-w-[27.5rem] flex-col overflow-hidden rounded-xl bg-muted text-foreground shadow-xl ring-1 ring-inset ring-border",
-                  "max-sm:rounded-b-none max-sm:rounded-t-xl",
-                  className,
-                )}
-              >
-                <DialogPrimitive.Title className="sr-only">
-                  Command palette
-                </DialogPrimitive.Title>
-                <DialogPrimitive.Description className="sr-only">
-                  Search actions and navigate
-                </DialogPrimitive.Description>
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.98, y: 4 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.98, y: 2 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.15,
+                    ease: EASE,
+                  }}
+                  className={cn(
+                    "bg-muted text-foreground ring-border pointer-events-auto flex max-h-[min(56vh,432px)] w-full max-w-[27.5rem] flex-col overflow-hidden rounded-xl shadow-xl ring-1 ring-inset",
+                    "max-sm:rounded-t-xl max-sm:rounded-b-none",
+                    className,
+                  )}
+                >
+                  <DialogPrimitive.Title className="sr-only">
+                    Command palette
+                  </DialogPrimitive.Title>
+                  <DialogPrimitive.Description className="sr-only">
+                    Search actions and navigate
+                  </DialogPrimitive.Description>
 
-                {/* the command root is the flex column the height cap flows
+                  {/* the command root is the flex column the height cap flows
                     through — without it the list never constrains and the
                     footer gets clipped instead of the list scrolling */}
-                <CommandPrimitive
-                  key={commandKey}
-                  loop
-                  filter={filter}
-                  onValueChange={handleActiveChange}
-                  className="flex min-h-0 flex-col"
-                >
-                {/* header — part of the muted container, no rule */}
-                <div className="flex shrink-0 items-center gap-2 px-3.5">
-                  {currentPage ? (
-                    <button
-                      type="button"
-                      onClick={goBack}
-                      aria-label="Back to all commands"
-                      className="-ml-1.5 flex size-7 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-                    >
-                      <ArrowLeft className="size-4" />
-                    </button>
-                  ) : (
-                    <Search
-                      aria-hidden
-                      className="size-4 shrink-0 text-muted-foreground/60"
-                    />
-                  )}
-                  <CommandPrimitive.Input
-                    ref={inputRef}
-                    value={query}
-                    onValueChange={setQuery}
-                    onKeyDown={(event) => {
-                      if (event.key === "Backspace" && !query && currentPage) {
-                        event.preventDefault();
-                        goBack();
-                      }
-                    }}
-                    placeholder={currentPage?.placeholder ?? placeholder}
-                    className="h-12 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground/60"
-                  />
-                  {query ? (
-                    <button
-                      type="button"
-                      onClick={() => setQuery("")}
-                      aria-label="Clear search"
-                      className="-mr-1 flex size-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-                    >
-                      <X className="size-3.5" />
-                    </button>
-                  ) : (
-                    <span
-                      aria-hidden
-                      className={cn(kbdClass, "shrink-0 text-[10px] pointer-coarse:hidden")}
-                    >
-                      Esc
-                    </span>
-                  )}
-                </div>
+                  <CommandPrimitive
+                    key={commandKey}
+                    loop
+                    filter={filter}
+                    onValueChange={handleActiveChange}
+                    className="flex min-h-0 flex-col"
+                  >
+                    {/* header — part of the muted container, no rule */}
+                    <div className="flex shrink-0 items-center gap-2 px-3.5">
+                      {currentPage ? (
+                        <button
+                          type="button"
+                          onClick={goBack}
+                          aria-label="Back to all commands"
+                          className="text-muted-foreground hover:bg-muted/60 hover:text-foreground focus-visible:ring-ring -ml-1.5 flex size-7 shrink-0 items-center justify-center rounded-sm transition-colors focus-visible:ring-1 focus-visible:outline-none"
+                        >
+                          <ArrowLeft className="size-4" />
+                        </button>
+                      ) : (
+                        <Search
+                          aria-hidden
+                          className="text-muted-foreground/60 size-4 shrink-0"
+                        />
+                      )}
+                      <CommandPrimitive.Input
+                        ref={inputRef}
+                        value={query}
+                        onValueChange={setQuery}
+                        onKeyDown={(event) => {
+                          if (
+                            event.key === "Backspace" &&
+                            !query &&
+                            currentPage
+                          ) {
+                            event.preventDefault();
+                            goBack();
+                          }
+                        }}
+                        placeholder={currentPage?.placeholder ?? placeholder}
+                        className="placeholder:text-muted-foreground/60 h-12 w-full bg-transparent text-sm outline-none"
+                      />
+                      {query ? (
+                        <button
+                          type="button"
+                          onClick={() => setQuery("")}
+                          aria-label="Clear search"
+                          className="text-muted-foreground hover:bg-muted/60 hover:text-foreground focus-visible:ring-ring -mr-1 flex size-6 shrink-0 items-center justify-center rounded-sm transition-colors focus-visible:ring-1 focus-visible:outline-none"
+                        >
+                          <X className="size-3.5" />
+                        </button>
+                      ) : (
+                        <span
+                          aria-hidden
+                          className={cn(
+                            kbdClass,
+                            "shrink-0 text-[10px] pointer-coarse:hidden",
+                          )}
+                        >
+                          Esc
+                        </span>
+                      )}
+                    </div>
 
-                {/* list — an inset card so the content reads apart from the chrome;
+                    {/* list — an inset card so the content reads apart from the chrome;
                     the panel caps its height and this list scrolls, scrollbar hidden
                     (inline scrollbar-width beats the site's unlayered `*` rule) */}
-                <CommandPrimitive.List
-                  ref={listRef}
-                  style={{ scrollbarWidth: "none" }}
-                  className="mx-1.5 mb-1.5 mt-1 min-h-0 flex-initial overflow-y-auto overscroll-contain rounded-lg bg-card p-1.5 ring-1 ring-inset ring-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-                >
-                  <motion.div
-                    key={commandKey}
-                    initial={
-                      navAnim.skip
-                        ? false
-                        : { opacity: 0, x: 6 * navAnim.dir }
-                    }
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{
-                      duration: prefersReducedMotion ? 0 : 0.16,
-                      ease: EASE,
-                    }}
-                  >
-                    {recentItems.length > 0 && (
-                      <CommandPrimitive.Group
-                        heading="Recent"
-                        className={groupHeadingClass}
+                    <CommandPrimitive.List
+                      ref={listRef}
+                      style={{ scrollbarWidth: "none" }}
+                      className="bg-card ring-border mx-1.5 mt-1 mb-1.5 min-h-0 flex-initial [scrollbar-width:none] overflow-y-auto overscroll-contain rounded-lg p-1.5 ring-1 ring-inset [&::-webkit-scrollbar]:hidden"
+                    >
+                      <motion.div
+                        key={commandKey}
+                        initial={
+                          navAnim.skip
+                            ? false
+                            : { opacity: 0, x: 6 * navAnim.dir }
+                        }
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{
+                          duration: prefersReducedMotion ? 0 : 0.16,
+                          ease: EASE,
+                        }}
                       >
-                        {recentItems.map((item) => (
-                          <PaletteRow
-                            key={`recent:${item.id}`}
-                            item={item}
-                            scope="recent"
-                            onRun={runItem}
-                          />
+                        {recentItems.length > 0 && (
+                          <CommandPrimitive.Group
+                            heading="Recent"
+                            className={groupHeadingClass}
+                          >
+                            {recentItems.map((item) => (
+                              <PaletteRow
+                                key={`recent:${item.id}`}
+                                item={item}
+                                scope="recent"
+                                onRun={runItem}
+                              />
+                            ))}
+                          </CommandPrimitive.Group>
+                        )}
+
+                        {topGroups.map((group, groupIndex) => (
+                          <CommandPrimitive.Group
+                            key={`${rowScope}:${group.label}:${groupIndex}`}
+                            heading={group.label}
+                            className={groupHeadingClass}
+                          >
+                            {group.items.map((item) => (
+                              <PaletteRow
+                                key={item.id}
+                                item={item}
+                                scope={rowScope}
+                                onRun={runItem}
+                              />
+                            ))}
+                          </CommandPrimitive.Group>
                         ))}
-                      </CommandPrimitive.Group>
-                    )}
 
-                    {topGroups.map((group, groupIndex) => (
-                      <CommandPrimitive.Group
-                        key={`${rowScope}:${group.label}:${groupIndex}`}
-                        heading={group.label}
-                        className={groupHeadingClass}
-                      >
-                        {group.items.map((item) => (
-                          <PaletteRow
-                            key={item.id}
-                            item={item}
-                            scope={rowScope}
-                            onRun={runItem}
-                          />
-                        ))}
-                      </CommandPrimitive.Group>
-                    ))}
+                        <CommandPrimitive.Empty className="text-muted-foreground py-8 text-center text-sm">
+                          {query.trim() ? (
+                            <>
+                              No results for{" "}
+                              <span className="text-foreground font-medium">
+                                “{query.trim()}”
+                              </span>
+                            </>
+                          ) : (
+                            emptyLabel
+                          )}
+                        </CommandPrimitive.Empty>
+                      </motion.div>
+                    </CommandPrimitive.List>
 
-                    <CommandPrimitive.Empty className="py-8 text-center text-sm text-muted-foreground">
-                      {query.trim() ? (
-                        <>
-                          No results for{" "}
-                          <span className="font-medium text-foreground">“{query.trim()}”</span>
-                        </>
-                      ) : (
-                        emptyLabel
-                      )}
-                    </CommandPrimitive.Empty>
-                  </motion.div>
-                </CommandPrimitive.List>
-
-                {/* footer — part of the muted container, no rule */}
-                <div className="flex shrink-0 items-center gap-4 px-3.5 py-2.5 text-xs text-muted-foreground pointer-coarse:hidden">
-                  <span className="flex items-center gap-1.5">
-                    <span className={cn(kbdClass, "h-4 px-1 [&_svg]:size-2.5")}>
-                      <ArrowUp aria-hidden />
-                    </span>
-                    <span className={cn(kbdClass, "h-4 px-1 [&_svg]:size-2.5")}>
-                      <ArrowDown aria-hidden />
-                    </span>
-                    Navigate
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <span className={cn(kbdClass, "h-4 px-1 [&_svg]:size-2.5")}>
-                      <CornerDownLeft aria-hidden />
-                    </span>
-                    Select
-                  </span>
-                  <span className="ml-auto flex items-center gap-1.5">
-                    <span className={cn(kbdClass, "h-4 px-1 text-[10px]")}>
-                      Esc
-                    </span>
-                    Close
-                  </span>
-                </div>
-                </CommandPrimitive>
-              </motion.div>
+                    {/* footer — part of the muted container, no rule */}
+                    <div className="text-muted-foreground flex shrink-0 items-center gap-4 px-3.5 py-2.5 text-xs pointer-coarse:hidden">
+                      <span className="flex items-center gap-1.5">
+                        <span
+                          className={cn(kbdClass, "h-4 px-1 [&_svg]:size-2.5")}
+                        >
+                          <ArrowUp aria-hidden />
+                        </span>
+                        <span
+                          className={cn(kbdClass, "h-4 px-1 [&_svg]:size-2.5")}
+                        >
+                          <ArrowDown aria-hidden />
+                        </span>
+                        Navigate
+                      </span>
+                      <span className="flex items-center gap-1.5">
+                        <span
+                          className={cn(kbdClass, "h-4 px-1 [&_svg]:size-2.5")}
+                        >
+                          <CornerDownLeft aria-hidden />
+                        </span>
+                        Select
+                      </span>
+                      <span className="ml-auto flex items-center gap-1.5">
+                        <span className={cn(kbdClass, "h-4 px-1 text-[10px]")}>
+                          Esc
+                        </span>
+                        Close
+                      </span>
+                    </div>
+                  </CommandPrimitive>
+                </motion.div>
               </div>
             </DialogPrimitive.Content>
           </DialogPrimitive.Portal>
-        
         )}
       </AnimatePresence>
     </DialogPrimitive.Root>

@@ -1,5 +1,5 @@
-import dynamic from "next/dynamic";
 import { aboutGreetings, aboutItems, siteConfig } from "@/config/site";
+import dynamic from "next/dynamic";
 import { AboutGreeting } from "./about-greeting";
 import { AboutIllustration } from "./about-illustration";
 
@@ -19,13 +19,13 @@ export const About = () => {
           />
         </h2>
       </div>
-      <ul className="list-disc space-y-2 px-6 pb-2 pl-10 marker:text-muted-foreground/40">
+      <ul className="marker:text-muted-foreground/40 list-disc space-y-2 px-6 pb-2 pl-10">
         {aboutItems.map((item) => (
           <li
             key={item.id}
-            className="pl-1 text-base leading-8 text-muted-foreground"
+            className="text-muted-foreground pl-1 text-base leading-8"
           >
-            <span className="font-medium text-foreground">{item.lead}</span>{" "}
+            <span className="text-foreground font-medium">{item.lead}</span>{" "}
             <AboutIllustration kind={item.illustration} /> {item.body}
           </li>
         ))}

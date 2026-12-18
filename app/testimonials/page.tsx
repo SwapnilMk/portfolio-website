@@ -1,8 +1,8 @@
-import { TestimonialsGrid } from "@/components/landing/testimonials-grid";
 import { Footer } from "@/components/landing/footer";
-import { getAllTestimonials } from "@/config/testimonials";
+import { TestimonialsGrid } from "@/components/landing/testimonials-grid";
 import { openGraphConfig } from "@/config/opengraph";
 import { siteConfig } from "@/config/site";
+import { getAllTestimonials } from "@/config/testimonials";
 import { Metadata } from "next";
 
 const PAGE_URL = `${siteConfig.meta.url}/testimonials`;
@@ -95,7 +95,7 @@ export default function TestimonialsPage() {
     <>
       <main
         id="main-content"
-        className="relative flex min-h-dvh flex-col gap-y-4 overflow-x-clip bg-background pt-14"
+        className="bg-background relative flex min-h-dvh flex-col gap-y-4 overflow-x-clip pt-14"
       >
         <script
           type="application/ld+json"

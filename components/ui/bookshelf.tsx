@@ -1,9 +1,9 @@
 "use client";
 
+import { reveal, revealDelay } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 import { LazyMotion, m, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { cn } from "@/lib/utils";
-import { reveal, revealDelay } from "@/lib/motion";
 import styles from "./bookshelf.module.css";
 
 // Load layout-projection features only once the bookshelf approaches the
@@ -206,7 +206,7 @@ export function Bookshelf({
         aria-label={label}
         className={cn(styles.shelf, className)}
       >
-        <p className="px-6 py-16 text-sm text-muted-foreground">
+        <p className="text-muted-foreground px-6 py-16 text-sm">
           {emptyMessage}
         </p>
       </div>
@@ -215,124 +215,124 @@ export function Bookshelf({
 
   return (
     <LazyMotion features={loadDomMax}>
-    <div
-      ref={root}
-      role="group"
-      aria-label={label}
-      className={cn(styles.shelf, className)}
-      onPointerEnter={triggerDomMaxLoad}
-      onFocusCapture={triggerDomMaxLoad}
-    >
-      <noscript>
-        <style>{`.${styles.reveal} { opacity: 1 !important; transform: none !important; }`}</style>
-      </noscript>
-      <div ref={rail} className={styles.rail}>
-        <div className={styles.books}>
-          {books.map((book, index) => {
-            const active = activeId === book.id;
-            const bookStyle = {
-              "--book-height": `${book.spine.height}px`,
-              "--spine-width": `${book.spine.width}px`,
-              "--cover-ratio": book.cover.width / book.cover.height,
-            } as CSSProperties;
+      <div
+        ref={root}
+        role="group"
+        aria-label={label}
+        className={cn(styles.shelf, className)}
+        onPointerEnter={triggerDomMaxLoad}
+        onFocusCapture={triggerDomMaxLoad}
+      >
+        <noscript>
+          <style>{`.${styles.reveal} { opacity: 1 !important; transform: none !important; }`}</style>
+        </noscript>
+        <div ref={rail} className={styles.rail}>
+          <div className={styles.books}>
+            {books.map((book, index) => {
+              const active = activeId === book.id;
+              const bookStyle = {
+                "--book-height": `${book.spine.height}px`,
+                "--spine-width": `${book.spine.width}px`,
+                "--cover-ratio": book.cover.width / book.cover.height,
+              } as CSSProperties;
 
-            return (
-              <m.div
-                key={book.id}
-                className={styles.reveal}
-                {...(revealOnScroll && !reduceMotion
-                  ? reveal({
-                      y: 28,
-                      delay: revealDelay(index, 0.06, 0.36),
-                      margin: "0px 0px -120px 0px",
-                      amount: 0.3,
-                    })
-                  : { initial: false })}
-              >
-                <m.button
-                  type="button"
-                  layout="position"
-                  transition={transition}
-                  data-bookshelf-book={book.id}
-                  data-open={active}
-                  className={styles.book}
-                  style={bookStyle}
-                  aria-label={`${book.title}, by ${book.author}`}
-                  aria-pressed={active}
-                  onPointerEnter={(event) => {
-                    if (
-                      event.pointerType === "mouse" &&
-                      window.matchMedia("(hover: hover) and (pointer: fine)")
-                        .matches
-                    ) {
-                      setHoveredId(book.id);
-                    }
-                  }}
-                  onPointerLeave={() => setHoveredId(null)}
-                  onClick={() =>
-                    setSelectedId((current) =>
-                      current === book.id ? null : book.id,
-                    )
-                  }
+              return (
+                <m.div
+                  key={book.id}
+                  className={styles.reveal}
+                  {...(revealOnScroll && !reduceMotion
+                    ? reveal({
+                        y: 28,
+                        delay: revealDelay(index, 0.06, 0.36),
+                        margin: "0px 0px -120px 0px",
+                        amount: 0.3,
+                      })
+                    : { initial: false })}
                 >
-                  <m.span
-                    className={styles.artwork}
-                    initial={false}
-                    animate={{
-                      y:
-                        !instant && !active && hoveredId === book.id
-                          ? -lift
-                          : 0,
+                  <m.button
+                    type="button"
+                    layout="position"
+                    transition={transition}
+                    data-bookshelf-book={book.id}
+                    data-open={active}
+                    className={styles.book}
+                    style={bookStyle}
+                    aria-label={`${book.title}, by ${book.author}`}
+                    aria-pressed={active}
+                    onPointerEnter={(event) => {
+                      if (
+                        event.pointerType === "mouse" &&
+                        window.matchMedia("(hover: hover) and (pointer: fine)")
+                          .matches
+                      ) {
+                        setHoveredId(book.id);
+                      }
                     }}
-                    transition={
-                      instant
-                        ? { duration: 0 }
-                        : active
-                          ? TRANSITION
-                          : LIFT_TRANSITION
+                    onPointerLeave={() => setHoveredId(null)}
+                    onClick={() =>
+                      setSelectedId((current) =>
+                        current === book.id ? null : book.id,
+                      )
                     }
                   >
                     <m.span
-                      className={styles.volume}
+                      className={styles.artwork}
                       initial={false}
-                      animate={{ opacity: active ? 1 : 0 }}
-                      transition={{ duration: instant ? 0 : 0.18 }}
-                      aria-hidden="true"
+                      animate={{
+                        y:
+                          !instant && !active && hoveredId === book.id
+                            ? -lift
+                            : 0,
+                      }}
+                      transition={
+                        instant
+                          ? { duration: 0 }
+                          : active
+                            ? TRANSITION
+                            : LIFT_TRANSITION
+                      }
                     >
-                      <BookCover
-                        key={book.cover.src}
-                        book={book}
-                        unavailableMessage={coverUnavailableMessage}
-                      />
+                      <m.span
+                        className={styles.volume}
+                        initial={false}
+                        animate={{ opacity: active ? 1 : 0 }}
+                        transition={{ duration: instant ? 0 : 0.18 }}
+                        aria-hidden="true"
+                      >
+                        <BookCover
+                          key={book.cover.src}
+                          book={book}
+                          unavailableMessage={coverUnavailableMessage}
+                        />
+                      </m.span>
+                      <m.span
+                        className={styles.spine}
+                        initial={false}
+                        animate={{ opacity: active ? 0 : 1 }}
+                        transition={{ duration: instant ? 0 : 0.18 }}
+                        aria-hidden="true"
+                      >
+                        {/* Artwork uses the supplied URL without a framework image loader. */}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={book.spine.src}
+                          alt=""
+                          width={book.spine.width}
+                          height={book.spine.height}
+                          loading="lazy"
+                          decoding="async"
+                          className={styles.spineImage}
+                        />
+                      </m.span>
                     </m.span>
-                    <m.span
-                      className={styles.spine}
-                      initial={false}
-                      animate={{ opacity: active ? 0 : 1 }}
-                      transition={{ duration: instant ? 0 : 0.18 }}
-                      aria-hidden="true"
-                    >
-                      {/* Artwork uses the supplied URL without a framework image loader. */}
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={book.spine.src}
-                        alt=""
-                        width={book.spine.width}
-                        height={book.spine.height}
-                        loading="lazy"
-                        decoding="async"
-                        className={styles.spineImage}
-                      />
-                    </m.span>
-                  </m.span>
-                </m.button>
-              </m.div>
-            );
-          })}
+                  </m.button>
+                </m.div>
+              );
+            })}
+          </div>
         </div>
+        <div className={styles.baseline} aria-hidden="true" />
       </div>
-      <div className={styles.baseline} aria-hidden="true" />
-    </div>
     </LazyMotion>
   );
 }

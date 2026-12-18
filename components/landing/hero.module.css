@@ -34,7 +34,8 @@
   .headline,
   .description {
     animation:
-      text-entrance 460ms var(--motion-ease-standard) var(--entrance-delay) backwards,
+      text-entrance 460ms var(--motion-ease-standard) var(--entrance-delay)
+        backwards,
       fade-in 240ms var(--motion-ease-standard) var(--entrance-delay) backwards;
   }
 }

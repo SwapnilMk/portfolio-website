@@ -1,9 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
 import { ArrowUpRight } from "@/components/shared/site-icons";
+import { CopyStatusIcon } from "@/components/showcase/copy-status-icon";
+import { Kbd } from "@/components/ui/kbd";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { socialSectionConfig, socialsConfig } from "@/config/socials";
 import type { SocialIcon, SocialLink } from "@/config/types";
 import { trackEvent } from "@/lib/analytics";
@@ -11,14 +15,10 @@ import { playCopySound } from "@/lib/copy-sound";
 import Peerlist from "@/public/peerlist";
 import Gmail from "@/public/stacks/gmail";
 import X from "@/public/x-icon";
-import { Kbd } from "@/components/ui/kbd";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
 import { FaFacebook, FaInstagram, FaLinkedin, FaReddit } from "react-icons/fa";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { CopyStatusIcon } from "@/components/showcase/copy-status-icon";
 
 const sortedSocials = socialsConfig
   .filter((item) => item.enabled !== false)
@@ -49,11 +49,15 @@ function SocialIconNode({
     case "reddit":
       return <FaReddit size={size} className="fill-orange-500" />;
     case "linkedin":
-      return <FaLinkedin size={size} className="fill-sky-600 dark:fill-sky-400" />;
+      return (
+        <FaLinkedin size={size} className="fill-sky-600 dark:fill-sky-400" />
+      );
     case "instagram":
       return <FaInstagram size={size} className="fill-pink-500" />;
     case "facebook":
-      return <FaFacebook size={size} className="fill-blue-600 dark:fill-blue-400" />;
+      return (
+        <FaFacebook size={size} className="fill-blue-600 dark:fill-blue-400" />
+      );
     default:
       return null;
   }
@@ -68,7 +72,10 @@ const Social = () => {
     [],
   );
 
-  const handleCopy = (social: SocialLink, method: "click" | "shortcut_key" = "click") => {
+  const handleCopy = (
+    social: SocialLink,
+    method: "click" | "shortcut_key" = "click",
+  ) => {
     if (!social.copyValue) {
       return;
     }
@@ -119,29 +126,27 @@ const Social = () => {
     <section className="cv-auto no-js-visible border-t border-dashed pt-6">
       <h2 className="section-heading">{socialSectionConfig.title}</h2>
 
-      <div className="grid grid-cols-2 -mb-px overflow-hidden max-sm:grid-cols-1">
+      <div className="-mb-px grid grid-cols-2 overflow-hidden max-sm:grid-cols-1">
         {sortedSocials.map((social) => {
           const isCopyAction = social.action === "copy";
 
           const cellContent = (
-            <div
-              className="micro-transition relative no-js-visible flex items-center gap-3 overflow-hidden p-4 max-sm:border-r-0 group-hover:bg-muted/10 group-focus-visible:bg-muted/10 "
-            >
-              <div className="blueprint-bg pointer-events-none absolute inset-0 opacity-45 micro-transition group-hover:opacity-100 group-focus-visible:opacity-100" />
+            <div className="micro-transition no-js-visible group-hover:bg-muted/10 group-focus-visible:bg-muted/10 relative flex items-center gap-3 overflow-hidden p-4 max-sm:border-r-0">
+              <div className="blueprint-bg micro-transition pointer-events-none absolute inset-0 opacity-45 group-hover:opacity-100 group-focus-visible:opacity-100" />
 
-              <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-muted-foreground/5 micro-transition group-hover:ring-muted-foreground/10 group-focus-visible:ring-muted-foreground/10" />
+              <div className="ring-muted-foreground/5 micro-transition group-hover:ring-muted-foreground/10 group-focus-visible:ring-muted-foreground/10 pointer-events-none absolute inset-0 ring-1 ring-inset" />
 
               <div className="relative z-10 flex w-full items-center gap-3">
-                <div className="micro-transition relative flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-background text-muted-foreground group-hover:text-foreground group-focus-visible:text-foreground group-hover:-translate-y-0.5 group-focus-visible:-translate-y-0.5">
+                <div className="micro-transition bg-background text-muted-foreground group-hover:text-foreground group-focus-visible:text-foreground relative flex h-9 w-9 shrink-0 items-center justify-center rounded-sm group-hover:-translate-y-0.5 group-focus-visible:-translate-y-0.5">
                   <SocialIconNode icon={social.icon} size={18} />
-                  <div className="pointer-events-none absolute inset-0 rounded-sm ring-1 ring-inset ring-muted-foreground/5" />
+                  <div className="ring-muted-foreground/5 pointer-events-none absolute inset-0 rounded-sm ring-1 ring-inset" />
                 </div>
 
                 <div className="flex min-w-0 flex-col">
-                  <span className="text-sm font-medium leading-none">
+                  <span className="text-sm leading-none font-medium">
                     {social.platform}
                   </span>
-                  <span className="mt-1 truncate font-mono text-xs text-muted-foreground">
+                  <span className="text-muted-foreground mt-1 truncate font-mono text-xs">
                     {social.handle}
                   </span>
                 </div>
@@ -154,7 +159,7 @@ const Social = () => {
                     />
                   </div>
                 ) : (
-                  <ArrowUpRight className="ml-auto size-3.5 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 text-muted-foreground/30 micro-transition group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-primary group-focus-visible:translate-x-0.5 group-focus-visible:translate-y-0.5 group-focus-visible:text-primary" />
+                  <ArrowUpRight className="text-muted-foreground/30 micro-transition group-hover:text-primary group-focus-visible:text-primary ml-auto size-3.5 opacity-0 group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:opacity-100 group-focus-visible:translate-x-0.5 group-focus-visible:translate-y-0.5 group-focus-visible:opacity-100" />
                 )}
               </div>
             </div>
@@ -166,15 +171,17 @@ const Social = () => {
                 <TooltipTrigger asChild>
                   <button
                     onClick={() => handleCopy(social, "click")}
-                    className="group micro-press block w-full text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20 focus-visible:ring-offset-0"
+                    className="group micro-press focus-visible:ring-foreground/20 block w-full text-left focus-visible:ring-1 focus-visible:ring-offset-0 focus-visible:outline-none"
                   >
                     {cellContent}
                   </button>
                 </TooltipTrigger>
                 <TooltipContent>
-                  <p className="gap-1 flex items-center">
+                  <p className="flex items-center gap-1">
                     {copied[social.id] ? "Copied!" : social.tooltipDefault}
-                    {social.shortcutKey ? <Kbd>{social.shortcutKey}</Kbd> : null}
+                    {social.shortcutKey ? (
+                      <Kbd>{social.shortcutKey}</Kbd>
+                    ) : null}
                   </p>
                 </TooltipContent>
               </Tooltip>
@@ -187,7 +194,11 @@ const Social = () => {
                 <Link
                   href={social.href ?? "#"}
                   target={social.action === "external" ? "_blank" : undefined}
-                  rel={social.action === "external" ? "noopener noreferrer" : undefined}
+                  rel={
+                    social.action === "external"
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
                   onClick={() => {
                     trackEvent("social_link_clicked", {
                       platform: social.platform,
@@ -195,7 +206,7 @@ const Social = () => {
                       location: "social_section",
                     });
                   }}
-                  className="group micro-press block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20 focus-visible:ring-offset-0"
+                  className="group micro-press focus-visible:ring-foreground/20 block focus-visible:ring-1 focus-visible:ring-offset-0 focus-visible:outline-none"
                 >
                   {cellContent}
                 </Link>

@@ -6,7 +6,12 @@ import { siteConfig } from "@/config/site";
 import type { Certification } from "@/config/types";
 import SoloLearnIcon from "@/public/sololearn-icon";
 import BrandNextjs from "@/public/stacks/nextjs";
-import { SiCoursera, SiFreecodecamp, SiHackerrank, SiUdemy } from "react-icons/si";
+import {
+  SiCoursera,
+  SiFreecodecamp,
+  SiHackerrank,
+  SiUdemy,
+} from "react-icons/si";
 
 const DEFAULT_VISIBLE_ITEMS = 4;
 

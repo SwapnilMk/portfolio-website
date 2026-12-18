@@ -3,7 +3,7 @@
  * React only. The text stays real and selectable; reduced motion shows it printed.
  */
 
-'use client'
+"use client";
 
 import {
   type CSSProperties,
@@ -14,225 +14,225 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
-} from 'react'
+} from "react";
 
 /** mulberry32: a small seeded PRNG, uniform in [0, 1). */
 function rng(seed: number): () => number {
-  let state = seed >>> 0
+  let state = seed >>> 0;
   return () => {
-    state = (state + 0x6d2b79f5) >>> 0
-    let t = state
-    t = Math.imul(t ^ (t >>> 15), t | 1)
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
 /** Two numbers mixed into one 32-bit seed (murmur3's finalizer). */
 function mixSeed(a: number, b: number): number {
-  let h = (Math.imul(a >>> 0, 0x9e3779b1) ^ (b >>> 0)) >>> 0
-  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b)
-  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35)
-  return (h ^ (h >>> 16)) >>> 0
+  let h = (Math.imul(a >>> 0, 0x9e3779b1) ^ (b >>> 0)) >>> 0;
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+  return (h ^ (h >>> 16)) >>> 0;
 }
 
 /** One tick: a frame on ones, 24 a second. A hold on twos lasts two. */
-const FRAME_MS = 1000 / 24
+const FRAME_MS = 1000 / 24;
 
 /** The flat glitch colours, named as in verse-text.css. */
-const FLAT = ['violet', 'magenta', 'green', 'gold'] as const
+const FLAT = ["violet", "magenta", "green", "gold"] as const;
 
 /** Which flat colours carry dark ink; the rest carry white. */
-const FLAT_LIGHT = [false, false, true, true] as const
+const FLAT_LIGHT = [false, false, true, true] as const;
 
-type Point = [number, number]
+type Point = [number, number];
 
 interface Plates {
   /** The cyan, magenta and yellow plates' offsets from register, em. */
-  c: Point
-  m: Point
-  y: Point
+  c: Point;
+  m: Point;
+  y: Point;
 }
 
 interface Shard {
   /** The piece, as polygon points in % of the word's box. */
-  points: Point[]
+  points: Point[];
   /** The same piece grown about its centre: its black edge. */
-  rim: Point[]
+  rim: Point[];
   /** Its centre, % of the word's box. */
-  cx: number
-  cy: number
+  cx: number;
+  cy: number;
   /** How far it is pushed out, em, and turned, degrees. */
-  dx: number
-  dy: number
-  turn: number
+  dx: number;
+  dy: number;
+  turn: number;
   /** Its flat colour, an index into FLAT. */
-  color: number
+  color: number;
   /** The angle of its motion streak, degrees, or -1 for none. */
-  streak: number
+  streak: number;
 }
 
 interface Copy {
   /** Offset, em, and flat colour (FLAT index). */
-  dx: number
-  dy: number
-  color: number
+  dx: number;
+  dy: number;
+  color: number;
 }
 
 /** How a word looks for one frame. */
 interface Look {
   /** The black key is printed. */
-  key: boolean
-  plates: Plates | null
-  shards: Shard[] | null
-  copies: Copy[]
+  key: boolean;
+  plates: Plates | null;
+  shards: Shard[] | null;
+  copies: Copy[];
   /** The interlace tear through the frame's inks, or null for none. */
-  comb: Comb | null
+  comb: Comb | null;
   /** A seed for its dots, specks and torn ink; 0 for none. */
-  noise: number
+  noise: number;
 }
 
 interface Frame {
   /** 1 on ones, 2 on twos. */
-  ticks: number
-  look: Look
+  ticks: number;
+  look: Look;
 }
 
 interface WordPrint {
   /** The tick its first frame lands on. */
-  start: number
+  start: number;
   /** Its frames; after the last it rests printed. */
-  frames: Frame[]
+  frames: Frame[];
 }
 
 /** A horizontal band of the paragraph, % of its height, and its slip, em. */
 interface Band {
-  top: number
-  bottom: number
-  dx: number
+  top: number;
+  bottom: number;
+  dx: number;
 }
 
 interface Tear extends Band {
-  tick: number
+  tick: number;
 }
 
 interface Schedule {
-  words: WordPrint[]
+  words: WordPrint[];
   /** Bands torn sideways while the words arrive. */
-  tears: Tear[]
+  tears: Tear[];
   /** The tick from which every word rests printed. */
-  end: number
+  end: number;
 }
 
 interface BurstHit {
   /** The word's index in print order. */
-  index: number
-  look: Look
+  index: number;
+  look: Look;
 }
 
 interface BurstFrame {
-  ticks: number
-  words: BurstHit[]
-  tear: Band | null
+  ticks: number;
+  words: BurstHit[];
+  tear: Band | null;
   /** The band's cyan, magenta and yellow split apart, em; 0 for none. */
-  split: number
+  split: number;
 }
 
 interface Burst {
-  start: number
+  start: number;
   /** How long it stays: a flick, a medium burst or a stuck glitch. */
-  kind: BurstKind
-  frames: BurstFrame[]
+  kind: BurstKind;
+  frames: BurstFrame[];
 }
 
-type WordState = 'waiting' | 'printed' | Look
+type WordState = "waiting" | "printed" | Look;
 
 interface PageLook {
-  words: WordState[]
-  tear: Band | null
-  split: number
+  words: WordState[];
+  tear: Band | null;
+  split: number;
 }
 
 /** Helpers over one seeded stream. */
 function draws(seed: number) {
-  const random = rng(seed)
-  const between = (lo: number, hi: number) => lo + (hi - lo) * random()
+  const random = rng(seed);
+  const between = (lo: number, hi: number) => lo + (hi - lo) * random();
   return {
     random,
     between,
     int: (lo: number, hi: number) => lo + Math.floor(random() * (hi - lo + 1)),
     sign: () => (random() < 0.5 ? -1 : 1),
     chance: (p: number) => random() < p,
-  }
+  };
 }
 
-type Draws = ReturnType<typeof draws>
+type Draws = ReturnType<typeof draws>;
 
 /** A seed that is never 0 (0 means "no noise"). */
 function noiseSeed(seed: number): number {
-  return (seed % 999_983) + 1
+  return (seed % 999_983) + 1;
 }
 
 // ---------------------------------------------------------------- shards
 
 function polygonArea(points: Point[]): number {
-  let sum = 0
+  let sum = 0;
   for (let i = 0; i < points.length; i++) {
-    const [x0, y0] = points[i] ?? [0, 0]
-    const [x1, y1] = points[(i + 1) % points.length] ?? [0, 0]
-    sum += x0 * y1 - x1 * y0
+    const [x0, y0] = points[i] ?? [0, 0];
+    const [x1, y1] = points[(i + 1) % points.length] ?? [0, 0];
+    sum += x0 * y1 - x1 * y0;
   }
-  return Math.abs(sum) / 2
+  return Math.abs(sum) / 2;
 }
 
 function centroid(points: Point[]): Point {
-  let x = 0
-  let y = 0
+  let x = 0;
+  let y = 0;
   for (const [px, py] of points) {
-    x += px
-    y += py
+    x += px;
+    y += py;
   }
-  return [x / points.length, y / points.length]
+  return [x / points.length, y / points.length];
 }
 
 /** Drops repeated corners where a cut passed through one. */
 function tidy(points: Point[]): Point[] {
   return points.filter((p, i) => {
-    const q = points[(i + 1) % points.length]
-    return !q || Math.hypot(p[0] - q[0], p[1] - q[1]) > 1e-6
-  })
+    const q = points[(i + 1) % points.length];
+    return !q || Math.hypot(p[0] - q[0], p[1] - q[1]) > 1e-6;
+  });
 }
 
 /** Splits a convex polygon along the line through a and b. */
 function split(polygon: Point[], a: Point, b: Point): [Point[], Point[]] {
   const side = (p: Point) =>
-    (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
-  const left: Point[] = []
-  const right: Point[] = []
+    (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
+  const left: Point[] = [];
+  const right: Point[] = [];
   for (let i = 0; i < polygon.length; i++) {
-    const p = polygon[i]
-    const q = polygon[(i + 1) % polygon.length]
-    if (!p || !q) continue
-    const sp = side(p)
-    const sq = side(q)
-    if (sp >= 0) left.push(p)
-    if (sp <= 0) right.push(p)
+    const p = polygon[i];
+    const q = polygon[(i + 1) % polygon.length];
+    if (!p || !q) continue;
+    const sp = side(p);
+    const sq = side(q);
+    if (sp >= 0) left.push(p);
+    if (sp <= 0) right.push(p);
     if ((sp > 0 && sq < 0) || (sp < 0 && sq > 0)) {
-      const t = sp / (sp - sq)
-      const cut: Point = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]
-      left.push(cut)
-      right.push(cut)
+      const t = sp / (sp - sq);
+      const cut: Point = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+      left.push(cut);
+      right.push(cut);
     }
   }
-  return [tidy(left), tidy(right)]
+  return [tidy(left), tidy(right)];
 }
 
 /** A point on the box's edge: side 0 top, 1 right, 2 bottom, 3 left. */
 function onEdge(edge: number, t: number): Point {
-  if (edge === 0) return [t * 100, 0]
-  if (edge === 1) return [100, t * 100]
-  if (edge === 2) return [t * 100, 100]
-  return [0, t * 100]
+  if (edge === 0) return [t * 100, 0];
+  if (edge === 1) return [100, t * 100];
+  if (edge === 2) return [t * 100, 100];
+  return [0, t * 100];
 }
 
 /**
@@ -240,7 +240,7 @@ function onEdge(edge: number, t: number): Point {
  * each pushed out, turned and flat-coloured, about a third streaked.
  */
 function shatter(seed: number): Shard[] {
-  const d = draws(seed)
+  const d = draws(seed);
   let pieces: Point[][] = [
     [
       [0, 0],
@@ -248,45 +248,46 @@ function shatter(seed: number): Shard[] {
       [100, 100],
       [0, 100],
     ],
-  ]
-  const cuts = d.int(2, 3)
+  ];
+  const cuts = d.int(2, 3);
   for (let k = 0; k < 8 && (k < cuts || pieces.length < 3); k++) {
     // a cut runs between two different edges, mostly across the word's width
-    const from = d.int(0, 3)
-    const to = (from + d.int(1, 3)) % 4
-    const a = onEdge(from, d.between(0.1, 0.9))
-    const b = onEdge(to, d.between(0.1, 0.9))
-    const next: Point[][] = []
+    const from = d.int(0, 3);
+    const to = (from + d.int(1, 3)) % 4;
+    const a = onEdge(from, d.between(0.1, 0.9));
+    const b = onEdge(to, d.between(0.1, 0.9));
+    const next: Point[][] = [];
     for (const piece of pieces) {
-      const [left, right] = split(piece, a, b)
-      const whole = left.length >= 3 && right.length >= 3
-      const thin = !whole || polygonArea(left) < 900 || polygonArea(right) < 900
-      if (thin || next.length + 2 > 8) next.push(piece)
-      else next.push(left, right)
+      const [left, right] = split(piece, a, b);
+      const whole = left.length >= 3 && right.length >= 3;
+      const thin =
+        !whole || polygonArea(left) < 900 || polygonArea(right) < 900;
+      if (thin || next.length + 2 > 8) next.push(piece);
+      else next.push(left, right);
     }
-    pieces = next
+    pieces = next;
   }
   // still too few: cut the biggest piece through its own centre
   for (let k = 0; k < 4 && pieces.length < 3; k++) {
     const biggest = pieces.reduce((best, piece) =>
-      polygonArea(piece) > polygonArea(best) ? piece : best
-    )
-    const [mx, my] = centroid(biggest)
-    const angle = d.between(0.35, 1.2) * d.sign()
+      polygonArea(piece) > polygonArea(best) ? piece : best,
+    );
+    const [mx, my] = centroid(biggest);
+    const angle = d.between(0.35, 1.2) * d.sign();
     const halves = split(
       biggest,
       [mx - Math.cos(angle) * 10, my - Math.sin(angle) * 10],
-      [mx + Math.cos(angle) * 10, my + Math.sin(angle) * 10]
-    )
-    if (halves[0].length < 3 || halves[1].length < 3) continue
-    pieces = [...pieces.filter((piece) => piece !== biggest), ...halves]
+      [mx + Math.cos(angle) * 10, my + Math.sin(angle) * 10],
+    );
+    if (halves[0].length < 3 || halves[1].length < 3) continue;
+    pieces = [...pieces.filter((piece) => piece !== biggest), ...halves];
   }
   return pieces.map((points) => {
-    const [cx, cy] = centroid(points)
-    const ox = (cx - 50) / 50
-    const oy = (cy - 50) / 50
-    const pushX = ox * d.between(0.08, 0.3)
-    const pushY = oy * d.between(0.05, 0.2)
+    const [cx, cy] = centroid(points);
+    const ox = (cx - 50) / 50;
+    const oy = (cy - 50) / 50;
+    const pushX = ox * d.between(0.08, 0.3);
+    const pushY = oy * d.between(0.05, 0.2);
     return {
       points,
       rim: points.map(([x, y]): Point => [
@@ -300,29 +301,29 @@ function shatter(seed: number): Shard[] {
       turn: d.sign() * d.between(2, 13),
       color: d.int(0, FLAT.length - 1),
       streak: d.chance(0.35) ? (Math.atan2(pushY, pushX) * 180) / Math.PI : -1,
-    }
-  })
+    };
+  });
 }
 
 // ---------------------------------------------------------------- plates and copies
 
 /** How a word comes through: broken into shards, or as flat copies. */
-type Arrival = 'shards' | 'copies'
+type Arrival = "shards" | "copies";
 
 /**
  * Cyan, magenta and yellow `reach` em from register, a third of a turn apart and
  * mostly sideways; the angle comes from `seed`, so a word's plates close along it.
  */
 function platesAround(seed: number, reach: number): Plates {
-  const angle = rng(seed)() * Math.PI * 2
+  const angle = rng(seed)() * Math.PI * 2;
   const at = (k: number): Point => {
-    const t = angle + (k * Math.PI * 2) / 3
-    const x = Math.cos(t)
-    const y = Math.sin(t) * 0.55
-    const length = Math.hypot(x, y)
-    return [(x / length) * reach, (y / length) * reach]
-  }
-  return { c: at(0), m: at(1), y: at(2) }
+    const t = angle + (k * Math.PI * 2) / 3;
+    const x = Math.cos(t);
+    const y = Math.sin(t) * 0.55;
+    const length = Math.hypot(x, y);
+    return [(x / length) * reach, (y / length) * reach];
+  };
+  return { c: at(0), m: at(1), y: at(2) };
 }
 
 function copiesOf(d: Draws, count: number): Copy[] {
@@ -330,22 +331,22 @@ function copiesOf(d: Draws, count: number): Copy[] {
     dx: d.sign() * d.between(0.1, 0.35),
     dy: (d.random() - 0.5) * 0.24,
     color: d.int(0, FLAT.length - 1),
-  }))
+  }));
 }
 
 // ---------------------------------------------------------------- the comb
 
 /** A plate colour a strip of the comb can print in. */
-type Tint = 'c' | 'm'
+type Tint = "c" | "m";
 
 interface Strip {
   /** Its top and bottom, em down from the top of the word's box. */
-  top: number
-  bottom: number
+  top: number;
+  bottom: number;
   /** The slip it takes, an index into its comb's `slips`; -1 stays in place. */
-  slip: number
+  slip: number;
   /** A plate colour it prints in instead of the frame's own inks, or null. */
-  tint: Tint | null
+  tint: Tint | null;
 }
 
 /**
@@ -354,23 +355,23 @@ interface Strip {
  */
 interface Comb {
   /** The sideways slips its strips take, em. */
-  slips: number[]
+  slips: number[];
   /** Top to bottom, edge to edge. */
-  strips: Strip[]
+  strips: Strip[];
 }
 
 /** Where a comb starts and stops, em down the word's box: a little past the glyphs. */
-const COMB_TOP = -0.15
+const COMB_TOP = -0.15;
 
-const COMB_BOTTOM = 1.35
+const COMB_BOTTOM = 1.35;
 
 /** The lowercase body, em down the word's box, for a typical sans. */
-const COMB_BODY: [number, number] = [0.42, 0.95]
+const COMB_BODY: [number, number] = [0.42, 0.95];
 
 /** Whether a strip lies across the lowercase body, where every letter has ink. */
 function inBody(strip: Strip): boolean {
-  const middle = (strip.top + strip.bottom) / 2
-  return middle > COMB_BODY[0] && middle < COMB_BODY[1]
+  const middle = (strip.top + strip.bottom) / 2;
+  return middle > COMB_BODY[0] && middle < COMB_BODY[1];
 }
 
 /**
@@ -378,26 +379,29 @@ function inBody(strip: Strip): boolean {
  * and one to three slipped strips across the body tinted cyan or magenta.
  */
 function combOf(seed: number): Comb {
-  const d = draws(seed)
-  const slips = Array.from({ length: 3 }, () => d.sign() * d.between(0.03, 0.15))
-  const strips: Strip[] = []
-  for (let top = COMB_TOP; top < COMB_BOTTOM; ) {
-    const bottom = top + d.between(0.06, 0.1)
-    const slipped = strips.length % 2 === 1
+  const d = draws(seed);
+  const slips = Array.from(
+    { length: 3 },
+    () => d.sign() * d.between(0.03, 0.15),
+  );
+  const strips: Strip[] = [];
+  for (let top = COMB_TOP; top < COMB_BOTTOM;) {
+    const bottom = top + d.between(0.06, 0.1);
+    const slipped = strips.length % 2 === 1;
     strips.push({
       top,
       bottom,
       slip: slipped ? d.int(0, slips.length - 1) : -1,
       tint: null,
-    })
-    top = bottom
+    });
+    top = bottom;
   }
-  const tintable = strips.filter((strip) => strip.slip >= 0 && inBody(strip))
+  const tintable = strips.filter((strip) => strip.slip >= 0 && inBody(strip));
   for (let k = d.int(1, 3); k > 0 && tintable.length > 0; k--) {
-    const [strip] = tintable.splice(d.int(0, tintable.length - 1), 1)
-    if (strip) strip.tint = d.chance(0.5) ? 'c' : 'm'
+    const [strip] = tintable.splice(d.int(0, tintable.length - 1), 1);
+    if (strip) strip.tint = d.chance(0.5) ? "c" : "m";
   }
-  return { slips, strips }
+  return { slips, strips };
 }
 
 /**
@@ -405,8 +409,8 @@ function combOf(seed: number): Comb {
  * behind), or one or two copies with plates 0.15 to 0.4 em out, combed.
  */
 function materialise(seed: number, kind: Arrival): Look {
-  const d = draws(mixSeed(seed, 3))
-  if (kind === 'shards') {
+  const d = draws(mixSeed(seed, 3));
+  if (kind === "shards") {
     return {
       key: false,
       plates: null,
@@ -414,7 +418,7 @@ function materialise(seed: number, kind: Arrival): Look {
       copies: d.chance(0.5) ? copiesOf(d, 1) : [],
       comb: null,
       noise: noiseSeed(seed),
-    }
+    };
   }
   return {
     key: false,
@@ -423,7 +427,7 @@ function materialise(seed: number, kind: Arrival): Look {
     copies: copiesOf(d, d.int(1, 2)),
     comb: combOf(mixSeed(seed, 6)),
     noise: noiseSeed(seed),
-  }
+  };
 }
 
 /**
@@ -431,17 +435,17 @@ function materialise(seed: number, kind: Arrival): Look {
  * key over 3 or 4 holds on twos, from 0.12 to 0.22 em out.
  */
 function wordFrames(seed: number): Frame[] {
-  const d = draws(seed)
-  const first: Arrival = d.chance(0.6) ? 'shards' : 'copies'
-  const other: Arrival = first === 'shards' ? 'copies' : 'shards'
-  const kinds: Arrival[] = d.chance(0.45) ? [first, other] : [first]
+  const d = draws(seed);
+  const first: Arrival = d.chance(0.6) ? "shards" : "copies";
+  const other: Arrival = first === "shards" ? "copies" : "shards";
+  const kinds: Arrival[] = d.chance(0.45) ? [first, other] : [first];
   const frames: Frame[] = kinds.map((kind, k) => ({
     ticks: 1,
     look: materialise(mixSeed(seed, k + 1), kind),
-  }))
-  const reach = d.between(0.12, 0.22)
-  const shares = d.chance(0.5) ? [1, 0.55, 0.25, 0.08] : [1, 0.42, 0.14]
-  const lines = mixSeed(seed, 9)
+  }));
+  const reach = d.between(0.12, 0.22);
+  const shares = d.chance(0.5) ? [1, 0.55, 0.25, 0.08] : [1, 0.42, 0.14];
+  const lines = mixSeed(seed, 9);
   for (const share of shares) {
     frames.push({
       ticks: 2,
@@ -453,9 +457,9 @@ function wordFrames(seed: number): Frame[] {
         comb: null,
         noise: 0,
       },
-    })
+    });
   }
-  return frames
+  return frames;
 }
 
 // ---------------------------------------------------------------- the print
@@ -463,107 +467,103 @@ function wordFrames(seed: number): Frame[] {
 /** Extra ticks after a word, for its punctuation. */
 function pauseAfter(word: string): number {
   // an ellipsis holds its breath: about 0.9 s to the next word
-  if (/(\.\.\.|\u2026)["')\]]?$/.test(word)) return 19
-  if (/[.!?]["')\]]?$/.test(word)) return 10
-  if (/[,;:]$/.test(word)) return 5
-  return 0
+  if (/(\.\.\.|\u2026)["')\]]?$/.test(word)) return 19;
+  if (/[.!?]["')\]]?$/.test(word)) return 10;
+  if (/[,;:]$/.test(word)) return 5;
+  return 0;
 }
 
 /** Ticks from one word to the next: 2, 3 or 4. */
 function wordGap(roll: number): number {
-  if (roll < 0.35) return 2
-  return roll < 0.75 ? 3 : 4
+  if (roll < 0.35) return 2;
+  return roll < 0.75 ? 3 : 4;
 }
 
 /**
  * The whole arrival: words 2 to 4 ticks apart, rarely two at once, pausing at
  * punctuation, while a band of the paragraph tears sideways two to four times.
  */
-function printSchedule(
-  words: string[],
-  seed: number,
-  startTick = 0
-): Schedule {
-  const d = draws(mixSeed(seed, 1))
-  let tick = startTick
-  let paired = false
+function printSchedule(words: string[], seed: number, startTick = 0): Schedule {
+  const d = draws(mixSeed(seed, 1));
+  let tick = startTick;
+  let paired = false;
   const prints = words.map((word, i) => {
-    const frames = wordFrames(mixSeed(seed, i + 2))
-    const start = tick
-    const pause = pauseAfter(word)
-    const pair = pause === 0 && !paired && d.chance(0.08)
-    paired = pair
-    if (!pair) tick += wordGap(d.random()) + pause
-    return { start, frames }
-  })
+    const frames = wordFrames(mixSeed(seed, i + 2));
+    const start = tick;
+    const pause = pauseAfter(word);
+    const pair = pause === 0 && !paired && d.chance(0.08);
+    paired = pair;
+    if (!pair) tick += wordGap(d.random()) + pause;
+    return { start, frames };
+  });
   const end = prints.reduce(
     (latest, word) =>
       Math.max(
         latest,
-        word.start + word.frames.reduce((sum, frame) => sum + frame.ticks, 0)
+        word.start + word.frames.reduce((sum, frame) => sum + frame.ticks, 0),
       ),
-    startTick
-  )
+    startTick,
+  );
 
-  const tears: Tear[] = []
-  const attempts = d.int(2, 4)
+  const tears: Tear[] = [];
+  const attempts = d.int(2, 4);
   for (let k = 0; k < attempts; k++) {
-    const at = d.int(startTick + 4, Math.max(startTick + 4, end - 4))
-    if (tears.some((tear) => Math.abs(tear.tick - at) < 3)) continue
-    const top = d.between(0, 78)
-    const bottom = Math.min(100, top + d.between(14, 34))
-    const dx = d.sign() * d.between(0.2, 0.8)
-    tears.push({ tick: at, top, bottom, dx })
+    const at = d.int(startTick + 4, Math.max(startTick + 4, end - 4));
+    if (tears.some((tear) => Math.abs(tear.tick - at) < 3)) continue;
+    const top = d.between(0, 78);
+    const bottom = Math.min(100, top + d.between(14, 34));
+    const dx = d.sign() * d.between(0.2, 0.8);
+    tears.push({ tick: at, top, bottom, dx });
     if (d.chance(0.35)) {
       tears.push({
         tick: at + 1,
         top,
         bottom,
         dx: -Math.sign(dx) * d.between(0.2, 0.8),
-      })
+      });
     }
   }
-  tears.sort((a, b) => a.tick - b.tick)
-  return { words: prints, tears, end }
+  tears.sort((a, b) => a.tick - b.tick);
+  return { words: prints, tears, end };
 }
 
 // ---------------------------------------------------------------- after it settles
 
 /** Ticks from the print settling to the first idle burst: 0.6 s. */
-const FIRST_BURST = Math.round(600 / FRAME_MS)
+const FIRST_BURST = Math.round(600 / FRAME_MS);
 
 /** Ticks of calm between bursts after that: 1.0 to 2.5 s. */
 const BURST_GAP: [number, number] = [
   Math.round(1000 / FRAME_MS),
   Math.round(2500 / FRAME_MS),
-]
+];
 
 /** How long a burst stays. */
-type BurstKind = 'flick' | 'medium' | 'stuck'
+type BurstKind = "flick" | "medium" | "stuck";
 
 /** Each kind's length, ticks; a stuck one lasts 0.35 to 0.6 s. */
 const BURST_TICKS: Record<BurstKind, [number, number]> = {
   flick: [1, 3],
   medium: [4, 6],
   stuck: [8, 14],
-}
+};
 
 /** Most bursts flick, some run longer, about one in four sticks. */
 function burstKind(roll: number): BurstKind {
-  if (roll < 0.25) return 'stuck'
-  return roll < 0.55 ? 'medium' : 'flick'
+  if (roll < 0.25) return "stuck";
+  return roll < 0.55 ? "medium" : "flick";
 }
 
 /** Ticks each picture of a burst holds: 1 to 3 at random so it stutters; on twos when stuck. */
 function burstHolds(d: Draws, kind: BurstKind): number[] {
-  const [lo, hi] = BURST_TICKS[kind]
-  const holds: number[] = []
-  for (let left = d.int(lo, hi); left > 0; ) {
-    const hold = Math.min(left, kind === 'stuck' ? 2 : d.int(1, 3))
-    holds.push(hold)
-    left -= hold
+  const [lo, hi] = BURST_TICKS[kind];
+  const holds: number[] = [];
+  for (let left = d.int(lo, hi); left > 0;) {
+    const hold = Math.min(left, kind === "stuck" ? 2 : d.int(1, 3));
+    holds.push(hold);
+    left -= hold;
   }
-  return holds
+  return holds;
 }
 
 /** One picture of a burst on one or two words; the last one settles. */
@@ -576,12 +576,12 @@ function burstLook(seed: number, frame: number, last: boolean): Look {
       copies: [],
       comb: null,
       noise: 0,
-    }
+    };
   }
-  const d = draws(mixSeed(seed, frame + 11))
-  const roll = d.random()
-  if (roll < 0.4) return materialise(mixSeed(seed, frame + 21), 'shards')
-  if (roll < 0.7) return materialise(mixSeed(seed, frame + 21), 'copies')
+  const d = draws(mixSeed(seed, frame + 11));
+  const roll = d.random();
+  if (roll < 0.4) return materialise(mixSeed(seed, frame + 21), "shards");
+  if (roll < 0.7) return materialise(mixSeed(seed, frame + 21), "copies");
   return {
     key: true,
     plates: platesAround(mixSeed(seed, frame + 31), d.between(0.15, 0.3)),
@@ -589,21 +589,23 @@ function burstLook(seed: number, frame: number, last: boolean): Look {
     copies: d.chance(0.5) ? copiesOf(d, 1) : [],
     comb: combOf(mixSeed(seed, frame + 51)),
     noise: noiseSeed(mixSeed(seed, frame + 41)),
-  }
+  };
 }
 
 const clamp = (value: number, lo: number, hi: number) =>
-  Math.min(hi, Math.max(lo, value))
+  Math.min(hi, Math.max(lo, value));
 
 /** A stuck glitch on its next two: the same picture, moved a hair. */
 function nudge(look: Look, seed: number): Look {
-  const d = draws(seed)
-  const by = () => d.between(0.88, 1.12)
-  const move = ([x, y]: Point): Point => [x * by(), y * by()]
-  const plates = look.plates
+  const d = draws(seed);
+  const by = () => d.between(0.88, 1.12);
+  const move = ([x, y]: Point): Point => [x * by(), y * by()];
+  const plates = look.plates;
   return {
     ...look,
-    plates: plates ? { c: move(plates.c), m: move(plates.m), y: move(plates.y) } : null,
+    plates: plates
+      ? { c: move(plates.c), m: move(plates.m), y: move(plates.y) }
+      : null,
     shards:
       look.shards?.map((shard) => ({
         ...shard,
@@ -620,11 +622,12 @@ function nudge(look: Look, seed: number): Look {
       ? {
           ...look.comb,
           slips: look.comb.slips.map(
-            (slip) => Math.sign(slip) * clamp(Math.abs(slip) * by(), 0.03, 0.15)
+            (slip) =>
+              Math.sign(slip) * clamp(Math.abs(slip) * by(), 0.03, 0.15),
           ),
         }
       : null,
-  }
+  };
 }
 
 /**
@@ -637,19 +640,19 @@ function burstFrom(
   wordCount: number,
   start: number,
   /** A word it must hit, with the one after it; null to choose. */
-  focus: number | null = null
+  focus: number | null = null,
 ): Burst {
-  const d = draws(seed)
-  const holds = burstHolds(d, kind)
-  const band = focus === null && d.chance(0.35)
-  const top = d.between(0, 72)
-  const bottom = Math.min(100, top + d.between(18, 40))
-  const first = focus ?? d.int(0, Math.max(0, wordCount - 1))
-  const pair = (focus !== null || d.chance(0.4)) && first + 1 < wordCount
-  const hits = pair ? [first, first + 1] : [first]
-  const stuck = kind === 'stuck'
-  const slip = d.sign() * d.between(0.25, 0.7)
-  const held = d.chance(0.5) ? d.between(0.15, 0.35) : 0
+  const d = draws(seed);
+  const holds = burstHolds(d, kind);
+  const band = focus === null && d.chance(0.35);
+  const top = d.between(0, 72);
+  const bottom = Math.min(100, top + d.between(18, 40));
+  const first = focus ?? d.int(0, Math.max(0, wordCount - 1));
+  const pair = (focus !== null || d.chance(0.4)) && first + 1 < wordCount;
+  const hits = pair ? [first, first + 1] : [first];
+  const stuck = kind === "stuck";
+  const slip = d.sign() * d.between(0.25, 0.7);
+  const held = d.chance(0.5) ? d.between(0.15, 0.35) : 0;
   const frames = holds.map((ticks, f): BurstFrame => {
     if (band && stuck) {
       return {
@@ -657,7 +660,7 @@ function burstFrom(
         words: [],
         tear: { top, bottom, dx: slip * d.between(0.9, 1.1) },
         split: held ? held * d.between(0.9, 1.1) : 0,
-      }
+      };
     }
     if (band) {
       return {
@@ -665,23 +668,25 @@ function burstFrom(
         words: [],
         tear: { top, bottom, dx: (f % 2 ? -1 : 1) * d.between(0.2, 0.8) },
         split: f % 2 ? d.between(0.15, 0.35) : 0,
-      }
+      };
     }
-    const settle = kind === 'medium' && holds.length > 1 && f === holds.length - 1
+    const settle =
+      kind === "medium" && holds.length > 1 && f === holds.length - 1;
     return {
       ticks,
       words: hits.map((index) => {
-        const look = burstLook(mixSeed(seed, index), stuck ? 0 : f, settle)
+        const look = burstLook(mixSeed(seed, index), stuck ? 0 : f, settle);
         return {
           index,
-          look: stuck && f > 0 ? nudge(look, mixSeed(seed, index * 97 + f)) : look,
-        }
+          look:
+            stuck && f > 0 ? nudge(look, mixSeed(seed, index * 97 + f)) : look,
+        };
       }),
       tear: null,
       split: 0,
-    }
-  })
-  return { start, kind, frames }
+    };
+  });
+  return { start, kind, frames };
 }
 
 /**
@@ -692,104 +697,108 @@ function burstAt(
   seed: number,
   k: number,
   wordCount: number,
-  previous: number
+  previous: number,
 ): Burst {
-  const d = draws(mixSeed(seed, 77 + k))
-  const gap = k === 0 ? FIRST_BURST : d.int(...BURST_GAP)
+  const d = draws(mixSeed(seed, 77 + k));
+  const gap = k === 0 ? FIRST_BURST : d.int(...BURST_GAP);
   return burstFrom(
     mixSeed(seed, 1000 + k),
     burstKind(d.random()),
     wordCount,
-    previous + gap
-  )
+    previous + gap,
+  );
 }
 
 /** The tick a burst ends on. */
 function burstEnd(burst: Burst): number {
-  return burst.start + burst.frames.reduce((sum, frame) => sum + frame.ticks, 0)
+  return (
+    burst.start + burst.frames.reduce((sum, frame) => sum + frame.ticks, 0)
+  );
 }
 
 /** A word's state at `tick` along its own print. */
 function stateOf(print: WordPrint, tick: number): WordState {
-  let age = tick - print.start
-  if (age < 0) return 'waiting'
+  let age = tick - print.start;
+  if (age < 0) return "waiting";
   for (const frame of print.frames) {
-    if (age < frame.ticks) return frame.look
-    age -= frame.ticks
+    if (age < frame.ticks) return frame.look;
+    age -= frame.ticks;
   }
-  return 'printed'
+  return "printed";
 }
 
 /** Everything on the page at `tick`: each word's state, any torn band and any split. */
-function lookAt(
-  schedule: Schedule,
-  bursts: Burst[],
-  tick: number
-): PageLook {
-  const words: WordState[] = schedule.words.map((word) => stateOf(word, tick))
-  const torn = schedule.tears.find((tear) => tear.tick === tick)
+function lookAt(schedule: Schedule, bursts: Burst[], tick: number): PageLook {
+  const words: WordState[] = schedule.words.map((word) => stateOf(word, tick));
+  const torn = schedule.tears.find((tear) => tear.tick === tick);
   let tear: Band | null = torn
     ? { top: torn.top, bottom: torn.bottom, dx: torn.dx }
-    : null
-  let splitBy = 0
+    : null;
+  let splitBy = 0;
   for (const burst of bursts) {
-    let age = tick - burst.start
-    if (age < 0) continue
+    let age = tick - burst.start;
+    if (age < 0) continue;
     for (const frame of burst.frames) {
       if (age < frame.ticks) {
         for (const hit of frame.words) {
-          if (words[hit.index] === 'printed') words[hit.index] = hit.look
+          if (words[hit.index] === "printed") words[hit.index] = hit.look;
         }
-        if (frame.tear) tear = frame.tear
-        splitBy = frame.split
-        break
+        if (frame.tear) tear = frame.tear;
+        splitBy = frame.split;
+        break;
       }
-      age -= frame.ticks
+      age -= frame.ticks;
     }
   }
-  return { words, tear, split: splitBy }
+  return { words, tear, split: splitBy };
 }
 
 // ---------------------------------------------------------------- the timeline
 
 // Idle bursts per print, planned once and shared: each depends only on its seed,
 // index, word count and the previous end, so a list grows on demand.
-const timelines = new Map<string, Burst[]>()
+const timelines = new Map<string, Burst[]>();
 
 function burstList(
   seed: number,
   wordCount: number,
   end: number,
-  tick: number
+  tick: number,
 ): Burst[] {
-  const key = `${seed}|${wordCount}|${end}`
-  let list = timelines.get(key)
+  const key = `${seed}|${wordCount}|${end}`;
+  let list = timelines.get(key);
   if (!list) {
-    if (timelines.size > 64) timelines.clear()
-    list = []
-    timelines.set(key, list)
+    if (timelines.size > 64) timelines.clear();
+    list = [];
+    timelines.set(key, list);
   }
-  for (let last = list.at(-1); !last || last.start <= tick; last = list.at(-1)) {
-    list.push(burstAt(seed, list.length, wordCount, last ? burstEnd(last) : end))
+  for (
+    let last = list.at(-1);
+    !last || last.start <= tick;
+    last = list.at(-1)
+  ) {
+    list.push(
+      burstAt(seed, list.length, wordCount, last ? burstEnd(last) : end),
+    );
   }
-  return list
+  return list;
 }
 
 /** How many bursts of a list have started by `tick`. */
 function startedBy(list: Burst[], tick: number): number {
-  let lo = 0
-  let hi = list.length
+  let lo = 0;
+  let hi = list.length;
   while (lo < hi) {
-    const mid = (lo + hi) >> 1
-    if ((list[mid]?.start ?? Number.POSITIVE_INFINITY) <= tick) lo = mid + 1
-    else hi = mid
+    const mid = (lo + hi) >> 1;
+    if ((list[mid]?.start ?? Number.POSITIVE_INFINITY) <= tick) lo = mid + 1;
+    else hi = mid;
   }
-  return lo
+  return lo;
 }
 
 /** The last of `bursts` (in start order) started by `tick`: the one on the press, if any. */
 function burstIn(bursts: Burst[], tick: number): Burst | null {
-  return bursts[startedBy(bursts, tick) - 1] ?? null
+  return bursts[startedBy(bursts, tick) - 1] ?? null;
 }
 
 /** The last idle burst started by `tick`: the one on the press, if any. */
@@ -797,159 +806,159 @@ function burstOn(
   seed: number,
   wordCount: number,
   end: number,
-  tick: number
+  tick: number,
 ): Burst | null {
-  return burstIn(burstList(seed, wordCount, end, tick), tick)
+  return burstIn(burstList(seed, wordCount, end, tick), tick);
 }
 
 // ---------------------------------------------------------------- the text
 
 /** A printed word and the spacing after it. */
 interface Token {
-  key: string
-  text: string
+  key: string;
+  text: string;
   /** Its place in the print order. */
-  index: number
+  index: number;
   /** Whitespace that follows it, if any. */
-  space: string
+  space: string;
 }
 
 /** Text split into words with their spacing, numbered in print order. */
 function tokenize(text: string): Token[] {
-  const tokens: Token[] = []
+  const tokens: Token[] = [];
   for (const match of text.matchAll(/(\S+)(\s*)/g)) {
     tokens.push({
-      key: `${tokens.length}:${match[1] ?? ''}`,
-      text: match[1] ?? '',
+      key: `${tokens.length}:${match[1] ?? ""}`,
+      text: match[1] ?? "",
       index: tokens.length,
-      space: match[2] ?? '',
-    })
+      space: match[2] ?? "",
+    });
   }
-  return tokens
+  return tokens;
 }
 
 /** Amazing Fantasy #15's last caption (1962); its dash is an ellipsis the press holds on. */
 const CAPTION =
-  'And a lean, silent figure slowly fades into the gathering darkness, aware at last that in this world, with great power there must also come... great responsibility!'
+  "And a lean, silent figure slowly fades into the gathering darkness, aware at last that in this world, with great power there must also come... great responsibility!";
 
-const PLATES = ['c', 'm', 'y'] as const
+const PLATES = ["c", "m", "y"] as const;
 
 // A shard's box is 15% wider and 30% taller each side than the word's, so pushed
 // pieces keep their polygon; points come in % of the word and go out in % of the shard.
-const PAD_X = 15
+const PAD_X = 15;
 
-const PAD_Y = 30
+const PAD_Y = 30;
 
 function toShardBox([x, y]: [number, number]): string {
-  return `${((x + PAD_X) / (100 + 2 * PAD_X)) * 100}% ${((y + PAD_Y) / (100 + 2 * PAD_Y)) * 100}%`
+  return `${((x + PAD_X) / (100 + 2 * PAD_X)) * 100}% ${((y + PAD_Y) / (100 + 2 * PAD_Y)) * 100}%`;
 }
 
 function polygon(points: [number, number][]): string {
-  return `polygon(${points.map(toShardBox).join(', ')})`
+  return `polygon(${points.map(toShardBox).join(", ")})`;
 }
 
 interface Bit {
-  key: string
-  kind: 'dot' | 'speck' | 'ink'
-  left: string
-  top: string
-  width: string
-  height: string
-  color: string
+  key: string;
+  kind: "dot" | "speck" | "ink";
+  left: string;
+  top: string;
+  width: string;
+  height: string;
+  color: string;
 }
 
-const em = (value: number) => `${value.toFixed(3)}em`
+const em = (value: number) => `${value.toFixed(3)}em`;
 
 /**
  * Inks painted inline, read from .vt-word's --vt-paint-* (verse-text.css), so they
  * match the stylesheet's to the bit even when a build rewrites its colours.
  */
 const INK = {
-  violet: 'var(--vt-paint-violet)',
-  magenta: 'var(--vt-paint-magenta)',
-  green: 'var(--vt-paint-green)',
-  gold: 'var(--vt-paint-gold)',
-  key: 'var(--vt-paint-key)',
-  dot: 'var(--vt-paint-dot)',
-} as const
+  violet: "var(--vt-paint-violet)",
+  magenta: "var(--vt-paint-magenta)",
+  green: "var(--vt-paint-green)",
+  gold: "var(--vt-paint-gold)",
+  key: "var(--vt-paint-key)",
+  dot: "var(--vt-paint-dot)",
+} as const;
 
-const flatInk = (index: number) => INK[FLAT[index] ?? 'violet']
+const flatInk = (index: number) => INK[FLAT[index] ?? "violet"];
 
 /**
  * Debris round a glitching word: red halftone dots and gold specks, plus on a
  * combed frame a sliver or two of torn ink carried off along a slipped strip.
  */
 function debris(seed: number, comb: Comb | null, ink: string): Bit[] {
-  const random = rng(seed)
-  const between = (lo: number, hi: number) => lo + (hi - lo) * random()
-  const bits: Bit[] = []
+  const random = rng(seed);
+  const between = (lo: number, hi: number) => lo + (hi - lo) * random();
+  const bits: Bit[] = [];
   // red dots on a halftone grid, about a third missing
-  const cx = between(-10, 110)
-  const cy = between(-70, 170)
-  const pitch = 0.12
+  const cx = between(-10, 110);
+  const cy = between(-70, 170);
+  const pitch = 0.12;
   for (let row = -2; row <= 2; row++) {
     for (let column = -3; column <= 3; column++) {
-      if (random() < 0.42 || Math.hypot(column, row * 1.4) > 3.2) continue
-      const ox = (column + (row % 2 ? 0.5 : 0)) * pitch
-      const oy = row * pitch * 0.866
-      const size = em(0.075 + random() * 0.03)
+      if (random() < 0.42 || Math.hypot(column, row * 1.4) > 3.2) continue;
+      const ox = (column + (row % 2 ? 0.5 : 0)) * pitch;
+      const oy = row * pitch * 0.866;
+      const size = em(0.075 + random() * 0.03);
       bits.push({
         key: `d${row}:${column}`,
-        kind: 'dot',
+        kind: "dot",
         left: `calc(${cx}% + ${ox}em)`,
         top: `calc(${cy}% + ${oy}em)`,
         width: size,
         height: size,
         color: INK.dot,
-      })
+      });
     }
   }
   for (let k = 0, n = 3 + Math.floor(random() * 4); k < n; k++) {
-    const size = em(0.04 + random() * 0.04)
+    const size = em(0.04 + random() * 0.04);
     bits.push({
       key: `s${k}`,
-      kind: 'speck',
+      kind: "speck",
       left: `${between(-25, 125)}%`,
       top: `${between(-80, 180)}%`,
       width: size,
       height: size,
       color: INK.gold,
-    })
+    });
   }
-  if (!comb) return bits
+  if (!comb) return bits;
   const torn = comb.strips.filter(
-    (strip) => strip.slip >= 0 && strip.tint === null && inBody(strip)
-  )
+    (strip) => strip.slip >= 0 && strip.tint === null && inBody(strip),
+  );
   for (let k = 0, n = 1 + Math.floor(random() * 2); k < n; k++) {
-    const [strip] = torn.splice(Math.floor(random() * torn.length), 1)
-    if (!strip) break
-    const slip = comb.slips[strip.slip] ?? 0
-    const width = between(0.1, 0.3)
-    const away = between(0.04, 0.22)
+    const [strip] = torn.splice(Math.floor(random() * torn.length), 1);
+    if (!strip) break;
+    const slip = comb.slips[strip.slip] ?? 0;
+    const width = between(0.1, 0.3);
+    const away = between(0.04, 0.22);
     bits.push({
       key: `t${k}`,
-      kind: 'ink',
+      kind: "ink",
       left:
         slip > 0 ? `calc(100% + ${em(slip + away)})` : em(slip - away - width),
       top: em(strip.top),
       width: em(width),
       height: em(strip.bottom - strip.top),
       color: ink,
-    })
+    });
   }
-  return bits
+  return bits;
 }
 
 /** How far a comb layer reaches above and below the word, em (1 em each side); matches .vt-comb. */
-const COMB_REACH_Y = 0.75
+const COMB_REACH_Y = 0.75;
 
 interface CombLayer {
-  key: string
+  key: string;
   /** Its slip, em. */
-  slip: number
-  tint: Tint | null
+  slip: number;
+  tint: Tint | null;
   /** Its strips, as a mask over the layer. */
-  mask: string
+  mask: string;
 }
 
 /**
@@ -957,39 +966,47 @@ interface CombLayer {
  * everything beyond the comb, so nothing thrown past it is lost.
  */
 function combLayers(comb: Comb): CombLayer[] {
-  const at = (y: number) => em(y + COMB_REACH_Y)
+  const at = (y: number) => em(y + COMB_REACH_Y);
   const groups = new Map<string, { slip: number; tint: Tint | null }>([
-    ['-1:', { slip: -1, tint: null }],
-  ])
+    ["-1:", { slip: -1, tint: null }],
+  ]);
   for (const strip of comb.strips) {
-    groups.set(`${strip.slip}:${strip.tint ?? ''}`, {
+    groups.set(`${strip.slip}:${strip.tint ?? ""}`, {
       slip: strip.slip,
       tint: strip.tint,
-    })
+    });
   }
   return [...groups].map(([key, group]) => {
-    const home = group.slip < 0 && group.tint === null
-    const paint = (on: boolean) => (on ? '#000' : 'transparent')
-    const stops = [`${paint(home)} 0 ${at(COMB_TOP)}`]
+    const home = group.slip < 0 && group.tint === null;
+    const paint = (on: boolean) => (on ? "#000" : "transparent");
+    const stops = [`${paint(home)} 0 ${at(COMB_TOP)}`];
     for (const strip of comb.strips) {
-      const member = strip.slip === group.slip && strip.tint === group.tint
-      stops.push(`${paint(member)} ${at(strip.top)} ${at(strip.bottom)}`)
+      const member = strip.slip === group.slip && strip.tint === group.tint;
+      stops.push(`${paint(member)} ${at(strip.top)} ${at(strip.bottom)}`);
     }
     stops.push(
-      `${paint(home)} ${at(comb.strips.at(-1)?.bottom ?? COMB_BOTTOM)} 100%`
-    )
+      `${paint(home)} ${at(comb.strips.at(-1)?.bottom ?? COMB_BOTTOM)} 100%`,
+    );
     return {
       key,
       slip: comb.slips[group.slip] ?? 0,
       tint: group.tint,
-      mask: `linear-gradient(to bottom, ${stops.join(', ')})`,
-    }
-  })
+      mask: `linear-gradient(to bottom, ${stops.join(", ")})`,
+    };
+  });
 }
 
 /** A frame's inks: the key (on a combed frame), the flat copies and the plates. */
-function Inks({ look, text, keyed }: { look: Look; text: string; keyed: boolean }) {
-  const plates = look.plates
+function Inks({
+  look,
+  text,
+  keyed,
+}: {
+  look: Look;
+  text: string;
+  keyed: boolean;
+}) {
+  const plates = look.plates;
   return (
     <>
       {keyed ? <span className="vt-key-ink">{text}</span> : null}
@@ -1020,19 +1037,19 @@ function Inks({ look, text, keyed }: { look: Look; text: string; keyed: boolean 
           ))
         : null}
     </>
-  )
+  );
 }
 
 /** The colour of torn ink: the key, or the frame's first copy. */
 function inkOf(look: Look): string {
-  const copy = look.copies[0]
-  if (look.key || !copy) return INK.key
-  return flatInk(copy.color)
+  const copy = look.copies[0];
+  if (look.key || !copy) return INK.key;
+  return flatInk(copy.color);
 }
 
 function ShardPiece({ text, shard }: { text: string; shard: Shard }) {
-  const move = `translate(${shard.dx}em, ${shard.dy}em) rotate(${shard.turn}deg)`
-  const origin = toShardBox([shard.cx, shard.cy])
+  const move = `translate(${shard.dx}em, ${shard.dy}em) rotate(${shard.turn}deg)`;
+  const origin = toShardBox([shard.cx, shard.cy]);
   return (
     <>
       <span
@@ -1046,7 +1063,7 @@ function ShardPiece({ text, shard }: { text: string; shard: Shard }) {
       <span
         className="vt-shard"
         data-color={FLAT[shard.color]}
-        data-ink={FLAT_LIGHT[shard.color] ? 'dark' : 'light'}
+        data-ink={FLAT_LIGHT[shard.color] ? "dark" : "light"}
         data-streak={shard.streak >= 0}
         style={
           {
@@ -1054,14 +1071,14 @@ function ShardPiece({ text, shard }: { text: string; shard: Shard }) {
             transform: move,
             transformOrigin: origin,
             // a custom property, so not in React's style type
-            '--streak': `${shard.streak + 90}deg`,
+            "--streak": `${shard.streak + 90}deg`,
           } as CSSProperties
         }
       >
         <span className="vt-shard-text">{text}</span>
       </span>
     </>
-  )
+  );
 }
 
 /** One word as the press has it: waiting, glitching or printed. */
@@ -1069,50 +1086,52 @@ function PressWord({
   text,
   state,
 }: {
-  text: string
-  state: WordState | undefined
+  text: string;
+  state: WordState | undefined;
 }) {
-  if (state === undefined || state === 'printed') {
-    return <span className="vt-word">{text}</span>
+  if (state === undefined || state === "printed") {
+    return <span className="vt-word">{text}</span>;
   }
-  if (state === 'waiting') {
+  if (state === "waiting") {
     return (
       <span className="vt-word" data-state="waiting">
         {text}
       </span>
-    )
+    );
   }
-  const look = state
-  const comb = look.comb
+  const look = state;
+  const comb = look.comb;
   return (
     // a combed frame draws its key inside the comb, so the word's own text hides
     <span className="vt-word" data-key={look.key && comb === null}>
       {text}
       <span className="vt-glitch" aria-hidden="true">
-        {comb
-          ? combLayers(comb).map((layer) => (
-              <span
-                key={layer.key}
-                className="vt-comb"
-                style={{
-                  maskImage: layer.mask,
-                  transform: layer.slip
-                    ? `translateX(${em(layer.slip)})`
-                    : undefined,
-                }}
-              >
-                <span className="vt-comb-body">
-                  {layer.tint ? (
-                    <span className="vt-comb-ink" data-tint={layer.tint}>
-                      {text}
-                    </span>
-                  ) : (
-                    <Inks look={look} text={text} keyed={look.key} />
-                  )}
-                </span>
+        {comb ? (
+          combLayers(comb).map((layer) => (
+            <span
+              key={layer.key}
+              className="vt-comb"
+              style={{
+                maskImage: layer.mask,
+                transform: layer.slip
+                  ? `translateX(${em(layer.slip)})`
+                  : undefined,
+              }}
+            >
+              <span className="vt-comb-body">
+                {layer.tint ? (
+                  <span className="vt-comb-ink" data-tint={layer.tint}>
+                    {text}
+                  </span>
+                ) : (
+                  <Inks look={look} text={text} keyed={look.key} />
+                )}
               </span>
-            ))
-          : <Inks look={look} text={text} keyed={false} />}
+            </span>
+          ))
+        ) : (
+          <Inks look={look} text={text} keyed={false} />
+        )}
         {look.shards ? (
           <>
             <span className="vt-gap" />
@@ -1143,7 +1162,7 @@ function PressWord({
           : null}
       </span>
     </span>
-  )
+  );
 }
 
 /** The words with their spacing, each in its press state. */
@@ -1151,26 +1170,26 @@ function Words({
   tokens,
   states,
 }: {
-  tokens: Token[]
-  states: WordState[] | null
+  tokens: Token[];
+  states: WordState[] | null;
 }) {
   return tokens.map((token) => (
     <Fragment key={token.key}>
       <PressWord text={token.text} state={states?.[token.index]} />
       {token.space}
     </Fragment>
-  ))
+  ));
 }
 
 const prose = (className?: string) =>
-  className ? `vt-prose ${className}` : 'vt-prose'
+  className ? `vt-prose ${className}` : "vt-prose";
 
 function bandClip(band: Band): string {
-  return `inset(${band.top}% -12% ${100 - band.bottom}% -12%)`
+  return `inset(${band.top}% -12% ${100 - band.bottom}% -12%)`;
 }
 
 function bandHole(band: Band): string {
-  return `linear-gradient(to bottom, black 0 ${band.top}%, transparent ${band.top}% ${band.bottom}%, black ${band.bottom}% 100%)`
+  return `linear-gradient(to bottom, black 0 ${band.top}%, transparent ${band.top}% ${band.bottom}%, black ${band.bottom}% 100%)`;
 }
 
 /**
@@ -1182,21 +1201,21 @@ function PressSheet({
   page,
   className,
 }: {
-  tokens: Token[]
+  tokens: Token[];
   /** Null when every word rests printed. */
-  page: PageLook | null
-  className?: string | undefined
+  page: PageLook | null;
+  className?: string | undefined;
 }) {
-  const states = page?.words ?? null
-  const tear = page?.tear ?? null
-  const splitBy = page?.split ?? 0
+  const states = page?.words ?? null;
+  const tear = page?.tear ?? null;
+  const splitBy = page?.split ?? 0;
   const hole = tear
     ? { maskImage: bandHole(tear), WebkitMaskImage: bandHole(tear) }
-    : undefined
+    : undefined;
   const plates =
     tear && splitBy > 0
       ? platesAround(mixSeed(Math.round(tear.top * 1000), 3), splitBy)
-      : null
+      : null;
   return (
     <div className="vt-sheet">
       <p className={prose(className)} style={hole}>
@@ -1233,85 +1252,89 @@ function PressSheet({
           ))
         : null}
     </div>
-  )
+  );
 }
 
 export interface VerseTextHandle {
   /** Prints it again from the top. */
-  replay(): void
+  replay(): void;
 }
 
 export interface VerseTextProps {
   /** The line to print. */
-  text?: string
+  text?: string;
   /** The same seed always prints and glitches the same way. */
-  seed?: number
+  seed?: number;
   /** Prints the first time it scrolls into view. When off, it starts printed until you call `replay()`. */
-  autoplay?: boolean
+  autoplay?: boolean;
   /** Keeps glitching on its own once printed. */
-  idle?: boolean
+  idle?: boolean;
   /** `2` runs twice as fast, `0.5` at half speed. */
-  speed?: number
+  speed?: number;
   /** `light` for dark ink on light pages, `dark` for light ink on dark ones. */
-  tone?: 'light' | 'dark'
+  tone?: "light" | "dark";
   /** Classes for the root. Set font, size and colour here. */
-  className?: string
+  className?: string;
   /** Styles for the root, such as its --vt-* inks. */
-  style?: CSSProperties
+  style?: CSSProperties;
   /** Draws this exact tick (24 per second) instead of running its own clock; below 0 it waits. */
-  frame?: number
+  frame?: number;
   /** `replay()` prints it again from the top. */
-  ref?: Ref<VerseTextHandle>
+  ref?: Ref<VerseTextHandle>;
 }
 
 // One plan per text and seed: the press is pure, so a take matches wherever it's drawn.
-const plans = new Map<string, { tokens: Token[]; schedule: Schedule }>()
+const plans = new Map<string, { tokens: Token[]; schedule: Schedule }>();
 
 function planFor(text: string, seed: number) {
-  const key = `${seed}|${text}`
-  let plan = plans.get(key)
+  const key = `${seed}|${text}`;
+  let plan = plans.get(key);
   if (!plan) {
-    const tokens = tokenize(text)
-    const words = tokens.map((token) => token.text)
-    plan = { tokens, schedule: printSchedule(words, mixSeed(seed, 1), 1) }
-    if (plans.size > 32) plans.clear()
-    plans.set(key, plan)
+    const tokens = tokenize(text);
+    const words = tokens.map((token) => token.text);
+    plan = { tokens, schedule: printSchedule(words, mixSeed(seed, 1), 1) };
+    if (plans.size > 32) plans.clear();
+    plans.set(key, plan);
   }
-  return plan
+  return plan;
 }
 
 /** The burst on the press at `tick`, if any. */
-function idleBurst(schedule: Schedule, seed: number, tick: number): Burst | null {
-  return burstOn(mixSeed(seed, 1), schedule.words.length, schedule.end, tick)
+function idleBurst(
+  schedule: Schedule,
+  seed: number,
+  tick: number,
+): Burst | null {
+  return burstOn(mixSeed(seed, 1), schedule.words.length, schedule.end, tick);
 }
 
 /** Whether anything moves at `tick`: the print, or a burst. */
 function moving(schedule: Schedule, burst: Burst | null, tick: number) {
-  return tick <= schedule.end || (burst !== null && tick <= burstEnd(burst))
+  return tick <= schedule.end || (burst !== null && tick <= burstEnd(burst));
 }
 
-const REDUCED = '(prefers-reduced-motion: reduce)'
+const REDUCED = "(prefers-reduced-motion: reduce)";
 
 function subscribeToMotion(onChange: () => void) {
-  const query = window.matchMedia(REDUCED)
-  query.addEventListener('change', onChange)
-  return () => query.removeEventListener('change', onChange)
+  const query = window.matchMedia(REDUCED);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
 }
 
-const readReduced = () => window.matchMedia(REDUCED).matches
+const readReduced = () => window.matchMedia(REDUCED).matches;
 
-const readFull = () => false
+const readFull = () => false;
 
 // Math.sin and Math.cos can differ in the last digit between server and browser,
 // so frames are drawn only once hydrated; the server shows the text waiting.
-const subscribeToNothing = () => () => undefined
+const subscribeToNothing = () => () => undefined;
 
-const readHydrated = () => true
+const readHydrated = () => true;
 
-const readNotHydrated = () => false
+const readNotHydrated = () => false;
 
 /** At most this many ticks per animation frame: a long stall is skipped, not raced through. */
-const MOST_PER_FRAME = 4
+const MOST_PER_FRAME = 4;
 
 function VerseTextBody({
   text = CAPTION,
@@ -1319,140 +1342,146 @@ function VerseTextBody({
   autoplay = true,
   idle = true,
   speed = 1,
-  tone = 'light',
+  tone = "light",
   className,
   style,
   frame,
   ref,
 }: VerseTextProps) {
-  const reduced = useSyncExternalStore(subscribeToMotion, readReduced, readFull)
+  const reduced = useSyncExternalStore(
+    subscribeToMotion,
+    readReduced,
+    readFull,
+  );
   const hydrated = useSyncExternalStore(
     subscribeToNothing,
     readHydrated,
-    readNotHydrated
-  )
-  const { tokens, schedule } = planFor(text, seed)
-  const [root, setRoot] = useState<HTMLDivElement | null>(null)
-  const [visible, setVisible] = useState(false)
+    readNotHydrated,
+  );
+  const { tokens, schedule } = planFor(text, seed);
+  const [root, setRoot] = useState<HTMLDivElement | null>(null);
+  const [visible, setVisible] = useState(false);
   // null: not printed yet; then the tick it is on
-  const [tick, setTick] = useState<number | null>(null)
-  const position = useRef(0)
+  const [tick, setTick] = useState<number | null>(null);
+  const position = useRef(0);
 
   useImperativeHandle(ref, () => ({
     replay() {
-      position.current = 0
-      setTick(0)
+      position.current = 0;
+      setTick(0);
     },
-  }))
+  }));
 
   // the first sight starts the print
   useEffect(() => {
-    if (!root) return
+    if (!root) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        const seen = entries.some((entry) => entry.isIntersecting)
-        setVisible(seen)
-        if (seen && autoplay) setTick((current) => current ?? 0)
+        const seen = entries.some((entry) => entry.isIntersecting);
+        setVisible(seen);
+        if (seen && autoplay) setTick((current) => current ?? 0);
       },
-      { threshold: 0.3 }
-    )
-    observer.observe(root)
-    return () => observer.disconnect()
-  }, [root, autoplay])
+      { threshold: 0.3 },
+    );
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, [root, autoplay]);
 
   // the clock runs only while it is on screen with something to show
-  const controlled = frame !== undefined
+  const controlled = frame !== undefined;
   const running =
     !controlled &&
     !reduced &&
     visible &&
     tick !== null &&
-    (idle || tick <= schedule.end)
+    (idle || tick <= schedule.end);
   useEffect(() => {
-    if (!running) return
-    let last = 0
-    let carry = 0
-    let raf = 0
-    let sleepTimer = 0
+    if (!running) return;
+    let last = 0;
+    let carry = 0;
+    let raf = 0;
+    let sleepTimer = 0;
     const scheduleNextWake = (nowTick: number) => {
       const list = burstList(
         mixSeed(seed, 1),
         schedule.words.length,
         schedule.end,
-        nowTick
-      )
-      const nextBurst = list.find((b) => b.start > nowTick)
+        nowTick,
+      );
+      const nextBurst = list.find((b) => b.start > nowTick);
       if (!nextBurst) {
         // Grow timeline by one more burst so we know the exact wake tick.
         const grown = burstList(
           mixSeed(seed, 1),
           schedule.words.length,
           schedule.end,
-          burstEnd(list.at(-1)!) + 1
-        )
-        const upcoming = grown.find((b) => b.start > nowTick)
-        if (!upcoming) return false
+          burstEnd(list.at(-1)!) + 1,
+        );
+        const upcoming = grown.find((b) => b.start > nowTick);
+        if (!upcoming) return false;
         const delayMs = Math.max(
           16,
-          ((upcoming.start - nowTick) * FRAME_MS) / speed
-        )
+          ((upcoming.start - nowTick) * FRAME_MS) / speed,
+        );
         sleepTimer = window.setTimeout(() => {
-          sleepTimer = 0
-          position.current = upcoming.start - 1
-          last = 0
-          carry = 0
-          raf = requestAnimationFrame(step)
-        }, delayMs)
-        return true
+          sleepTimer = 0;
+          position.current = upcoming.start - 1;
+          last = 0;
+          carry = 0;
+          raf = requestAnimationFrame(step);
+        }, delayMs);
+        return true;
       }
       const delayMs = Math.max(
         16,
-        ((nextBurst.start - nowTick) * FRAME_MS) / speed
-      )
+        ((nextBurst.start - nowTick) * FRAME_MS) / speed,
+      );
       sleepTimer = window.setTimeout(() => {
-        sleepTimer = 0
-        position.current = nextBurst.start - 1
-        last = 0
-        carry = 0
-        raf = requestAnimationFrame(step)
-      }, delayMs)
-      return true
-    }
+        sleepTimer = 0;
+        position.current = nextBurst.start - 1;
+        last = 0;
+        carry = 0;
+        raf = requestAnimationFrame(step);
+      }, delayMs);
+      return true;
+    };
     const step = (now: number) => {
       if (last > 0) {
-        carry += ((now - last) * speed) / FRAME_MS
-        const whole = Math.min(Math.floor(carry), MOST_PER_FRAME)
-        carry -= Math.floor(carry)
+        carry += ((now - last) * speed) / FRAME_MS;
+        const whole = Math.min(Math.floor(carry), MOST_PER_FRAME);
+        carry -= Math.floor(carry);
         for (let k = 0; k < whole; k++) {
-          const next = position.current + 1
-          const before = idle ? idleBurst(schedule, seed, position.current) : null
-          const after = idle ? idleBurst(schedule, seed, next) : null
-          position.current = next
+          const next = position.current + 1;
+          const before = idle
+            ? idleBurst(schedule, seed, position.current)
+            : null;
+          const after = idle ? idleBurst(schedule, seed, next) : null;
+          position.current = next;
           // a still page draws nothing new, so it isn't redrawn
           if (
             moving(schedule, before, next - 1) ||
             moving(schedule, after, next)
           ) {
-            setTick(next)
+            setTick(next);
           }
         }
-        if (!idle && position.current > schedule.end) return
+        if (!idle && position.current > schedule.end) return;
         if (idle && position.current > schedule.end) {
-          const currentBurst = idleBurst(schedule, seed, position.current)
+          const currentBurst = idleBurst(schedule, seed, position.current);
           if (!moving(schedule, currentBurst, position.current)) {
-            if (scheduleNextWake(position.current)) return
+            if (scheduleNextWake(position.current)) return;
           }
         }
       }
-      last = now
-      raf = requestAnimationFrame(step)
-    }
-    raf = requestAnimationFrame(step)
+      last = now;
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
     return () => {
-      cancelAnimationFrame(raf)
-      if (sleepTimer) window.clearTimeout(sleepTimer)
-    }
-  }, [running, speed, idle, schedule, seed])
+      cancelAnimationFrame(raf);
+      if (sleepTimer) window.clearTimeout(sleepTimer);
+    };
+  }, [running, speed, idle, schedule, seed]);
 
   // the tick on screen: null while it waits, unprinted, or once still
   const at = controlled
@@ -1461,27 +1490,27 @@ function VerseTextBody({
       : null
     : reduced
       ? null
-      : tick
-  let page: PageLook | null = null
+      : tick;
+  let page: PageLook | null = null;
   if (at !== null) {
-    const burst = idle ? idleBurst(schedule, seed, at) : null
-    page = lookAt(schedule, burst ? [burst] : [], at)
+    const burst = idle ? idleBurst(schedule, seed, at) : null;
+    page = lookAt(schedule, burst ? [burst] : [], at);
   }
   const waiting = controlled
     ? !hydrated || frame < 0
-    : !reduced && autoplay && tick === null
+    : !reduced && autoplay && tick === null;
 
   return (
     <div
       ref={setRoot}
-      className={className ? `vt-root ${className}` : 'vt-root'}
+      className={className ? `vt-root ${className}` : "vt-root"}
       style={style}
-      data-phase={waiting ? 'waiting' : 'live'}
+      data-phase={waiting ? "waiting" : "live"}
       data-tone={tone}
     >
       <PressSheet tokens={tokens} page={page} />
     </div>
-  )
+  );
 }
 
 /** <VerseText /> with its stylesheet, which React 19 hoists into <head> once per page. */
@@ -1493,7 +1522,7 @@ export function VerseText(props: VerseTextProps) {
       </style>
       <VerseTextBody {...props} />
     </>
-  )
+  );
 }
 
 const CSS = `
@@ -1727,4 +1756,4 @@ const CSS = `
     animation: none;
   }
 }
-`
+`;

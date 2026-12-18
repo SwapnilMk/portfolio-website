@@ -2,15 +2,15 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-function ButtonGroup({
-  className,
-  ...props
-}: React.ComponentProps<"div">) {
+function ButtonGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="button-group"
       role="group"
-      className={cn("inline-flex items-center overflow-hidden rounded-lg", className)}
+      className={cn(
+        "inline-flex items-center overflow-hidden rounded-lg",
+        className,
+      )}
       {...props}
     />
   );
@@ -24,7 +24,7 @@ function ButtonGroupSeparator({
     <span
       data-slot="button-group-separator"
       aria-hidden="true"
-      className={cn("h-4 w-px shrink-0 bg-border", className)}
+      className={cn("bg-border h-4 w-px shrink-0", className)}
       {...props}
     />
   );

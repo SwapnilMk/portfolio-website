@@ -1,5 +1,18 @@
 "use client";
 
+import { Star } from "@/components/shared/site-icons";
+import { SiteSticker } from "@/components/shared/site-sticker";
+import {
+  githubSectionConfig as copy,
+  githubRepoStickers,
+} from "@/config/github";
+import {
+  activityColor,
+  decodeCompactCalendar,
+  type ActivityCalendar,
+  type CompactActivityCalendar,
+} from "@/lib/github/github-activity";
+import { cn } from "@/lib/utils";
 import {
   memo,
   useCallback,
@@ -13,19 +26,6 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
-import { SiteSticker } from "@/components/shared/site-sticker";
-import { Star } from "@/components/shared/site-icons";
-import {
-  githubRepoStickers,
-  githubSectionConfig as copy,
-} from "@/config/github";
-import {
-  activityColor,
-  decodeCompactCalendar,
-  type ActivityCalendar,
-  type CompactActivityCalendar,
-} from "@/lib/github/github-activity";
-import { cn } from "@/lib/utils";
 import styles from "./github-activity.module.css";
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
@@ -500,22 +500,18 @@ export function GitHubActivity({
     : 0;
 
   return (
-    <div
-      ref={wrapper}
-      className="relative"
-      onPointerLeave={onGridPointerLeave}
-    >
+    <div ref={wrapper} className="relative" onPointerLeave={onGridPointerLeave}>
       <p id={hintId} className="sr-only">
         {copy.keyboardHint}
       </p>
       <div
         ref={scroller}
         onScroll={() => hideTooltip(true)}
-        className="no-scrollbar overflow-x-auto overflow-y-hidden overscroll-x-contain pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="no-scrollbar [scrollbar-width:none] overflow-x-auto overflow-y-hidden overscroll-x-contain pb-1 [&::-webkit-scrollbar]:hidden"
       >
         <div className="w-max min-w-full px-0.5">
           <div
-            className="relative mb-1 h-4 font-mono text-[10px] text-muted-foreground"
+            className="text-muted-foreground relative mb-1 h-4 font-mono text-[10px]"
             aria-hidden="true"
           >
             {monthLabels.map(({ date, column, label }) => (
@@ -551,7 +547,7 @@ export function GitHubActivity({
           role="tooltip"
           aria-hidden={!tooltipVisible}
           className={cn(
-            "pointer-events-none absolute left-0 top-0 z-50 w-max max-w-xs rounded-md bg-foreground px-3 py-1.5 text-xs text-background will-change-transform",
+            "bg-foreground text-background pointer-events-none absolute top-0 left-0 z-50 w-max max-w-xs rounded-md px-3 py-1.5 text-xs will-change-transform",
             tooltipMotion,
             tooltipVisible ? "opacity-100" : "opacity-0",
           )}
@@ -579,7 +575,7 @@ export function GitHubActivity({
           <span
             aria-hidden="true"
             className={cn(
-              "absolute left-0 size-2 rounded-[1.5px] bg-foreground",
+              "bg-foreground absolute left-0 size-2 rounded-[1.5px]",
               tooltipGliding
                 ? "transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
                 : undefined,
@@ -595,7 +591,7 @@ export function GitHubActivity({
       )}
 
       <div
-        className="mt-2 flex items-center justify-center gap-1.5 font-mono text-[10px] text-muted-foreground"
+        className="text-muted-foreground mt-2 flex items-center justify-center gap-1.5 font-mono text-[10px]"
         aria-label={copy.legend}
       >
         <span>{copy.less}</span>

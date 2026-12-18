@@ -20,11 +20,11 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://va.vercel-scripts.com https://us-assets.i.posthog.com https://eu-assets.i.posthog.com https://talvess.vercel.app`,
+      `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://va.vercel-scripts.com https://us-assets.i.posthog.com https://eu-assets.i.posthog.com https://www.googletagmanager.com https://talvess.vercel.app`,
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https://i.scdn.co https://cdn.discordapp.com https://wsrv.nl https://flagcdn.com https://us.i.posthog.com https://eu.i.posthog.com",
+      "img-src 'self' data: blob: https://i.scdn.co https://mosaic.scdn.co https://image-cdn-ak.spotifycdn.com https://image-cdn-fa.spotifycdn.com https://cdn.discordapp.com https://wsrv.nl https://flagcdn.com https://www.google-analytics.com https://us.i.posthog.com https://eu.i.posthog.com",
       "font-src 'self' data:",
-      "connect-src 'self' https://api.github.com https://va.vercel-scripts.com https://vitals.vercel-insights.com https://us.i.posthog.com https://us-assets.i.posthog.com https://eu.i.posthog.com https://eu-assets.i.posthog.com https://talvess.vercel.app",
+      "connect-src 'self' https://api.github.com https://va.vercel-scripts.com https://vitals.vercel-insights.com https://www.google-analytics.com https://region1.google-analytics.com https://us.i.posthog.com https://us-assets.i.posthog.com https://eu.i.posthog.com https://eu-assets.i.posthog.com https://talvess.vercel.app",
       "frame-ancestors 'self'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -36,12 +36,18 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/**": ["./lib/fonts/**/*"],
     "/opengraph-image": ["./public/images/og/home.png"],
-    "/**/opengraph-image": ["./public/images/og/clouds.png", "./public/favicon.svg"],
+    "/**/opengraph-image": [
+      "./public/images/og/clouds.png",
+      "./public/favicon.svg",
+    ],
   },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
       { hostname: "i.scdn.co" },
+      { hostname: "mosaic.scdn.co" },
+      { hostname: "image-cdn-ak.spotifycdn.com" },
+      { hostname: "image-cdn-fa.spotifycdn.com" },
       { hostname: "cdn.discordapp.com" },
       { hostname: "wsrv.nl" },
     ],

@@ -34,10 +34,10 @@ export default async function BlogPostPage({
 
   return (
     <>
-      <main className="min-h-dvh bg-background px-6 pb-16 pt-16">
+      <main className="bg-background min-h-dvh px-6 pt-16 pb-16">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+          className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 font-mono text-xs transition-colors"
         >
           <ArrowLeft className="size-3.5" />
           All posts
@@ -45,22 +45,22 @@ export default async function BlogPostPage({
 
         <article className="mt-6 space-y-6">
           <header className="space-y-3 border-b border-dashed pb-6">
-            <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
+            <div className="text-muted-foreground flex items-center gap-2 font-mono text-xs">
               <span>{post.date}</span>
               <span>·</span>
               <span>{post.readingTime}</span>
             </div>
-            <h1 className="font-serif text-3xl font-medium leading-tight">
+            <h1 className="font-serif text-3xl leading-tight font-medium">
               {post.title}
             </h1>
-            <p className="text-sm leading-relaxed text-muted-foreground">
+            <p className="text-muted-foreground text-sm leading-relaxed">
               {post.summary}
             </p>
             <div className="flex flex-wrap gap-1.5 pt-1">
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-md border border-dashed px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+                  className="text-muted-foreground rounded-md border border-dashed px-2 py-0.5 font-mono text-[11px]"
                 >
                   {tag}
                 </span>
@@ -72,7 +72,7 @@ export default async function BlogPostPage({
             {post.content.map((para, idx) => (
               <p
                 key={idx}
-                className="text-sm leading-relaxed text-foreground sm:text-base"
+                className="text-foreground text-sm leading-relaxed sm:text-base"
               >
                 {para}
               </p>

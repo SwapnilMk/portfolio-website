@@ -26,11 +26,11 @@ export function Education() {
             className="border border-dashed p-4"
           >
             <h3 className="text-base font-semibold">{item.role}</h3>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-muted-foreground text-sm">
               {item.company} ·{" "}
               <span className="font-mono text-xs">{item.period}</span>
             </p>
-            <p className="mt-2 text-sm text-muted-foreground">{item.summary}</p>
+            <p className="text-muted-foreground mt-2 text-sm">{item.summary}</p>
           </motion.article>
         ))}
       </div>

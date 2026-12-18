@@ -134,14 +134,17 @@ function buildFallbackContributions(): Contribution[] {
 
   for (let i = 0; i < days; i++) {
     const date = new Date(startMs + i * 86_400_000).toISOString().slice(0, 10);
-    const hash = ((i * 17 + 7) % 13) + ((i % 7 === 0 || i % 7 === 6) ? 0 : 2);
-    const count = hash < 5 ? 0 : hash < 8 ? 1 : hash < 11 ? 3 : hash < 13 ? 6 : 9;
+    const hash = ((i * 17 + 7) % 13) + (i % 7 === 0 || i % 7 === 6 ? 0 : 2);
+    const count =
+      hash < 5 ? 0 : hash < 8 ? 1 : hash < 11 ? 3 : hash < 13 ? 6 : 9;
     result.push({ date, count });
   }
   return result;
 }
 
-export async function fetchGithubData(username: string): Promise<Contribution[]> {
+export async function fetchGithubData(
+  username: string,
+): Promise<Contribution[]> {
   const token = process.env.GITHUB_TOKEN;
   if (!token) {
     return buildFallbackContributions();
@@ -171,7 +174,9 @@ export async function fetchGithubData(username: string): Promise<Contribution[]>
 
       const timestamp = Date.parse(contribution.occurredAt);
       if (!Number.isFinite(timestamp)) {
-        console.error("GitHub returned an invalid repository contribution date.");
+        console.error(
+          "GitHub returned an invalid repository contribution date.",
+        );
         continue;
       }
 
@@ -194,7 +199,9 @@ export async function fetchGithubData(username: string): Promise<Contribution[]>
     const { hasNextPage, endCursor } = repositories.pageInfo;
     if (!hasNextPage) break;
     if (!endCursor || cursors.has(endCursor)) {
-      console.error("GitHub returned an invalid repository contribution cursor.");
+      console.error(
+        "GitHub returned an invalid repository contribution cursor.",
+      );
       break;
     }
     cursors.add(endCursor);

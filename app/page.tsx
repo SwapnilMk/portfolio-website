@@ -1,4 +1,3 @@
-import dynamic from "next/dynamic";
 import { About } from "@/components/landing/about";
 import { Blog } from "@/components/landing/blog";
 import { Bookmarks } from "@/components/landing/bookmarks";
@@ -15,15 +14,16 @@ import { LetsTalk } from "@/components/landing/lets-talk";
 import { ProfileBanner } from "@/components/landing/profile-banner";
 import { Services } from "@/components/landing/services";
 import { Skills } from "@/components/landing/skills";
-import { GitSkeleton } from "@/components/skeletons/github-skeleton";
-import { SideNote } from "@/components/shared/side-note";
-import { PixelDissolve } from "@/components/ui/pixel-dissolve";
 import type { ProjectExplorerItem } from "@/components/project-explorer";
+import { SideNote } from "@/components/shared/side-note";
+import { GitSkeleton } from "@/components/skeletons/github-skeleton";
+import { PixelDissolve } from "@/components/ui/pixel-dissolve";
 import { getEnabledBooks } from "@/config/books";
 import { projectsConfig, projectsSectionConfig } from "@/config/projects";
 import { sectionNotes } from "@/config/section-notes";
 import { siteConfig } from "@/config/site";
 import type { SectionId } from "@/config/types";
+import dynamic from "next/dynamic";
 import type { ReactElement } from "react";
 import { Suspense } from "react";
 
@@ -110,7 +110,7 @@ export default function Home() {
     <>
       <main
         id="main-content"
-        className="relative flex min-h-dvh flex-col gap-y-4 overflow-x-clip bg-background pt-0 xl:overflow-x-visible"
+        className="bg-background relative flex min-h-dvh flex-col gap-y-4 overflow-x-clip pt-0 xl:overflow-x-visible"
       >
         <div id="hero" className="bg-background scroll-mt-20">
           <ProfileBanner />
@@ -144,7 +144,7 @@ export default function Home() {
             <div
               key={sectionId}
               id={sectionId}
-              className="relative bg-background scroll-mt-20"
+              className="bg-background relative scroll-mt-20"
             >
               {note && <SideNote side={note.side}>{note.text}</SideNote>}
               {content}
@@ -165,7 +165,7 @@ export default function Home() {
           })),
         ]}
       />
-      <div className="pointer-events-none fixed bottom-0 left-0 right-0 z-50 mx-auto w-full max-w-[var(--frame-max-w)]">
+      <div className="pointer-events-none fixed right-0 bottom-0 left-0 z-50 mx-auto w-full max-w-[var(--frame-max-w)]">
         <div aria-hidden="true" className="bottom-blur" />
         <PixelDissolve />
       </div>

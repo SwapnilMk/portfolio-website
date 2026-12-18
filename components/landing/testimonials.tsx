@@ -9,7 +9,6 @@ import {
 import type { Testimonial } from "@/config/types";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-import styles from "./testimonials.module.css";
 import {
   useEffect,
   useRef,
@@ -17,6 +16,7 @@ import {
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from "react";
+import styles from "./testimonials.module.css";
 
 const MARQUEE_SPEED = 64;
 const MARQUEE_SPEED_HOVER = 24;
@@ -85,7 +85,9 @@ function TestimonialSlide({ testimonial }: { testimonial: Testimonial }) {
                 className={styles.avatarImg}
               />
             ) : (
-              <span className={styles.avatarFallback}>{testimonial.avatar}</span>
+              <span className={styles.avatarFallback}>
+                {testimonial.avatar}
+              </span>
             )}
           </span>
 
@@ -189,11 +191,9 @@ export function Testimonials() {
 
   return (
     <section className="cv-auto border-t border-dashed pt-8">
-      <h2 className="no-js-visible section-heading mb-3">
-        Community
-      </h2>
+      <h2 className="no-js-visible section-heading mb-3">Community</h2>
       <div ref={containerRef} className="relative mb-[15px] flex flex-col">
-        <div className="overflow-clip border-y border-border">
+        <div className="border-border overflow-clip border-y">
           <MarqueeTrack
             items={marqueeTop}
             loopReady={loopReady}
@@ -202,7 +202,7 @@ export function Testimonials() {
         </div>
 
         {marqueeBottom.length > 0 && (
-          <div className="overflow-clip border-b border-border">
+          <div className="border-border overflow-clip border-b">
             <MarqueeTrack
               items={marqueeBottom}
               reverse
@@ -214,14 +214,14 @@ export function Testimonials() {
 
         {/* pointer-events-none: these sit at z-10 above the slider and would
             otherwise swallow interaction in the outer 32px on each side. */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-linear-to-r from-background to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-linear-to-l from-background to-transparent" />
+        <div className="from-background pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-linear-to-r to-transparent" />
+        <div className="from-background pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-linear-to-l to-transparent" />
       </div>
 
-      <div className="flex justify-center items-center border-y py-4">
+      <div className="flex items-center justify-center border-y py-4">
         <Link
           href="/testimonials"
-          className="flex items-center gap-2 font-sans text-xs text-muted-foreground transition-colors hover:text-foreground"
+          className="text-muted-foreground hover:text-foreground flex items-center gap-2 font-sans text-xs transition-colors"
         >
           {`${testimonialsSectionConfig.seeMoreLabel} ${allTestimonialsCount} testimonials`}
           <ArrowUpRightCircle className="size-3.5" />

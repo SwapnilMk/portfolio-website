@@ -12,11 +12,11 @@ export const metadata: Metadata = {
 export default function GuestbookPage() {
   return (
     <>
-      <main className="min-h-dvh bg-background pt-16">
+      <main className="bg-background min-h-dvh pt-16">
         <div className="px-6 pb-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 font-mono text-xs transition-colors"
           >
             <ArrowLeft className="size-3.5" />
             Back home
@@ -24,7 +24,7 @@ export default function GuestbookPage() {
           <h1 className="mt-4 font-serif text-3xl font-medium italic">
             Guestbook
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="text-muted-foreground mt-1 text-sm">
             Leave a note, feedback on a project, or just say hello.
           </p>
         </div>

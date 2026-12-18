@@ -1,10 +1,15 @@
 "use client";
 
-import Link from "next/link";
-import { Fragment } from "react";
-import { motion, useMotionValue, useReducedMotion, type Variants } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { notFoundConfig } from "@/config/not-found";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  type Variants,
+} from "motion/react";
+import Link from "next/link";
+import { Fragment } from "react";
 import { FoxDrawing } from "./not-found-illustrations";
 import { NOT_FOUND_EASE, notFoundTiming } from "./not-found-timing";
 import styles from "./not-found.module.css";
@@ -63,10 +68,20 @@ export function NotFoundContent({
       initial="hidden"
       animate="visible"
     >
-      <motion.p data-reveal="" variants={children} className={`${styles.label} no-js-visible`}>
-        {notFoundConfig.code}<span aria-hidden="true"> · </span>{notFoundConfig.label}
+      <motion.p
+        data-reveal=""
+        variants={children}
+        className={`${styles.label} no-js-visible`}
+      >
+        {notFoundConfig.code}
+        <span aria-hidden="true"> · </span>
+        {notFoundConfig.label}
       </motion.p>
-      <motion.h1 variants={headingVariants} className={styles.heading} aria-label={notFoundConfig.heading}>
+      <motion.h1
+        variants={headingVariants}
+        className={styles.heading}
+        aria-label={notFoundConfig.heading}
+      >
         {headingWords.map((word, index) => (
           <Fragment key={`${word}-${index}`}>
             {index > 0 ? " " : null}
@@ -81,10 +96,18 @@ export function NotFoundContent({
           </Fragment>
         ))}
       </motion.h1>
-      <motion.p data-reveal="" variants={children} className={`${styles.description} no-js-visible`}>
+      <motion.p
+        data-reveal=""
+        variants={children}
+        className={`${styles.description} no-js-visible`}
+      >
         {notFoundConfig.description}
       </motion.p>
-      <motion.div data-reveal="" variants={children} className={`${styles.action} no-js-visible`}>
+      <motion.div
+        data-reveal=""
+        variants={children}
+        className={`${styles.action} no-js-visible`}
+      >
         <Button asChild variant="secondary" className={styles.homeButton}>
           <Link
             href={notFoundConfig.home.href}

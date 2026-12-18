@@ -1,5 +1,13 @@
 "use client";
 
+import actionStyles from "@/components/shared/primary-action.module.css";
+import { CopyStatusIcon } from "@/components/showcase/copy-status-icon";
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { siteConfig } from "@/config/site";
 import type { SocialIcon, SocialLink } from "@/config/types";
 import { trackEvent } from "@/lib/analytics";
@@ -10,14 +18,6 @@ import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { Button } from "@/components/ui/button";
-import actionStyles from "@/components/shared/primary-action.module.css";
-import { CopyStatusIcon } from "@/components/showcase/copy-status-icon";
 
 const contactChannels = siteConfig.contact.channels
   .filter((item) => item.enabled !== false)
@@ -66,9 +66,15 @@ export function CTA() {
     >
       <h2 className="section-heading mb-3">{siteConfig.contact.title}</h2>
       <div>
-        <p className="px-6 text-sm text-muted-foreground mb-4">{siteConfig.contact.description}</p>
-        <div className="px-6 mb-6">
-          <Button asChild size="lg" className={`w-fit ${actionStyles.primaryAction}`}>
+        <p className="text-muted-foreground mb-4 px-6 text-sm">
+          {siteConfig.contact.description}
+        </p>
+        <div className="mb-6 px-6">
+          <Button
+            asChild
+            size="lg"
+            className={`w-fit ${actionStyles.primaryAction}`}
+          >
             <Link
               href="https://x.com/AdiKodez"
               target="_blank"
@@ -87,26 +93,30 @@ export function CTA() {
           </Button>
         </div>
 
-        <div className="grid border-t border-b border-dashed grid-cols-3 max-sm:grid-cols-1 overflow-hidden">
+        <div className="grid grid-cols-3 overflow-hidden border-t border-b border-dashed max-sm:grid-cols-1">
           {contactChannels.map((channel) => {
             const content = (
-              <div className="group relative flex items-center gap-3 p-4 border-b border-r border-dashed max-sm:border-r-0 transition-colors hover:bg-muted/10 overflow-hidden">
-                <div className="absolute inset-0 blueprint-bg opacity-50 group-hover:opacity-100 transition-opacity pointer-events-none" />
-                <div className="absolute inset-0 ring-1 ring-inset ring-muted-foreground/5 group-hover:ring-muted-foreground/10 transition-colors pointer-events-none" />
+              <div className="group hover:bg-muted/10 relative flex items-center gap-3 overflow-hidden border-r border-b border-dashed p-4 transition-colors max-sm:border-r-0">
+                <div className="blueprint-bg pointer-events-none absolute inset-0 opacity-50 transition-opacity group-hover:opacity-100" />
+                <div className="ring-muted-foreground/5 group-hover:ring-muted-foreground/10 pointer-events-none absolute inset-0 ring-1 transition-colors ring-inset" />
 
-                <div className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-sm text-muted-foreground group-hover:text-foreground transition-colors bg-background">
+                <div className="text-muted-foreground group-hover:text-foreground bg-background relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-sm transition-colors">
                   <ContactIcon icon={channel.icon} />
-                  <div className="absolute inset-0 ring-1 ring-inset ring-muted-foreground/5 pointer-events-none rounded-sm"></div>
+                  <div className="ring-muted-foreground/5 pointer-events-none absolute inset-0 rounded-sm ring-1 ring-inset"></div>
                 </div>
-                <div className="relative z-10 flex flex-col min-w-0">
-                  <span className="text-sm font-medium leading-none">{channel.platform}</span>
-                  <span className="text-xs text-muted-foreground mt-1 truncate">{channel.handle}</span>
+                <div className="relative z-10 flex min-w-0 flex-col">
+                  <span className="text-sm leading-none font-medium">
+                    {channel.platform}
+                  </span>
+                  <span className="text-muted-foreground mt-1 truncate text-xs">
+                    {channel.handle}
+                  </span>
                 </div>
                 {channel.action === "copy" ? (
                   <div className="relative z-10 ml-auto">
                     <CopyStatusIcon
                       status={copiedField === channel.id ? "copied" : "idle"}
-                      className="text-muted-foreground transition-colors group-hover:text-foreground"
+                      className="text-muted-foreground group-hover:text-foreground transition-colors"
                     />
                   </div>
                 ) : null}
@@ -117,12 +127,19 @@ export function CTA() {
               return (
                 <Tooltip key={channel.id}>
                   <TooltipTrigger asChild>
-                    <button onClick={() => copyValue(channel)} className="text-left cursor-pointer">
+                    <button
+                      onClick={() => copyValue(channel)}
+                      className="cursor-pointer text-left"
+                    >
                       {content}
                     </button>
                   </TooltipTrigger>
                   <TooltipContent>
-                    <p>{copiedField === channel.id ? "Copied!" : channel.tooltipDefault}</p>
+                    <p>
+                      {copiedField === channel.id
+                        ? "Copied!"
+                        : channel.tooltipDefault}
+                    </p>
                   </TooltipContent>
                 </Tooltip>
               );

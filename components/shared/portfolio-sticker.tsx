@@ -1,7 +1,8 @@
-import Image from "next/image";
 import type { ComponentIcon } from "@/config/types";
+import Image from "next/image";
 
-export type NavigationStickerName = "nav-home" | "nav-components" | "nav-testimonials" | "nav-sponsor";
+export type NavigationStickerName =
+  "nav-home" | "nav-components" | "nav-testimonials" | "nav-sponsor";
 
 export type DiscordActivityStickerName =
   | "activity-music"
@@ -28,7 +29,8 @@ export function PortfolioSticker({
   size?: number | string;
   className?: string;
 }) {
-  const dimension = typeof size === "number" && Number.isInteger(size) ? size : 64;
+  const dimension =
+    typeof size === "number" && Number.isInteger(size) ? size : 64;
 
   return (
     <Image

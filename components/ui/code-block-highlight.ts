@@ -1,4 +1,5 @@
-export type CodeLanguage = "tsx" | "jsx" | "ts" | "js" | "bash" | "json" | "html" | "css";
+export type CodeLanguage =
+  "tsx" | "jsx" | "ts" | "js" | "bash" | "json" | "html" | "css";
 
 export type TokenType =
   | "plain"
@@ -129,7 +130,11 @@ function tokenizeBash(code: string): SyntaxToken[] {
       } else if (word.startsWith("-")) {
         tokens.push({ type: "flag", value: word });
         expectSubcommand = false;
-      } else if (word.startsWith("@") || word.startsWith("http") || word.startsWith("/")) {
+      } else if (
+        word.startsWith("@") ||
+        word.startsWith("http") ||
+        word.startsWith("/")
+      ) {
         tokens.push({ type: "string", value: word });
         expectSubcommand = false;
       } else {
@@ -185,7 +190,11 @@ function tokenizeJson(code: string): SyntaxToken[] {
       }
     }
 
-    if (code.startsWith("true", i) || code.startsWith("false", i) || code.startsWith("null", i)) {
+    if (
+      code.startsWith("true", i) ||
+      code.startsWith("false", i) ||
+      code.startsWith("null", i)
+    ) {
       const match = code.slice(i).match(/^(?:true|false|null)\b/);
       if (match) {
         tokens.push({ type: "keyword", value: match[0] });
@@ -343,7 +352,12 @@ function tokenizeJsxTsx(code: string): SyntaxToken[] {
 
         if (inTag && tagBraceDepth === 0 && nextChar === "=") {
           tokens.push({ type: "attr", value: word });
-        } else if (inTag && tagBraceDepth === 0 && !JS_KEYWORDS.has(word) && /^[a-z]/.test(word)) {
+        } else if (
+          inTag &&
+          tagBraceDepth === 0 &&
+          !JS_KEYWORDS.has(word) &&
+          /^[a-z]/.test(word)
+        ) {
           tokens.push({ type: "attr", value: word });
         } else if (JS_KEYWORDS.has(word)) {
           tokens.push({ type: "keyword", value: word });
@@ -384,7 +398,10 @@ function tokenizeJsxTsx(code: string): SyntaxToken[] {
   return tokens;
 }
 
-export function highlightCode(code: string, language: CodeLanguage): SyntaxToken[] {
+export function highlightCode(
+  code: string,
+  language: CodeLanguage,
+): SyntaxToken[] {
   switch (language) {
     case "bash":
       return tokenizeBash(code);

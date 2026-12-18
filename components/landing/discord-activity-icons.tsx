@@ -10,7 +10,10 @@ type ActivityIconProps = {
 };
 
 function createActivityIcon(name: DiscordActivityStickerName) {
-  return function DiscordActivityIcon({ size = 28, className }: ActivityIconProps) {
+  return function DiscordActivityIcon({
+    size = 28,
+    className,
+  }: ActivityIconProps) {
     return (
       <PortfolioSticker
         name={name}

@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useEffect, useId, useRef, useState } from "react";
 import { CONTINENTS_DATA } from "./continents-data";
 
 interface RotatingGlobeProps {
@@ -116,10 +116,13 @@ function buildContinents(angle: number) {
   return markup ? `<path d="${markup.trim()}" />` : "";
 }
 
-export function RotatingGlobe({ isHovered: externalHover, className }: RotatingGlobeProps) {
+export function RotatingGlobe({
+  isHovered: externalHover,
+  className,
+}: RotatingGlobeProps) {
   const [internalHover, setInternalHover] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(() => {
-    if (typeof window === "undefined") return false
+    if (typeof window === "undefined") return false;
     return window.matchMedia("(prefers-reduced-motion:reduce)");
   });
   const isHovered = externalHover ?? internalHover;
@@ -139,7 +142,8 @@ export function RotatingGlobe({ isHovered: externalHover, className }: RotatingG
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const onChange = (event: MediaQueryListEvent) => setReducedMotion(event.matches);
+    const onChange = (event: MediaQueryListEvent) =>
+      setReducedMotion(event.matches);
     query.addEventListener("change", onChange);
 
     return () => query.removeEventListener("change", onChange);
@@ -185,7 +189,8 @@ export function RotatingGlobe({ isHovered: externalHover, className }: RotatingG
       }
 
       // Clamp the delta so a backgrounded tab does not fling the globe forward.
-      const delta = previousTime === 0 ? 16.7 : Math.min(time - previousTime, 50);
+      const delta =
+        previousTime === 0 ? 16.7 : Math.min(time - previousTime, 50);
       previousTime = time;
 
       const tau = target > progressRef.current ? TAU_IN : TAU_OUT;
@@ -269,9 +274,24 @@ export function RotatingGlobe({ isHovered: externalHover, className }: RotatingG
           {/* Live face: tilted graticule plus rotating coastlines. */}
           <g ref={wireframeRef} style={{ opacity: 0 }}>
             <g transform={`rotate(${TILT_DEG} ${CX} ${CY})`}>
-              <ellipse cx={CX} cy={CY} rx={R} ry="2.6" strokeWidth="1.3" opacity="0.3" />
-              <path d="M 4.3 6.2 Q 12 8.2 19.7 6.2" strokeWidth="1.1" opacity="0.2" />
-              <path d="M 4.3 17.8 Q 12 19.8 19.7 17.8" strokeWidth="1.1" opacity="0.2" />
+              <ellipse
+                cx={CX}
+                cy={CY}
+                rx={R}
+                ry="2.6"
+                strokeWidth="1.3"
+                opacity="0.3"
+              />
+              <path
+                d="M 4.3 6.2 Q 12 8.2 19.7 6.2"
+                strokeWidth="1.1"
+                opacity="0.2"
+              />
+              <path
+                d="M 4.3 17.8 Q 12 19.8 19.7 17.8"
+                strokeWidth="1.1"
+                opacity="0.2"
+              />
               <g ref={meridiansRef} />
             </g>
             <g ref={continentsRef} strokeWidth="1.6" style={{ opacity: 0 }} />

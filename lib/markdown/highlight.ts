@@ -44,10 +44,12 @@ type SupportedLang = (typeof LANGUAGES)[number];
 
 export async function highlightCode(
   code: string,
-  lang: SupportedLang | string = "tsx"
+  lang: SupportedLang | string = "tsx",
 ): Promise<string> {
   const highlighter = await getHighlighter();
-  const safeLang: SupportedLang = (LANGUAGES as readonly string[]).includes(lang)
+  const safeLang: SupportedLang = (LANGUAGES as readonly string[]).includes(
+    lang,
+  )
     ? (lang as SupportedLang)
     : "tsx";
 

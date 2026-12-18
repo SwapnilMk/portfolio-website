@@ -1,8 +1,8 @@
-import { Suspense } from "react";
 import { InsightsChart } from "@/components/landing/insights-chart";
 import { InsightsSummary } from "@/components/landing/insights-summary";
 import { insightsConfig } from "@/config/insights";
 import { getInsights } from "@/lib/insights";
+import { Suspense } from "react";
 
 async function InsightsContent() {
   const report = await getInsights();
@@ -11,7 +11,7 @@ async function InsightsContent() {
     return (
       <p
         role="status"
-        className="flex h-54 items-center justify-center px-6 text-sm text-muted-foreground"
+        className="text-muted-foreground flex h-54 items-center justify-center px-6 text-sm"
       >
         {insightsConfig.unavailable}
       </p>
@@ -40,7 +40,7 @@ export function Insights() {
           <div
             role="status"
             aria-label={insightsConfig.loading}
-            className="mt-2.5 h-[367px] border-y border-border motion-safe:animate-pulse sm:h-[272px]"
+            className="border-border mt-2.5 h-[367px] border-y motion-safe:animate-pulse sm:h-[272px]"
           >
             <div className="blueprint-bg h-[175px] opacity-50 sm:h-20" />
           </div>

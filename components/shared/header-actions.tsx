@@ -1,21 +1,21 @@
 "use client";
 
+import { Moon, Search, Sun } from "@/components/shared/site-icons";
+import { SiteSticker } from "@/components/shared/site-sticker";
 import { Kbd } from "@/components/ui/kbd";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import dynamic from "next/dynamic";
+import { navigationConfig } from "@/config/navigation";
 import { bannerClientConfig } from "@/config/site-client";
 import { trackEvent } from "@/lib/analytics";
-import { Moon, Search, Sun } from "@/components/shared/site-icons";
 import { useTheme } from "next-themes";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { navigationConfig } from "@/config/navigation";
 import { FaGithub } from "react-icons/fa6";
-import { SiteSticker } from "@/components/shared/site-sticker";
 import styles from "./site-header.module.css";
 
 const SiteCommandPalette = dynamic(
@@ -31,8 +31,11 @@ const GITHUB_STARS_TTL_MS = 10 * 60 * 1000;
 
 function GitHubStarIcon() {
   return (
-    <span aria-hidden="true" className="relative block size-[16.2px] shrink-0 perspective-near">
-      <span className="relative block size-full transform-3d motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-safe:pointer-fine:group-hover:rotate-x-12 motion-safe:pointer-fine:group-hover:rotate-y-180 motion-safe:group-focus-visible:rotate-x-12 motion-safe:group-focus-visible:rotate-y-180">
+    <span
+      aria-hidden="true"
+      className="relative block size-[16.2px] shrink-0 perspective-near"
+    >
+      <span className="relative block size-full transform-3d motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-safe:group-focus-visible:rotate-x-12 motion-safe:group-focus-visible:rotate-y-180 motion-safe:pointer-fine:group-hover:rotate-x-12 motion-safe:pointer-fine:group-hover:rotate-y-180">
         <span className="absolute inset-0 backface-hidden">
           <FaGithub className="block size-full" focusable="false" />
         </span>
@@ -61,7 +64,10 @@ function GitHubNavLink() {
       try {
         const cachedRaw = sessionStorage.getItem(GITHUB_STARS_CACHE_KEY);
         if (cachedRaw) {
-          const cached = JSON.parse(cachedRaw) as { value?: string; ts?: number };
+          const cached = JSON.parse(cachedRaw) as {
+            value?: string;
+            ts?: number;
+          };
           if (
             typeof cached.value === "string" &&
             typeof cached.ts === "number" &&
@@ -151,11 +157,15 @@ function GitHubNavLink() {
         >
           <span className={styles.githubFace}>
             <GitHubStarIcon />
-            {starCount !== null && <span className="font-mono text-[10px]">{starCount}</span>}
+            {starCount !== null && (
+              <span className="font-mono text-[10px]">{starCount}</span>
+            )}
           </span>
         </Link>
       </TooltipTrigger>
-      <TooltipContent><p>{bannerClientConfig.openSourceTooltip}</p></TooltipContent>
+      <TooltipContent>
+        <p>{bannerClientConfig.openSourceTooltip}</p>
+      </TooltipContent>
     </Tooltip>
   );
 }
@@ -173,15 +183,18 @@ export function HeaderActions() {
     }
   };
 
-  const toggleTheme = useCallback((method: "button" | "shortcut_key" = "button") => {
-    playThemeAudio();
-    const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
-    trackEvent("theme_toggled", {
-      theme: nextTheme,
-      method,
-    });
-    setTheme(nextTheme);
-  }, [resolvedTheme, setTheme]);
+  const toggleTheme = useCallback(
+    (method: "button" | "shortcut_key" = "button") => {
+      playThemeAudio();
+      const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
+      trackEvent("theme_toggled", {
+        theme: nextTheme,
+        method,
+      });
+      setTheme(nextTheme);
+    },
+    [resolvedTheme, setTheme],
+  );
 
   useEffect(() => {
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
@@ -235,11 +248,15 @@ export function HeaderActions() {
               }}
               className={`${styles.utility} ${styles.searchUtility} cursor-pointer`}
             >
-              <span className={styles.utilityFace}><Search className="size-[14.4px]" /></span>
+              <span className={styles.utilityFace}>
+                <Search className="size-[14.4px]" />
+              </span>
             </button>
           </TooltipTrigger>
           <TooltipContent>
-            <p className="flex items-center gap-1">{navigationConfig.search} <Kbd>Ctrl / ⌘</Kbd> <Kbd>K</Kbd></p>
+            <p className="flex items-center gap-1">
+              {navigationConfig.search} <Kbd>Ctrl / ⌘</Kbd> <Kbd>K</Kbd>
+            </p>
           </TooltipContent>
         </Tooltip>
         <GitHubNavLink />
@@ -252,13 +269,16 @@ export function HeaderActions() {
               onClick={() => toggleTheme("button")}
             >
               <span className={styles.utilityFace}>
-                <Sun className="size-[14.4px] rotate-0 scale-100 transition-transform duration-300 dark:-rotate-90 dark:scale-0 motion-reduce:transition-none" />
-                <Moon className="absolute size-[14.4px] rotate-90 scale-0 transition-transform duration-300 dark:rotate-0 dark:scale-100 motion-reduce:transition-none" />
+                <Sun className="size-[14.4px] scale-100 rotate-0 transition-transform duration-300 motion-reduce:transition-none dark:scale-0 dark:-rotate-90" />
+                <Moon className="absolute size-[14.4px] scale-0 rotate-90 transition-transform duration-300 motion-reduce:transition-none dark:scale-100 dark:rotate-0" />
               </span>
             </button>
           </TooltipTrigger>
           <TooltipContent>
-            <p>{bannerClientConfig.themeTooltip} <Kbd>{bannerClientConfig.themeShortcut}</Kbd></p>
+            <p>
+              {bannerClientConfig.themeTooltip}{" "}
+              <Kbd>{bannerClientConfig.themeShortcut}</Kbd>
+            </p>
           </TooltipContent>
         </Tooltip>
       </div>

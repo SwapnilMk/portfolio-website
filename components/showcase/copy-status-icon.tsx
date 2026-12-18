@@ -1,9 +1,9 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { Copy, X } from "@/components/shared/site-icons";
 import type { CopyStatus } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
+import type { ReactNode } from "react";
 
 /**
  * Clipboard feedback for the icon-only copy buttons.
@@ -34,8 +34,8 @@ export function CopyStatusIcon({
         className={cn(
           "absolute inset-0 inline-flex items-center justify-center motion-safe:transition-[opacity,transform] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none",
           status === "idle"
-            ? "opacity-100 scale-100 rotate-0"
-            : "pointer-events-none opacity-0 scale-70",
+            ? "scale-100 rotate-0 opacity-100"
+            : "pointer-events-none scale-70 opacity-0",
         )}
       >
         {idleIcon ?? <Copy className="size-full" />}
@@ -44,8 +44,8 @@ export function CopyStatusIcon({
         className={cn(
           "absolute inset-0 inline-flex items-center justify-center text-green-500 motion-safe:transition-[opacity,transform] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none",
           status === "copied"
-            ? "opacity-100 scale-100 rotate-0"
-            : "pointer-events-none opacity-0 scale-50 -rotate-12",
+            ? "scale-100 rotate-0 opacity-100"
+            : "pointer-events-none scale-50 -rotate-12 opacity-0",
         )}
       >
         <svg
@@ -62,16 +62,16 @@ export function CopyStatusIcon({
             pathLength={1}
             strokeDasharray={1}
             strokeDashoffset={status === "copied" ? 0 : 1}
-            className="motion-safe:transition-[stroke-dashoffset] motion-safe:duration-250 motion-safe:delay-50 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+            className="motion-safe:transition-[stroke-dashoffset] motion-safe:delay-50 motion-safe:duration-250 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
           />
         </svg>
       </span>
       <span
         className={cn(
-          "absolute inset-0 inline-flex items-center justify-center text-destructive motion-safe:transition-[opacity,transform] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none",
+          "text-destructive absolute inset-0 inline-flex items-center justify-center motion-safe:transition-[opacity,transform] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none",
           status === "error"
-            ? "opacity-100 scale-100 rotate-0"
-            : "pointer-events-none opacity-0 scale-50 -rotate-12",
+            ? "scale-100 rotate-0 opacity-100"
+            : "pointer-events-none scale-50 -rotate-12 opacity-0",
         )}
       >
         <X className="size-full" />

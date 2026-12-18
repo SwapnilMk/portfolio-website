@@ -11,7 +11,25 @@ export const navigationConfig = {
 
 export const navigationItems: SiteNavigationItem[] = [
   { id: "home", label: "Home", href: "/", icon: "home", order: 0 },
-  { id: "projects", label: "Work", href: "/#projects", icon: "stack", order: 1 },
-  { id: "experience", label: "Experience", href: "/#experience", icon: "testimonial", order: 2 },
-  { id: "skills", label: "Stack", href: "/#skills", icon: "sparkles", order: 3 },
+  {
+    id: "projects",
+    label: "Work",
+    href: "/#projects",
+    icon: "stack",
+    order: 1,
+  },
+  {
+    id: "experience",
+    label: "Experience",
+    href: "/#experience",
+    icon: "testimonial",
+    order: 2,
+  },
+  {
+    id: "skills",
+    label: "Stack",
+    href: "/#skills",
+    icon: "sparkles",
+    order: 3,
+  },
 ];

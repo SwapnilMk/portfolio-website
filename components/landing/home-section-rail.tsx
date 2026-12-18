@@ -1,9 +1,9 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useSyncExternalStore } from "react";
 import type { SectionRailProps } from "@/components/section-rail";
 import { trackEvent } from "@/lib/analytics";
+import dynamic from "next/dynamic";
+import { useSyncExternalStore } from "react";
 
 const SectionRail = dynamic(
   () => import("@/components/section-rail").then((mod) => mod.SectionRail),

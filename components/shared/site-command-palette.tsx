@@ -12,11 +12,11 @@ import {
   Sparkles,
   Sun,
 } from "@/components/shared/site-icons";
-import { FaGithub } from "react-icons/fa6";
+import { useTheme } from "next-themes";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useTheme } from "next-themes";
 import { useMemo, useState } from "react";
+import { FaGithub } from "react-icons/fa6";
 
 import {
   CommandPalette,

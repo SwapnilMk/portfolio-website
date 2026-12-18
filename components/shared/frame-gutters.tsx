@@ -152,7 +152,7 @@ export function FrameGutters() {
     <div
       aria-hidden
       data-frame-gutters=""
-      className="pointer-events-none fixed inset-0 z-0 hidden select-none overflow-hidden xl:block"
+      className="pointer-events-none fixed inset-0 z-0 hidden overflow-hidden select-none xl:block"
     >
       <div className="relative mx-auto h-full w-full max-w-[var(--frame-max-w)]">
         <div className={cn(BAND, "right-full")}>

@@ -1,8 +1,8 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { SiteNavigationMenu } from "@/components/shared/site-navigation";
 import styles from "@/components/shared/site-header.module.css";
+import { SiteNavigationMenu } from "@/components/shared/site-navigation";
+import { usePathname } from "next/navigation";
 
 export function BottomNav() {
   const pathname = usePathname();

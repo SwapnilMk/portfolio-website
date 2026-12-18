@@ -64,7 +64,10 @@ export function StackRolodex({
   step = DEFAULT_STEP,
   className,
 }: StackRolodexProps) {
-  const [{ active, previous }, setActive] = useState({ active: 0, previous: 0 });
+  const [{ active, previous }, setActive] = useState({
+    active: 0,
+    previous: 0,
+  });
   const reduceMotion = useReducedMotion();
 
   const count = items.length;
@@ -120,7 +123,7 @@ export function StackRolodex({
               key={item.id}
               initial={false}
               className={cn(
-                "absolute left-0 right-0 mx-auto flex w-40 items-center justify-center gap-3.5",
+                "absolute right-0 left-0 mx-auto flex w-40 items-center justify-center gap-3.5",
                 "rounded-full",
                 d === 0 ? "shadow-xs" : "shadow-none",
               )}
@@ -167,7 +170,7 @@ export function StackRolodex({
               ? { duration: 0 }
               : { duration: TRAVEL_SECONDS, ease: EASE }
           }
-          className="whitespace-nowrap text-2xl font-medium tracking-tight sm:text-4xl"
+          className="text-2xl font-medium tracking-tight whitespace-nowrap sm:text-4xl"
         >
           {label}
         </motion.p>

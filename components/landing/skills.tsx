@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import AiSdk from "@/public/stacks/ai-sdk";
 import AuthIcon from "@/public/stacks/auth";
 import CursorIcon from "@/public/stacks/cursor";
+import JSIcon from "@/public/stacks/js";
 import NextjsIcon from "@/public/stacks/nextjs";
 import PrismaIcon from "@/public/stacks/prisma";
 import ReactIcon from "@/public/stacks/react";
@@ -11,7 +12,6 @@ import ShadcnIcon from "@/public/stacks/shadcn";
 import TailwindIcon from "@/public/stacks/tailwind";
 import TrpcIcon from "@/public/stacks/trcp";
 import TSIcon from "@/public/stacks/ts";
-import JSIcon from "@/public/stacks/js";
 import type { ComponentType } from "react";
 import { BsClaude } from "react-icons/bs";
 import { FaAws } from "react-icons/fa6";
@@ -114,15 +114,15 @@ export function Skills() {
           <div
             key={category.id}
             className={cn(
-              "flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-6 px-6 py-3.5 border-b",
+              "flex flex-col gap-2.5 border-b px-6 py-3.5 sm:flex-row sm:items-center sm:gap-6",
               groupIndex === categories.length - 1 ? "border-none" : "",
             )}
           >
-            <span className="shrink-0 w-36 font-mono text-xs tracking-wider text-muted-foreground">
+            <span className="text-muted-foreground w-36 shrink-0 font-mono text-xs tracking-wider">
               {`0${groupIndex + 1}`.padStart(2, "0") + " " + category.label}
             </span>
 
-            <div className="flex flex-wrap gap-2 flex-1">
+            <div className="flex flex-1 flex-wrap gap-2">
               {categorySkills.map((skill) => (
                 <SkillChip key={skill.id} skill={skill} />
               ))}
