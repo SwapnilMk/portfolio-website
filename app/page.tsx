@@ -1,0 +1,150 @@
+import dynamic from "next/dynamic";
+import { About } from "@/components/landing/about";
+import { Blog } from "@/components/landing/blog";
+import { Certifications } from "@/components/landing/certifications";
+import { Experience } from "@/components/landing/experience";
+import { Footer } from "@/components/landing/footer";
+import { GitHubSection } from "@/components/landing/github-section";
+import { Guestbook } from "@/components/landing/guestbook";
+import { Hero } from "@/components/landing/hero";
+import { Insights } from "@/components/landing/insights";
+import { LetsTalk } from "@/components/landing/lets-talk";
+import { ProfileBanner } from "@/components/landing/profile-banner";
+import { Services } from "@/components/landing/services";
+import { Skills } from "@/components/landing/skills";
+import { GitSkeleton } from "@/components/skeletons/github-skeleton";
+import { SideNote } from "@/components/shared/side-note";
+import { PixelDissolve } from "@/components/ui/pixel-dissolve";
+import type { ProjectExplorerItem } from "@/components/project-explorer";
+import { projectsConfig, projectsSectionConfig } from "@/config/projects";
+import { sectionNotes } from "@/config/section-notes";
+import { siteConfig } from "@/config/site";
+import type { SectionId } from "@/config/types";
+import type { ReactElement } from "react";
+import { Suspense } from "react";
+
+const HomeProjectExplorer = dynamic(() =>
+  import("@/components/landing/home-project-explorer").then(
+    (mod) => mod.HomeProjectExplorer,
+  ),
+);
+const Social = dynamic(() => import("@/components/landing/social"));
+const HomeSectionRail = dynamic(() =>
+  import("@/components/landing/home-section-rail").then(
+    (mod) => mod.HomeSectionRail,
+  ),
+);
+
+/* The explorer never reads case-study content, tags, or status, so those
+   fields stay on the server instead of crossing the client boundary. */
+const explorerProjects: ProjectExplorerItem[] = projectsConfig.map(
+  (project) => ({
+    id: project.id,
+    title: project.title,
+    subtitle: project.tagline,
+    year: project.year,
+    description: project.description,
+    category: project.category,
+    liveUrl: project.liveUrl,
+    githubUrl: project.githubUrl,
+    image: project.image,
+    imageAlt: project.imageAlt,
+    enabled: project.enabled,
+    order: project.order,
+  }),
+);
+
+const staticSections: Partial<
+  Record<Exclude<SectionId, "github">, () => ReactElement>
+> = {
+  socials: () => <Social />,
+  skills: () => <Skills />,
+  about: () => <About />,
+  experience: () => <Experience />,
+  services: () => <Services />,
+  blog: () => <Blog limit={3} />,
+  guestbook: () => <Guestbook limit={4} />,
+  insights: () => <Insights />,
+  contact: () => <LetsTalk />,
+  projects: () => (
+    <HomeProjectExplorer
+      projects={explorerProjects}
+      title={projectsSectionConfig.title}
+    />
+  ),
+  certifications: () => <Certifications />,
+};
+
+export default function Home() {
+  const showGithub =
+    siteConfig.sectionFlags.github && Boolean(process.env.GITHUB_TOKEN);
+  const visibleSections = siteConfig.sectionOrder.filter(
+    (id) => siteConfig.sectionFlags[id] && (id !== "github" || showGithub),
+  );
+
+  return (
+    <>
+      <main
+        id="main-content"
+        className="relative flex min-h-dvh flex-col gap-y-4 overflow-x-clip bg-background pt-0 xl:overflow-x-visible"
+      >
+        <div id="hero" className="bg-background scroll-mt-20">
+          <ProfileBanner />
+          <Hero />
+        </div>
+        {siteConfig.sectionOrder.map((sectionId) => {
+          if (
+            !siteConfig.sectionFlags[sectionId] ||
+            (sectionId === "github" && !showGithub)
+          ) {
+            return null;
+          }
+
+          const renderSection =
+            sectionId === "github" ? null : staticSections[sectionId];
+          if (sectionId !== "github" && !renderSection) {
+            return null;
+          }
+
+          const content =
+            sectionId === "github" ? (
+              <Suspense key="github" fallback={<GitSkeleton />}>
+                <GitHubSection />
+              </Suspense>
+            ) : (
+              renderSection!()
+            );
+          const note = sectionNotes[sectionId];
+
+          return (
+            <div
+              key={sectionId}
+              id={sectionId}
+              className="relative bg-background scroll-mt-20"
+            >
+              {note && <SideNote side={note.side}>{note.text}</SideNote>}
+              {content}
+            </div>
+          );
+        })}
+      </main>
+      <Footer />
+      <HomeSectionRail
+        items={[
+          { id: "hero", label: "Top" },
+          ...visibleSections.map((id) => ({
+            id,
+            label:
+              id === "github"
+                ? "GitHub"
+                : `${id.charAt(0).toUpperCase()}${id.slice(1)}`,
+          })),
+        ]}
+      />
+      <div className="pointer-events-none fixed bottom-0 left-0 right-0 z-50 mx-auto w-full max-w-[var(--frame-max-w)]">
+        <div aria-hidden="true" className="bottom-blur" />
+        <PixelDissolve />
+      </div>
+    </>
+  );
+}

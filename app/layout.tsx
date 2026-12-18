@@ -1,123 +1,208 @@
-import './globals.css';
-import { GoogleAnalytics } from '@next/third-parties/google';
-import { Inter as FontSans } from 'next/font/google';
-import localFont from 'next/font/local';
-import { Analytics } from '@/components/common/analytics';
-import { ThemeProvider } from '@/components/common/theme-provider';
-import { Toaster } from '@/components/ui/toaster';
-import { siteConfig } from '@/config/site';
-import { cn } from '@/lib/utils';
-import { ModalProvider } from '@/providers/modal-provider';
+import { BottomNav } from "@/components/landing/bottom-nav";
+import { BackToTop } from "@/components/shared/back-to-top";
+import { FrameGutters } from "@/components/shared/frame-gutters";
+import { PostHogProvider } from "@/components/shared/posthog-provider";
+import { SiteHeader } from "@/components/shared/site-header";
+import { ThemeProvider } from "@/components/shared/theme-provider";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { heroConfig } from "@/config/hero";
+import { siteConfig } from "@/config/site";
+import { socialsConfig } from "@/config/socials";
+import { cn } from "@/lib/utils";
+import { Analytics } from "@vercel/analytics/next";
+import type { Metadata, Viewport } from "next";
+import { DM_Sans, Geist_Mono, Instrument_Serif } from "next/font/google";
+import "./globals.css";
 
-const fontSans = FontSans({
-  subsets: ['latin'],
-  variable: '--font-sans'
-});
-
-const fontHeading = localFont({
-  src: '../assets/fonts/CalSans-SemiBold.woff2',
-  variable: '--font-heading'
-});
-
-interface RootLayoutProps {
-  children: React.ReactNode;
-}
-
-export const viewport = {
-  themeColor: '#000000'
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#141414" },
+  ],
 };
 
-export const metadata = {
-  metadataBase: new URL(siteConfig.url),
+const DmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.meta.url),
   title: {
-    default: siteConfig.name,
-    template: `%s | ${siteConfig.name}`
+    default: siteConfig.meta.title,
+    template: siteConfig.meta.titleTemplate,
   },
-  description: siteConfig.description,
-  keywords: siteConfig.keywords,
-  authors: [
-    {
-      name: siteConfig.authorName,
-      url: siteConfig.url
-    }
-  ],
-  creator: siteConfig.username,
+  description: siteConfig.meta.description,
+  keywords: siteConfig.meta.keywords,
+  authors: siteConfig.meta.authors,
+  creator: siteConfig.meta.creator,
+  publisher: siteConfig.meta.publisher,
+  classification: siteConfig.meta.classification,
+  category: siteConfig.meta.category,
+  alternates: {
+    canonical: siteConfig.meta.url,
+  },
   openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: siteConfig.url,
-    title: siteConfig.name,
-    description: siteConfig.description,
-    siteName: siteConfig.name
+    type: "website",
+    locale: siteConfig.meta.locale,
+    url: siteConfig.meta.url,
+    title: siteConfig.meta.title,
+    description: siteConfig.meta.description,
+    siteName: siteConfig.meta.shortTitle,
   },
   twitter: {
-    card: 'summary_large_image',
-    title: siteConfig.name,
-    description: siteConfig.description,
-    images: [{ url: siteConfig.ogImage }],
-    creator: siteConfig.username
+    card: "summary_large_image",
+    title: siteConfig.meta.title,
+    description: siteConfig.meta.description,
+    creator: siteConfig.meta.twitterCreator,
   },
   icons: {
-    icon: siteConfig.iconIco,
-    shortcut: siteConfig.logoIcon,
-    apple: siteConfig.logoIcon
+    icon: siteConfig.meta.icon,
+    shortcut: siteConfig.meta.icon,
+    apple: siteConfig.meta.appleIcon,
   },
-  manifest: `${siteConfig.url}/site.webmanifest`,
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: 'default',
-    title: 'Portfolio of Swapnil Mahadik',
-    icons: [
-      { url: '/icons/apple-touch-icon.png', sizes: '180x180' },
-      { url: '/favicon.ico' },
-      { url: '/icons/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/icons/favicon-32x32.png', sizes: '32x32', type: 'image/png' }
-    ],
-    shortcut: ['/favicon.ico'],
-    apple: [
-      {
-        url: '/icons/apple-touch-icon.png',
-        sizes: '180x180',
-        type: 'image/png'
-      }
-    ],
-    other: [
-      {
-        rel: 'mask-icon',
-        url: '/icons/safari-pinned-tab.svg',
-        color: '#000000'
-      }
-    ]
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
-  formatDetection: {
-    telephone: false
-  }
+  verification: {
+    google: siteConfig.meta.googleVerification || undefined,
+  },
 };
 
-export default function RootLayout({ children }: RootLayoutProps) {
-  const GA_ID = process.env.NEXT_PUBLIC_GOOGLE_MEASUREMENT_ID;
-  if (!GA_ID) {
-    throw new Error('Missing Google Analytics ID');
-  }
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteConfig.meta.url}/#website`,
+      url: siteConfig.meta.url,
+      name: siteConfig.meta.title,
+      description: siteConfig.meta.description,
+      publisher: {
+        "@id": `${siteConfig.meta.url}/#person`,
+      },
+    },
+    {
+      "@type": "Person",
+      "@id": `${siteConfig.meta.url}/#person`,
+      name: siteConfig.personal.fullName,
+      alternateName: ["SwapnilMk", "@Swapy_mk"],
+      url: siteConfig.meta.url,
+      jobTitle: "Full Stack Developer",
+      description: heroConfig.description,
+      knowsAbout: [
+        "Next.js",
+        "TypeScript",
+        "React",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "PostgreSQL",
+        "Prisma",
+        "Tailwind CSS",
+        "AWS",
+        "Docker",
+      ],
+      sameAs: [
+        ...socialsConfig.flatMap((profile) =>
+          profile.enabled !== false &&
+          profile.action === "external" &&
+          profile.href
+            ? [profile.href]
+            : [],
+        ),
+      ],
+      image: `${siteConfig.meta.url}${siteConfig.personal.avatar.src}`,
+    },
+  ],
+};
 
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang='en' suppressHydrationWarning>
-      <head />
-      <body
-        className={cn(
-          'min-h-screen bg-background font-sans antialiased',
-          fontSans.variable,
-          fontHeading.variable
-        )}
-      >
-        <ThemeProvider attribute='class' defaultTheme='system' enableSystem>
-          {children}
-          <Analytics />
-          <Toaster />
-          <ModalProvider />
+    <html
+      lang="en"
+      className={cn(
+        "bg-background font-sans",
+        DmSans.variable,
+        instrumentSerif.variable,
+      )}
+      suppressHydrationWarning
+    >
+      <head>
+        <link
+          rel="alternate"
+          type="text/plain"
+          title="LLMs.txt"
+          href="/llms.txt"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+      </head>
+      <body className={`${geistMono.variable} antialiased`}>
+        <noscript>
+          <style>{`.no-js-visible { opacity: 1 !important; transform: none !important; filter: none !important; stroke-dashoffset: 0 !important; stroke-dasharray: none !important; }`}</style>
+        </noscript>
+        <ThemeProvider>
+          <TooltipProvider>
+            <PostHogProvider>
+              <div data-site-chrome="" className="contents">
+                <SiteHeader />
+                <FrameGutters />
+              </div>
+              <div
+                data-site-frame=""
+                className="relative mx-auto w-full max-w-[var(--frame-max-w)]"
+              >
+                <div
+                  data-site-surface=""
+                  className="relative w-full border-x bg-muted/20"
+                >
+                  {children}
+                </div>
+                <div data-site-chrome="" className="contents">
+                  <BottomNav />
+                  <BackToTop />
+                </div>
+              </div>
+            </PostHogProvider>
+          </TooltipProvider>
         </ThemeProvider>
+        <Analytics />
       </body>
-      <GoogleAnalytics gaId={GA_ID} />
     </html>
   );
 }

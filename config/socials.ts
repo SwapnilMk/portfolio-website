@@ -1,47 +1,74 @@
-import { Icons } from '@/components/common/icons';
+import type { SocialLink } from "@/config/types";
 
-interface SocialInterface {
-  name: string;
-  username: string;
-  icon: any;
-  link: string;
-}
+export const socialSectionConfig = {
+  title: "Socials",
+};
 
-export const SocialLinks: SocialInterface[] = [
+export const socialsConfig: SocialLink[] = [
   {
-    name: 'Github',
-    username: '@SwapnilMk',
-    icon: Icons.gitHub,
-    link: 'https://github.com/SwapnilMk'
+    id: "github",
+    platform: "GitHub",
+    handle: "@SwapnilMk",
+    href: "https://github.com/SwapnilMk",
+    icon: "github",
+    action: "external",
+    tooltipDefault: "View GitHub profile",
+    order: 1,
+    enabled: true,
   },
   {
-    name: 'LinkedIn',
-    username: 'Swapnil Mahadik',
-    icon: Icons.linkedin,
-    link: 'https://www.linkedin.com/in/swapnilmk/'
+    id: "linkedin",
+    platform: "LinkedIn",
+    handle: "Swapnil Mahadik",
+    href: "https://www.linkedin.com/in/swapnilmk/",
+    icon: "linkedin",
+    action: "external",
+    tooltipDefault: "Connect on LinkedIn",
+    order: 2,
+    enabled: true,
   },
   {
-    name: 'Twitter',
-    username: '@Swapy_mk',
-    icon: Icons.twitter,
-    link: 'https://x.com/Swapy_mk'
+    id: "x",
+    platform: "X (Twitter)",
+    handle: "@Swapy_mk",
+    href: "https://x.com/Swapy_mk",
+    icon: "x",
+    action: "external",
+    tooltipDefault: "Follow on X",
+    order: 3,
+    enabled: true,
   },
   {
-    name: 'Instagram',
-    username: '@Swapyy_mk',
-    icon: Icons.instagram,
-    link: 'https://www.instagram.com/swapyy_mk/'
+    id: "instagram",
+    platform: "Instagram",
+    handle: "@Swapyy_mk",
+    href: "https://www.instagram.com/swapyy_mk/",
+    icon: "instagram",
+    action: "external",
+    tooltipDefault: "Follow on Instagram",
+    order: 4,
+    enabled: true,
   },
   {
-    name: 'Gmail',
-    username: 'mswapnil218',
-    icon: Icons.gmail,
-    link: 'mailto:mswapnil218@gmail.com'
+    id: "email",
+    platform: "Email",
+    handle: "mswapnil218@gmail.com",
+    href: "mailto:mswapnil218@gmail.com",
+    icon: "gmail",
+    action: "mailto",
+    tooltipDefault: "Send email",
+    order: 5,
+    enabled: true,
   },
   {
-    name: 'facebook',
-    username: '@swapmahadik',
-    icon: Icons.facebook,
-    link: 'https://www.facebook.com/swapmahadik'
-  }
+    id: "facebook",
+    platform: "Facebook",
+    handle: "@swapmahadik",
+    href: "https://www.facebook.com/swapmahadik",
+    icon: "facebook",
+    action: "external",
+    tooltipDefault: "Visit Facebook profile",
+    order: 6,
+    enabled: true,
+  },
 ];

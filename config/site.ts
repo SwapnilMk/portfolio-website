@@ -1,91 +1,279 @@
-export const siteConfig = {
-  name: 'Swapnil Mahadik Portfolio',
-  authorName: 'Swapnil Mahadik',
-  username: 'swapnilMk',
-  email: 'mswapnil218@gmail.com',
-  role: [
-    'Full Stack Developer',
-    'Frontend Developer',
-    'Backend Developer',
-    'UI/UX Designer',
-    'Web Engineer',
-    'Software Developer',
-    'Creative Coder',
-    'Technical Lead',
-    'DevOps Specialist',
-    'SEO Expert',
-    'Accessibility Advocate',
-    'Performance Engineer',
-    'Cloud Architect',
-    'API Designer',
-    'Component Library Author',
-    'Mentor & Speaker',
-    'Open Source Contributor',
-    'Test Automation Engineer',
-    'System Reliability Engineer',
-    'Product-focused Engineer'
-  ],
-  heading: `Passionate about creating 
-            impactful web experiences`,
-  description: `With over 2 years of experience in full-stack development, I design and build scalable, maintainable web applications using modern technologies and best practices.
-  
-  I focus on delivering great user experiences by combining strong frontend engineering (React, Next.js, TypeScript) with robust backend solutions (Node.js, REST/GraphQL), cloud deployments, and CI/CD automation. I enjoy tackling performance and accessibility challenges and mentoring other developers.
+import {
+  bannerClientConfig,
+  footerClientConfig,
+  personalClientConfig,
+  siteUrl,
+  trazoColophonConfig as trazoColophon,
+} from "@/config/site-client";
+import { socialsConfig } from "@/config/socials";
+import type {
+  AboutGreetings,
+  AboutItem,
+  FooterConfig,
+  PortfolioConfig,
+  TrazoColophonConfig,
+} from "@/config/types";
+import { BookmarkCheckIcon } from "@/components/shared/site-icons";
+import { SiCoursera, SiFreecodecamp, SiHackerrank, SiUdemy } from "react-icons/si";
 
-  Outside of hands-on coding, I contribute to open source, write technical articles, and speak at community meetups to share practical lessons and patterns for building production-ready web apps.`,
-  url: 'https://swapnil-portfolioweb.vercel.app/',
-  cv: '/resume.pdf',
-  ogImage: 'https://swapnil-portfolioweb.vercel.app/',
-  iconIco:
-    'https://res.cloudinary.com/dbfvcn3f6/image/upload/v1692357384/assets/naman-favicon.ico',
-  logoIcon:
-    'https://res.cloudinary.com/dbfvcn3f6/image/upload/v1692357294/assets/naman-logo.png',
-  location: 'Pune, India',
-  contactEmail: 'swapnil@example.com',
-  social: {
-    github: 'https://github.com/swapnilMk',
-    linkedin: 'https://www.linkedin.com/in/swapnil-mahadik',
-    twitter: 'https://twitter.com/swapnilMk',
-    dribbble: 'https://dribbble.com/swapnilMk'
+export const aboutGreetings: AboutGreetings = {
+  morning: "Good morning !",
+  afternoon: "Good afternoon !",
+  evening: "Good evening !",
+};
+
+export const aboutItems: AboutItem[] = [
+  {
+    id: "build",
+    lead: "I'm Swapnil. I design and build scalable web applications",
+    illustration: "browser",
+    body: "combining strong frontend engineering (React, Next.js, TypeScript) with robust backend solutions (Node.js, Express, MongoDB, PostgreSQL, REST/GraphQL).",
   },
-  keywords: [
-    'Swapnil Mahadik',
-    'Swapnil Mahadik Portfolio',
-    'Swapnil Mahadik Projects',
-    'Swapnil Mahadik Experience',
-    'Swapnil Mahadik Resume',
-    'Next.js',
-    'React',
-    'TypeScript',
-    'Tailwind CSS',
-    'Server Components',
-    'Radix UI',
-    'Shadcn',
-    'Next SEO',
-    'Node.js',
-    'Express',
-    'GraphQL',
-    'Prisma',
-    'Postgres',
-    'Docker',
-    'Kubernetes',
-    'AWS',
-    'Vercel',
-    'Performance Optimization',
-    'Accessibility',
-    'Web Architecture',
-    'Component Library',
-    'Open Source',
-    'Mentoring',
-    'Technical Writing',
-    'Frontend Engineer',
-    'Backend Engineer',
-    'Full Stack Developer',
-    'DevOps',
-    'CI/CD',
-    'SEO',
-    'UI/UX',
-    'Design Systems',
-    'Testing',
-    'Automation'
-  ]
+  {
+    id: "deploy",
+    lead: "I focus on cloud deployments, performance, and accessibility",
+    illustration: "notebook",
+    body: "across AWS, Docker, and CI/CD automation, tackling real-world reliability and user experience challenges.",
+  },
+  {
+    id: "share",
+    lead: "Outside of hands-on coding, I contribute to open source",
+    illustration: "plane",
+    body: "write technical articles, mentor developers, and share practical patterns for building production-ready web apps.",
+  },
+];
+
+export const footerConfig: FooterConfig = footerClientConfig;
+
+export const trazoColophonConfig: TrazoColophonConfig = trazoColophon;
+
+export const siteConfig: PortfolioConfig = {
+  meta: {
+    url: siteUrl,
+    title: "Swapnil Mahadik | Full Stack Developer",
+    titleTemplate: "%s | Swapnil Mahadik",
+    shortTitle: "Swapnil Mahadik",
+    description:
+      "Full Stack Developer with over 2 years of experience designing and building scalable, maintainable web applications using React, Next.js, TypeScript, Node.js, and cloud infrastructure.",
+    keywords: [
+      "Swapnil Mahadik",
+      "Swapnil Mahadik Portfolio",
+      "Swapnil Mahadik Projects",
+      "Swapnil Mahadik Experience",
+      "Full Stack Developer",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "GraphQL",
+      "Prisma",
+      "PostgreSQL",
+      "MongoDB",
+      "Docker",
+      "AWS",
+      "Pune",
+      "India",
+    ],
+    authors: [{ name: "Swapnil Mahadik", url: siteUrl }],
+    creator: "Swapnil Mahadik",
+    publisher: "Swapnil Mahadik",
+    classification: "Portfolio",
+    category: "technology",
+    locale: "en_US",
+    ogImage: {
+      url: "/opengraph-image",
+      width: 1200,
+      height: 630,
+      alt: "Swapnil Mahadik — Full Stack Developer",
+    },
+    twitterCreator: "@Swapy_mk",
+    icon: "/favicon.svg",
+    appleIcon: "/apple-touch-icon.png",
+    googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "",
+    manifest: {
+      name: "Swapnil Mahadik | Full Stack Developer",
+      short_name: "Swapnil",
+      description:
+        "Full Stack Developer building scalable web applications with React, Next.js, TypeScript, and Node.js.",
+      start_url: "/",
+      display: "standalone",
+      background_color: "#fafafa",
+      theme_color: "#18181b",
+      icons: [
+        {
+          src: "/favicon.ico",
+          sizes: "any",
+          type: "image/x-icon",
+        },
+        {
+          src: "/android-chrome-192x192.png",
+          sizes: "192x192",
+          type: "image/png",
+        },
+        {
+          src: "/android-chrome-512x512.png",
+          sizes: "512x512",
+          type: "image/png",
+        },
+      ],
+    },
+    robots: {
+      rules: {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/api/"],
+      },
+      sitemap: `${siteUrl}/sitemap.xml`,
+    },
+    sitemap: [{ url: siteUrl, changeFrequency: "monthly", priority: 1 }],
+  },
+  personal: personalClientConfig,
+  sectionOrder: [
+    "projects",
+    "socials",
+    "experience",
+    "skills",
+    "services",
+    "about",
+    "blog",
+    "guestbook",
+    "insights",
+    "github",
+    "certifications",
+    "contact",
+  ],
+  sectionFlags: {
+    socials: true,
+    skills: true,
+    components: false,
+    about: true,
+    testimonials: false,
+    projects: true,
+    bookmarks: false,
+    bookshelf: false,
+    certifications: true,
+    insights: true,
+    sponsors: false,
+    experience: true,
+    services: true,
+    workflow: false,
+    github: true,
+    contact: true,
+    blog: true,
+    guestbook: true,
+  },
+  banner: bannerClientConfig,
+  about: {
+    title: "Hello there !",
+    body: aboutItems.map(({ lead, body }) => `${lead} ${body}`).join(" "),
+  },
+  services: {
+    title: "Services",
+    items: [
+      "Web Development: Building responsive, high-performance websites using Next.js, React, and Tailwind CSS.",
+      "Backend Development: Designing robust and scalable server-side applications with Node.js, Express, MongoDB, and PostgreSQL.",
+      "API Design & Integration: Creating RESTful and GraphQL APIs to connect frontends with backend services and third-party tools.",
+      "UI/UX Implementation: Translating design mockups into interactive, accessible user interfaces with smooth animations.",
+      "Database Management & DevOps: Optimizing database schemas, setting up CI/CD pipelines, Docker containers, and deploying on AWS and Vercel.",
+    ],
+  },
+  workflow: {
+    title: "How I work",
+    items: [
+      {
+        label: "Scope",
+        description:
+          "Align on core workflows, clear deliverables, and architecture before writing code.",
+        icon: "scope",
+      },
+      {
+        label: "Communication",
+        description:
+          "Collaborate closely with cross-functional teams using async updates and working demos.",
+        icon: "communication",
+      },
+      {
+        label: "Handoff",
+        description:
+          "Deliver tested, maintainable code with CI/CD automation and production deployment support.",
+        icon: "handoff",
+      },
+    ],
+  },
+  contact: {
+    title: "Get in touch",
+    description:
+      "Open to full-stack engineering roles, freelance builds, and technical collaborations.",
+    pricing: [],
+    channels: socialsConfig.filter((item) =>
+      ["email", "linkedin", "github"].includes(item.id),
+    ),
+  },
+  bookmarks: {
+    title: "Bookmarks",
+    items: [],
+  },
+  certifications: {
+    title: "Certifications",
+    items: [
+      {
+        id: "freecodecamp-rwd",
+        url: "#",
+        title: "Frontend Development Libraries & Responsive Web Design",
+        domain: "freeCodeCamp",
+        date: "2024",
+        icon: SiFreecodecamp,
+      },
+      {
+        id: "coursera-jhu",
+        url: "https://coursera.org/verify/QJCZH8WS8RAP",
+        title: "HTML, CSS, and JavaScript for Web Developers",
+        domain: "Johns Hopkins University (Coursera)",
+        date: "2020",
+        icon: SiCoursera,
+      },
+      {
+        id: "hackerrank-nodejs",
+        url: "#",
+        title: "Node.js (Intermediate) Certificate",
+        domain: "HackerRank",
+        date: "2024",
+        icon: SiHackerrank,
+      },
+      {
+        id: "hackerrank-react",
+        url: "#",
+        title: "React (Basic) Certificate",
+        domain: "HackerRank",
+        date: "2024",
+        icon: SiHackerrank,
+      },
+      {
+        id: "hackerrank-js",
+        url: "#",
+        title: "JavaScript (Intermediate) Certificate",
+        domain: "HackerRank",
+        date: "2024",
+        icon: SiHackerrank,
+      },
+      {
+        id: "udemy-git",
+        url: "#",
+        title: "Git and GitHub from Scratch",
+        domain: "Udemy",
+        date: "2022",
+        icon: SiUdemy,
+      },
+      {
+        id: "techfryday",
+        url: "#",
+        title: "TechFryDay Participation",
+        domain: "Event",
+        date: "2019",
+        icon: BookmarkCheckIcon,
+      },
+    ],
+  },
 };
