@@ -2,7 +2,8 @@
 
 import { ArrowUpRight } from "@/components/shared/site-icons";
 import { personalClientConfig } from "@/config/site-client";
-import { Mail, MapPin, Send } from "lucide-react";
+import { CheckCircle2, Loader2, Mail, MapPin, Send } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { FaLinkedin, FaXTwitter } from "react-icons/fa6";
@@ -43,7 +44,6 @@ export function LetsTalk() {
       setName("");
       setEmail("");
       setMessage("");
-      setTimeout(() => setStatus("idle"), 4000);
     } catch {
       setStatus("error");
       setErrorMessage("Network error. Please try again.");
@@ -58,10 +58,10 @@ export function LetsTalk() {
         {/* Left column */}
         <div className="flex flex-col justify-between border-b p-6 sm:border-r sm:border-b-0">
           <div className="space-y-2">
-            <h3 className="text-foreground text-base font-semibold">
+            <h3 className="text-base font-semibold text-foreground">
               Have something in mind?
             </h3>
-            <p className="text-muted-foreground text-xs leading-relaxed">
+            <p className="text-xs leading-relaxed text-muted-foreground">
               Open to full-stack engineering roles, freelance builds, and
               technical collaborations.
             </p>
@@ -70,7 +70,7 @@ export function LetsTalk() {
           <div className="my-5 divide-y border-y text-xs">
             <Link
               href="mailto:mswapnil218@gmail.com"
-              className="text-muted-foreground hover:text-foreground flex items-center justify-between py-2.5 transition-colors"
+              className="flex items-center justify-between py-2.5 text-muted-foreground transition-colors hover:text-foreground"
             >
               <span className="flex items-center gap-2 font-mono">
                 <Mail className="size-3.5" />
@@ -82,7 +82,7 @@ export function LetsTalk() {
               href="https://www.linkedin.com/in/swapnilmk/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground flex items-center justify-between py-2.5 transition-colors"
+              className="flex items-center justify-between py-2.5 text-muted-foreground transition-colors hover:text-foreground"
             >
               <span className="flex items-center gap-2 font-mono">
                 <FaLinkedin className="size-3.5" />
@@ -94,7 +94,7 @@ export function LetsTalk() {
               href="https://x.com/Swapy_mk"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground flex items-center justify-between py-2.5 transition-colors"
+              className="flex items-center justify-between py-2.5 text-muted-foreground transition-colors hover:text-foreground"
             >
               <span className="flex items-center gap-2 font-mono">
                 <FaXTwitter className="size-3.5" />
@@ -104,57 +104,125 @@ export function LetsTalk() {
             </Link>
           </div>
 
-          <p className="text-muted-foreground flex items-center gap-1.5 font-mono text-[11px]">
-            <MapPin className="text-primary size-3" />
+          <p className="flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
+            <MapPin className="size-3 text-primary" />
             {personalClientConfig.location.label} · Remote friendly
           </p>
         </div>
 
-        {/* Right column: form */}
-        <form onSubmit={handleSubmit} className="space-y-3 p-6">
-          <h3 className="text-foreground text-sm font-semibold">
-            Send a message
-          </h3>
-          <input
-            type="text"
-            required
-            placeholder="Full Name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="bg-background focus:border-primary h-9 w-full rounded-md border px-3 text-sm outline-none"
-          />
-          <input
-            type="email"
-            required
-            placeholder="Email Address"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="bg-background focus:border-primary h-9 w-full rounded-md border px-3 text-sm outline-none"
-          />
-          <textarea
-            required
-            rows={3}
-            placeholder="Your Message"
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            className="bg-background focus:border-primary w-full resize-none rounded-md border p-3 text-sm outline-none"
-          />
-          {status === "error" && errorMessage && (
-            <p className="text-destructive font-mono text-xs">{errorMessage}</p>
-          )}
-          <button
-            type="submit"
-            disabled={status === "sending"}
-            className="bg-foreground text-background inline-flex h-9 w-full cursor-pointer items-center justify-center gap-2 rounded-md px-4 font-mono text-xs font-medium transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            <Send className="size-3.5" />
-            {status === "sending"
-              ? "Sending..."
-              : status === "sent"
-                ? "Message sent!"
-                : "Send Message"}
-          </button>
-        </form>
+        {/* Right column: form with animated confirmation */}
+        <div className="flex flex-col justify-center p-6">
+          <AnimatePresence mode="wait" initial={false}>
+            {status === "sent" ? (
+              <motion.div
+                key="sent-card"
+                initial={{ opacity: 0, scale: 0.94, y: 10 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.94, y: -10 }}
+                transition={{ type: "spring", stiffness: 360, damping: 26 }}
+                className="flex flex-col items-center justify-center space-y-3 rounded-lg border border-dashed bg-muted/20 p-6 text-center"
+              >
+                <motion.div
+                  initial={{ scale: 0, rotate: -20 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 420,
+                    damping: 20,
+                    delay: 0.08,
+                  }}
+                  className="flex size-11 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                >
+                  <CheckCircle2 className="size-6" />
+                </motion.div>
+
+                <div className="space-y-1">
+                  <h3 className="text-sm font-semibold text-foreground">
+                    Message sent!
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    Thanks for reaching out — I&apos;ll get back to you soon.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setStatus("idle")}
+                  className="mt-1 cursor-pointer rounded-md border border-dashed px-3 py-1.5 font-mono text-[11px] text-muted-foreground transition-colors hover:bg-muted/40 hover:text-foreground"
+                >
+                  Send another message
+                </button>
+              </motion.div>
+            ) : (
+              <motion.form
+                key="contact-form"
+                onSubmit={handleSubmit}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+                className="space-y-3"
+              >
+                <h3 className="text-sm font-semibold text-foreground">
+                  Send a message
+                </h3>
+                <input
+                  type="text"
+                  required
+                  placeholder="Full Name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="h-9 w-full rounded-md border bg-background px-3 text-sm outline-none focus:border-primary"
+                />
+                <input
+                  type="email"
+                  required
+                  placeholder="Email Address"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="h-9 w-full rounded-md border bg-background px-3 text-sm outline-none focus:border-primary"
+                />
+                <textarea
+                  required
+                  rows={3}
+                  placeholder="Your Message"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  className="w-full resize-none rounded-md border bg-background p-3 text-sm outline-none focus:border-primary"
+                />
+                <AnimatePresence>
+                  {status === "error" && errorMessage && (
+                    <motion.p
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      className="font-mono text-xs text-destructive"
+                    >
+                      {errorMessage}
+                    </motion.p>
+                  )}
+                </AnimatePresence>
+                <button
+                  type="submit"
+                  disabled={status === "sending"}
+                  className="inline-flex h-9 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-foreground px-4 font-mono text-xs font-medium text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {status === "sending" ? (
+                    <>
+                      <Loader2 className="size-3.5 animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <Send className="size-3.5" />
+                      Send Message
+                    </>
+                  )}
+                </button>
+              </motion.form>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
     </section>
   );

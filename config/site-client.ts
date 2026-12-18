@@ -16,7 +16,7 @@ export const personalClientConfig: PersonalInfo = {
     fallback: "SM",
   },
   location: {
-    label: "Pune, India",
+    label: "Mumbai, India",
     timeZone: "Asia/Kolkata",
   },
   githubUsername: "SwapnilMk",

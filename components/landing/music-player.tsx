@@ -211,7 +211,11 @@ export function MusicPlayer() {
     setIsPlaying(true);
     setHasStarted(true);
     if (track.src && audioRef.current) {
-      audioRef.current.src = track.src;
+      if (audioRef.current.getAttribute("src") !== track.src) {
+        audioRef.current.src = track.src;
+        audioRef.current.currentTime = 0;
+        setElapsedSeconds(0);
+      }
       audioRef.current.play().catch(() => {
         startSynth(track.chordFreqs);
       });
@@ -230,6 +234,7 @@ export function MusicPlayer() {
       if (nextTrack.src && audioRef.current) {
         stopSynth();
         audioRef.current.src = nextTrack.src;
+        audioRef.current.currentTime = 0;
         audioRef.current.play().catch(() => {
           startSynth(nextTrack.chordFreqs);
         });
@@ -245,6 +250,11 @@ export function MusicPlayer() {
       <audio
         ref={audioRef}
         preload="none"
+        onTimeUpdate={() => {
+          if (audioRef.current) {
+            setElapsedSeconds(Math.floor(audioRef.current.currentTime));
+          }
+        }}
         onEnded={handleNext}
         onError={() => {
           if (isPlaying) {

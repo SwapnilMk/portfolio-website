@@ -80,7 +80,7 @@ export const siteConfig: PortfolioConfig = {
       "MongoDB",
       "Docker",
       "AWS",
-      "Pune",
+      "Mumbai",
       "India",
     ],
     authors: [{ name: "Swapnil Mahadik", url: siteUrl }],
