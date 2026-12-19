@@ -2,8 +2,8 @@
 
 import { DiscordStatus } from "@/components/landing/discord-status";
 import { TrazoColophon } from "@/components/landing/trazo-colophon";
-import { SiteSticker } from "@/components/shared/site-sticker";
 import { footerClientConfig as footerConfig } from "@/config/site-client";
+import { Coffee, Heart, Music } from "lucide-react";
 import dynamic from "next/dynamic";
 import {
   Fragment,
@@ -160,17 +160,27 @@ export function FooterScene({ children }: { children: ReactNode }) {
 
         <div
           data-reveal=""
-          className={`${styles.item} mt-5 flex flex-col items-center gap-1 sm:flex-row sm:gap-6`}
+          className={`${styles.item} mt-5 flex flex-col items-center gap-1.5 text-center`}
           style={{ "--item-delay": "320ms" } as CSSProperties}
         >
-          <p className="text-muted-foreground text-center font-mono text-[11px] leading-relaxed tracking-[0.06em]">
-            {footerConfig.credit}
-            <SiteSticker
-              name="coffee"
-              size="1.6em"
-              loading="lazy"
-              className="ml-1.5 align-middle"
+          <p className="text-muted-foreground font-mono text-[11px] leading-none tracking-[0.06em]">
+            © {new Date().getFullYear()} Swapnil M
+          </p>
+          <p className="group text-muted-foreground inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 font-mono text-[11px] leading-none tracking-[0.06em] select-none">
+            <span>Built with love</span>
+            <Heart
               aria-hidden="true"
+              className="size-3.5 transition-all duration-300 ease-out group-hover:scale-125 group-hover:-rotate-6 group-hover:fill-rose-500 group-hover:text-rose-500"
+            />
+            <span>, music</span>
+            <Music
+              aria-hidden="true"
+              className="size-3.5 transition-all duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-125 group-hover:rotate-12 group-hover:text-emerald-500"
+            />
+            <span>&amp; coffee</span>
+            <Coffee
+              aria-hidden="true"
+              className="size-3.5 transition-all duration-300 ease-out group-hover:scale-125 group-hover:rotate-6 group-hover:text-amber-500"
             />
           </p>
         </div>

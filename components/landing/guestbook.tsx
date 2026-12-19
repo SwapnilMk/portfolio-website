@@ -10,7 +10,8 @@ import { Heart, Pin, Plus } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 
-const STORAGE_KEY = "swapnil:guestbook-entries";
+const STORAGE_KEY = "swapnil:guestbook-entries-v2";
+const LEGACY_STORAGE_KEY = "swapnil:guestbook-entries";
 
 export function Guestbook({ limit = 4 }: { limit?: number }) {
   const [entries, setEntries] = useState<GuestbookEntry[]>(
@@ -23,11 +24,14 @@ export function Guestbook({ limit = 4 }: { limit?: number }) {
 
   useEffect(() => {
     try {
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved) as GuestbookEntry[];
         if (Array.isArray(parsed) && parsed.length > 0) {
-          setEntries(parsed);
+          queueMicrotask(() => {
+            setEntries(parsed);
+          });
         }
       }
     } catch {

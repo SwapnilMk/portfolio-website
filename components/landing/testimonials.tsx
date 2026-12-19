@@ -189,6 +189,17 @@ export function Testimonials() {
 
   const paused = !inView;
 
+  if (enabledTestimonials.length === 0) {
+    return (
+      <section className="cv-auto border-t border-dashed pt-8">
+        <h2 className="no-js-visible section-heading mb-3">Community</h2>
+        <div className="border-border text-muted-foreground border-y border-dashed px-6 py-10 text-center font-mono text-xs">
+          Nothing here yet.
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="cv-auto border-t border-dashed pt-8">
       <h2 className="no-js-visible section-heading mb-3">Community</h2>

@@ -37,7 +37,7 @@ export const bannerClientConfig: PortfolioConfig["banner"] = {
 export const footerClientConfig: FooterConfig = {
   quote: "The soul becomes dyed with the color of its thoughts.",
   attribution: "Marcus Aurelius",
-  credit: "Made with <3 and lots of coffee.",
+  credit: "Built with love ♡, music ♫ & coffee",
   artwork: {
     src: "/images/footer-garden-strip.webp",
     width: 1264,

@@ -22,7 +22,7 @@ const securityHeaders = [
       "default-src 'self'",
       `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://va.vercel-scripts.com https://www.googletagmanager.com`,
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https://i.scdn.co https://mosaic.scdn.co https://image-cdn-ak.spotifycdn.com https://image-cdn-fa.spotifycdn.com https://cdn.discordapp.com https://wsrv.nl https://flagcdn.com https://www.google-analytics.com",
+      "img-src 'self' data: blob: https://github.githubassets.com https://avatars.githubusercontent.com https://i.scdn.co https://mosaic.scdn.co https://image-cdn-ak.spotifycdn.com https://image-cdn-fa.spotifycdn.com https://cdn.discordapp.com https://wsrv.nl https://flagcdn.com https://www.google-analytics.com",
       "media-src 'self' https://p.scdn.co https://*.scdn.co",
       "font-src 'self' data:",
       "connect-src 'self' https://api.github.com https://va.vercel-scripts.com https://vitals.vercel-insights.com https://www.google-analytics.com https://region1.google-analytics.com",

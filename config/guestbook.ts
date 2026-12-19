@@ -17,28 +17,4 @@ export const initialGuestbookEntries: GuestbookEntry[] = [
     likes: 12,
     pinned: true,
   },
-  {
-    id: "gb-2",
-    author: "Aarav K.",
-    message:
-      "Really clean portfolio! Loved checking out the EGC Workforce Core biometric auth architecture.",
-    date: "Dec 2026",
-    likes: 7,
-  },
-  {
-    id: "gb-3",
-    author: "Rohan S.",
-    message:
-      "MirrorMind is such a cool concept. The Stoic Mentor persona is my favorite.",
-    date: "Nov 2026",
-    likes: 5,
-  },
-  {
-    id: "gb-4",
-    author: "Priya M.",
-    message:
-      "Great attention to UI detail and smooth dark mode. Keep shipping!",
-    date: "Nov 2026",
-    likes: 4,
-  },
 ];
