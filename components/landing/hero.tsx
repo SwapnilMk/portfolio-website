@@ -20,7 +20,7 @@ import { AnimatePresence, motion } from "motion/react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { FaDiscord, FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import styles from "./hero.module.css";
 
@@ -85,10 +85,25 @@ function AnimatedClock({ time }: { time: string }) {
   );
 }
 
+const emptyLocationTime = () => "";
+
+function subscribeToLocationTime(onStoreChange: () => void) {
+  const intervalId = window.setInterval(onStoreChange, 1000);
+  return () => window.clearInterval(intervalId);
+}
+
+function getLocationTimeSnapshot() {
+  return locationTimeFormatter.format(new Date());
+}
+
 export function Hero() {
   const [revealed, setRevealed] = useState(false);
   const [roleIndex, setRoleIndex] = useState(0);
-  const [locationTime, setLocationTime] = useState<string>("");
+  const locationTime = useSyncExternalStore(
+    subscribeToLocationTime,
+    getLocationTimeSnapshot,
+    emptyLocationTime,
+  );
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [paletteMounted, setPaletteMounted] = useState(false);
 
@@ -103,14 +118,6 @@ export function Hero() {
       ? heroConfig.headlineAfter
       : ` ${heroConfig.headlineAfter}`
     : "";
-
-  useEffect(() => {
-    setLocationTime(locationTimeFormatter.format(new Date()));
-    const intervalId = window.setInterval(() => {
-      setLocationTime(locationTimeFormatter.format(new Date()));
-    }, 1000);
-    return () => window.clearInterval(intervalId);
-  }, []);
 
   useEffect(() => {
     const id = window.setInterval(() => {
