@@ -141,6 +141,13 @@ export function SiteCommandPalette({
             onSelect: go("/favourites"),
           },
           {
+            id: "go-uses",
+            label: "Uses & Setup",
+            icon: <Monitor className="size-4" />,
+            keywords: ["uses", "setup", "gear", "editor", "tools"],
+            onSelect: go("/uses"),
+          },
+          {
             id: "go-experience",
             label: "Experience",
             icon: <MessageSquareQuote className="size-4" />,

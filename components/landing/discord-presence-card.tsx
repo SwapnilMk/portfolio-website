@@ -28,6 +28,7 @@ import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { useState, type CSSProperties } from "react";
+import { FaDiscord } from "react-icons/fa6";
 import styles from "./discord-presence-card.module.css";
 
 const fetchDiscordStatus = async (): Promise<LanyardData> => {
@@ -260,11 +261,13 @@ function CopyHandleButton() {
         <CopyStatusIcon
           status={status}
           className="size-3"
-          idleIcon={<Image src="/discord.svg" alt="" width={12} height={12} />}
+          idleIcon={
+            <FaDiscord className="size-3 fill-[#5865F2] text-[#5865F2]" />
+          }
         />
         {/* Every label shares one grid cell, so the pill keeps the width of
             the longest label and the row never shifts while they roll. */}
-        <span aria-hidden="true" className="hidden overflow-hidden sm:grid">
+        <span aria-hidden="true" className="grid overflow-hidden">
           {copyLabelOrder.map((labelStatus, index) => {
             const isActive = labelStatus === status;
             const offset = index < activeIndex ? -10 : 10;

@@ -3,11 +3,13 @@ import { ArrowUpRight } from "@/components/shared/site-icons";
 import { getTotalExperienceYears } from "@/config/experience";
 import { personalClientConfig } from "@/config/site-client";
 import { socialsConfig } from "@/config/socials";
-import { Mail, ArrowLeft, Briefcase, Compass, MapPin } from "lucide-react";
+import Peerlist from "@/public/peerlist";
+import { ArrowLeft, Briefcase, Compass, Mail, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import {
+  FaDiscord,
   FaFacebook,
   FaGithub,
   FaInstagram,
@@ -54,6 +56,8 @@ const SOCIAL_ICON_MAP: Record<string, ReactNode> = {
   instagram: <FaInstagram className="size-3.5" />,
   gmail: <Mail className="size-3.5" />,
   facebook: <FaFacebook className="size-3.5" />,
+  peerlist: <Peerlist size="14" />,
+  discord: <FaDiscord className="size-3.5" />,
 };
 
 export default function AboutPage() {

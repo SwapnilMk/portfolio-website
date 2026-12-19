@@ -18,7 +18,13 @@ import X from "@/public/x-icon";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { FaFacebook, FaInstagram, FaLinkedin, FaReddit } from "react-icons/fa";
+import {
+  FaDiscord,
+  FaFacebook,
+  FaInstagram,
+  FaLinkedin,
+  FaReddit,
+} from "react-icons/fa";
 
 const sortedSocials = socialsConfig
   .filter((item) => item.enabled !== false)
@@ -42,7 +48,7 @@ function SocialIconNode({
       return <Peerlist size={String(size)} />;
     case "discord":
       return (
-        <Image src="/discord.svg" alt="Discord" width={size} height={size} />
+        <FaDiscord size={size} className="fill-[#5865F2] text-[#5865F2]" />
       );
     case "gmail":
       return <Gmail size={String(size)} />;

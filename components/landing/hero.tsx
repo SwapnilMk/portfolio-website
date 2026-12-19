@@ -6,6 +6,7 @@ import { heroConfig } from "@/config/hero";
 import { personalClientConfig } from "@/config/site-client";
 import { socialsConfig } from "@/config/socials";
 import { cn } from "@/lib/utils";
+import Peerlist from "@/public/peerlist";
 import {
   ArrowRight,
   BadgeCheck,
@@ -20,7 +21,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
+import { FaDiscord, FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import styles from "./hero.module.css";
 
 const SiteCommandPalette = dynamic(
@@ -122,10 +123,19 @@ export function Hero() {
     x: <FaXTwitter className="size-4" />,
     linkedin: <FaLinkedin className="size-4" />,
     github: <FaGithub className="size-4" />,
+    peerlist: <Peerlist size="16" />,
+    discord: <FaDiscord className="size-4" />,
     gmail: <Mail className="size-4" />,
   };
 
-  const orderedSocialIds = ["x", "linkedin", "github", "gmail"];
+  const orderedSocialIds = [
+    "x",
+    "linkedin",
+    "github",
+    "peerlist",
+    "discord",
+    "gmail",
+  ];
   const heroSocials = orderedSocialIds
     .map((id) => socialsConfig.find((s) => s.id === id && s.enabled !== false))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));

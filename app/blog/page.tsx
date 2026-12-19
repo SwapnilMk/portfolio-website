@@ -1,5 +1,6 @@
-import { Blog } from "@/components/landing/blog";
+import { BlogFilterList } from "@/components/landing/blog-filter-list";
 import { Footer } from "@/components/landing/footer";
+import { blogPosts } from "@/config/blog";
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -12,8 +13,8 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return (
     <>
-      <main className="bg-background min-h-dvh pt-16">
-        <div className="px-6 pb-6">
+      <main id="main-content" className="bg-background min-h-dvh pt-16">
+        <div className="px-6 pb-4">
           <Link
             href="/"
             className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 font-mono text-xs transition-colors"
@@ -25,11 +26,12 @@ export default function BlogPage() {
             Engineering Notes
           </h1>
           <p className="text-muted-foreground mt-1 text-sm">
-            Practical patterns from building full-stack SaaS apps, auth flows,
-            and backend systems.
+            Practical patterns from building full-stack SaaS apps, AI agents,
+            shadcn/ui design systems, and backend architectures.
           </p>
         </div>
-        <Blog limit={0} />
+
+        <BlogFilterList posts={blogPosts} />
       </main>
       <Footer />
     </>

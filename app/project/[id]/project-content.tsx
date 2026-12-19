@@ -7,6 +7,7 @@ import {
 } from "@/components/shared/doodles";
 import { PaperFrame } from "@/components/shared/paper-frame";
 import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
+import { ShareActions } from "@/components/shared/share-actions";
 import { ArrowUpRight } from "@/components/shared/site-icons";
 import { Button } from "@/components/ui/button";
 import { projectsSectionConfig } from "@/config/projects";
@@ -278,9 +279,16 @@ export function ProjectContent({
           </m.section>
         )}
 
+        <m.div variants={itemVariants} className="mt-8">
+          <ShareActions
+            title={`${project.title} — ${project.tagline}`}
+            path={`/project/${project.id}`}
+          />
+        </m.div>
+
         <m.footer
           variants={itemVariants}
-          className="text-muted-foreground mt-8 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-dashed pt-3.5 text-xs"
+          className="text-muted-foreground mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-dashed pt-3.5 text-xs"
         >
           <span>{projectsSectionConfig.mvpInquiryPrompt}</span>
           <a

@@ -1,4 +1,6 @@
 import { Footer } from "@/components/landing/footer";
+import { ReadingProgress } from "@/components/shared/reading-progress";
+import { ShareActions } from "@/components/shared/share-actions";
 import { blogPosts } from "@/config/blog";
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
@@ -34,6 +36,7 @@ export default async function BlogPostPage({
 
   return (
     <>
+      <ReadingProgress />
       <main className="bg-background min-h-dvh px-6 pt-16 pb-16">
         <Link
           href="/blog"
@@ -77,6 +80,10 @@ export default async function BlogPostPage({
                 {para}
               </p>
             ))}
+          </div>
+
+          <div className="pt-4">
+            <ShareActions title={post.title} path={`/blog/${post.slug}`} />
           </div>
         </article>
       </main>

@@ -37,6 +37,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.75,
     },
     {
+      url: `${siteConfig.meta.url}/uses`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    },
+    {
       url: `${siteConfig.meta.url}/blog`,
       changeFrequency: "monthly" as const,
       priority: 0.7,

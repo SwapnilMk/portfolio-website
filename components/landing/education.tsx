@@ -1,6 +1,7 @@
 "use client";
 
 import { educationConfig, educationSectionConfig } from "@/config/experience";
+import { Atom, GraduationCap, School } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 
@@ -27,7 +28,7 @@ export function Education() {
             className="border border-dashed p-4"
           >
             <div className="flex items-start gap-3">
-              {item.logo && (
+              {item.logo ? (
                 <div className="relative size-10 shrink-0 overflow-hidden rounded-md border bg-background">
                   <Image
                     src={item.logo}
@@ -36,6 +37,19 @@ export function Education() {
                     sizes="40px"
                     className="object-cover"
                   />
+                </div>
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="bg-background text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-md border"
+                >
+                  {item.id === "hsc" ? (
+                    <Atom className="size-5 text-sky-500" />
+                  ) : item.id === "ssc" ? (
+                    <School className="size-5 text-amber-500" />
+                  ) : (
+                    <GraduationCap className="size-5" />
+                  )}
                 </div>
               )}
               <div className="min-w-0 flex-1">
