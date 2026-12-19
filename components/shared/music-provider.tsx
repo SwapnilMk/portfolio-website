@@ -66,6 +66,12 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     // Primary audio is local /music/*.mp3 tracks; Spotify is used only as a fallback.
     if (musicTracks.length > 0) {
+      if (musicTracks.length > 1) {
+        const randomIndex = Math.floor(Math.random() * musicTracks.length);
+        queueMicrotask(() => {
+          setTrackIndex(randomIndex);
+        });
+      }
       return;
     }
 
@@ -154,7 +160,12 @@ export function MusicProvider({ children }: { children: ReactNode }) {
 
   const handleNext = useCallback(() => {
     if (tracks.length === 0) return;
-    const nextIdx = (trackIndex + 1) % tracks.length;
+    let nextIdx = 0;
+    if (tracks.length > 1) {
+      do {
+        nextIdx = Math.floor(Math.random() * tracks.length);
+      } while (nextIdx === trackIndex);
+    }
     const nextTrack = tracks[nextIdx];
     setTrackIndex(nextIdx);
     setElapsedSeconds(0);

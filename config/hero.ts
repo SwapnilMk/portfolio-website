@@ -1,5 +1,8 @@
 import { PeaceHandSticker } from "@/components/shared/site-sticker";
+import { getTotalExperienceYears } from "@/config/experience";
 import type { HeroConfig } from "@/config/types";
+
+const experienceYears = getTotalExperienceYears();
 
 export const heroConfig: HeroConfig = {
   greeting: "Swapnil Mahadik",
@@ -7,7 +10,6 @@ export const heroConfig: HeroConfig = {
   headlineBefore: "I build",
   highlightedPhrases: ["software", "public"],
   headlineAfter: ".",
-  description:
-    "With over 2 years of experience in full-stack development, I turn rough ideas into scalable, maintainable software people use, figuring out the messy parts and sharing what I learn along the way.",
+  description: `With over ${experienceYears} years of experience in full-stack development, I turn rough ideas into scalable, maintainable software people use, figuring out the messy parts and sharing what I learn along the way.`,
   descriptionHighlight: "sharing",
 };

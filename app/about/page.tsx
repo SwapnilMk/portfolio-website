@@ -1,5 +1,6 @@
 import { Footer } from "@/components/landing/footer";
 import { ArrowUpRight } from "@/components/shared/site-icons";
+import { getTotalExperienceYears } from "@/config/experience";
 import { personalClientConfig } from "@/config/site-client";
 import { socialsConfig } from "@/config/socials";
 import { Mail, ArrowLeft, Briefcase, Compass, MapPin } from "lucide-react";
@@ -20,7 +21,13 @@ export const metadata: Metadata = {
     "About Swapnil Mahadik — Full Stack Developer from Mumbai, India building scalable web applications with React, Next.js, TypeScript, Node.js, and AWS.",
 };
 
-const TAGS = ["Full Stack", "Next.js & Node", "Cloud & AWS", "UI/UX"];
+const TAGS = [
+  "Full Stack",
+  "Next.js & Node",
+  "AWS & DevOps",
+  "SEO & Performance",
+  "AI & Systems",
+];
 
 const PRINCIPLES = [
   {
@@ -50,6 +57,7 @@ const SOCIAL_ICON_MAP: Record<string, ReactNode> = {
 };
 
 export default function AboutPage() {
+  const experienceYears = getTotalExperienceYears();
   const emailHref =
     socialsConfig.find((s) => s.id === "email")?.href ??
     "mailto:mswapnil218@gmail.com";
@@ -152,7 +160,8 @@ export default function AboutPage() {
           <h2 className="section-heading">About me</h2>
           <div className="space-y-3 px-6 py-4 text-sm leading-relaxed text-muted-foreground">
             <p>
-              I&apos;m a Full Stack Developer with over 2 years of experience
+              I&apos;m a Full Stack Developer with over {experienceYears} years
+              of experience
               designing and building scalable, maintainable web applications.
               Over time, I&apos;ve gravitated toward owning features end to end —
               from intuitive React and Next.js interfaces down to database

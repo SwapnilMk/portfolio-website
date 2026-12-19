@@ -61,6 +61,59 @@ export const experienceConfig: ExperienceItem[] = [
   },
 ];
 
+const MONTHS: Record<string, number> = {
+  jan: 0,
+  feb: 1,
+  mar: 2,
+  apr: 3,
+  may: 4,
+  jun: 5,
+  jul: 6,
+  aug: 7,
+  sep: 8,
+  oct: 9,
+  nov: 10,
+  dec: 11,
+};
+
+function parseMonthYear(token: string): number | null {
+  const cleaned = token.trim().toLowerCase();
+  if (cleaned === "present" || cleaned === "now") {
+    const now = new Date();
+    return now.getFullYear() * 12 + now.getMonth();
+  }
+  const match = cleaned.match(/^([a-z]{3})\s+(\d{4})$/);
+  if (!match) return null;
+  const month = MONTHS[match[1]];
+  if (month === undefined) return null;
+  return Number(match[2]) * 12 + month;
+}
+
+/**
+ * Dynamically calculates total whole years of experience from enabled
+ * entries in `experienceConfig` (counting unique months across periods).
+ */
+export function getTotalExperienceYears(
+  items: ExperienceItem[] = experienceConfig,
+): number {
+  const coveredMonths = new Set<number>();
+
+  for (const item of items) {
+    if (item.enabled === false) continue;
+    const parts = item.period.split(/\s*-\s*/);
+    if (parts.length !== 2) continue;
+    const start = parseMonthYear(parts[0]);
+    const end = parseMonthYear(parts[1]);
+    if (start === null || end === null || end < start) continue;
+
+    for (let m = start; m <= end; m++) {
+      coveredMonths.add(m);
+    }
+  }
+
+  return Math.max(1, Math.floor(coveredMonths.size / 12));
+}
+
 export const educationConfig: ExperienceItem[] = [
   {
     id: "bsc-cs",

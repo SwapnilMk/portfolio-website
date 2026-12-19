@@ -6,6 +6,7 @@ import {
   siteUrl,
   trazoColophonConfig as trazoColophon,
 } from "@/config/site-client";
+import { getTotalExperienceYears } from "@/config/experience";
 import { socialsConfig } from "@/config/socials";
 import type {
   AboutGreetings,
@@ -61,7 +62,7 @@ export const siteConfig: PortfolioConfig = {
     titleTemplate: "%s | Swapnil Mahadik",
     shortTitle: "Swapnil Mahadik",
     description:
-      "Full Stack Developer with over 2 years of experience designing and building scalable, maintainable web applications using React, Next.js, TypeScript, Node.js, and cloud infrastructure.",
+      `Full Stack Developer with over ${getTotalExperienceYears()} years of experience designing and building scalable, maintainable web applications using React, Next.js, TypeScript, Node.js, and cloud infrastructure.`,
     keywords: [
       "Swapnil Mahadik",
       "Swapnil Mahadik Portfolio",

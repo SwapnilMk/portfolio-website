@@ -31,7 +31,13 @@ const SiteCommandPalette = dynamic(
   { ssr: false },
 );
 
-const ROLES = ["Full Stack Developer", "Software Engineer", "UI/UX Designer"];
+const ROLES = [
+  "Full Stack Developer",
+  "Software Engineer",
+  "MERN & Next.js Developer",
+  "AWS & DevOps Engineer",
+  "SSR & Technical SEO",
+];
 
 const locationTimeFormatter = new Intl.DateTimeFormat("en-US", {
   timeZone: personalClientConfig.location.timeZone,
@@ -167,15 +173,15 @@ export function Hero() {
                   <Image
                     src={
                       revealed
-                        ? "/swapnil-profile.png"
+                        ? "/swapnil-profile.jpg"
                         : "/images/profile-mascot-sticker.webp"
                     }
                     alt={personalClientConfig.avatar.alt}
                     fill
                     sizes="80px"
                     className={cn(
-                      "object-cover",
-                      revealed && "contrast-110 grayscale",
+                      "object-cover object-top",
+                      revealed && "contrast-105",
                     )}
                     priority
                   />

@@ -11,7 +11,7 @@ export const personalClientConfig: PersonalInfo = {
   fullName: "Swapnil Mahadik",
   firstName: "Swapnil",
   avatar: {
-    src: "/swapnil-profile.png",
+    src: "/swapnil-profile.jpg",
     alt: "Swapnil Mahadik profile portrait",
     fallback: "SM",
   },
