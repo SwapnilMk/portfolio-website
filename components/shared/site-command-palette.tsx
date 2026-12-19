@@ -106,11 +106,25 @@ export function SiteCommandPalette({
             onSelect: go("/"),
           },
           {
+            id: "go-about",
+            label: "About",
+            icon: <Sparkles className="size-4" />,
+            keywords: ["about", "bio", "principles", "story"],
+            onSelect: go("/about"),
+          },
+          {
             id: "go-projects",
-            label: "Work & Projects",
+            label: "All Works & Projects",
             icon: <Layers className="size-4" />,
-            keywords: ["work", "projects", "portfolio"],
-            onSelect: go("/#projects"),
+            keywords: ["work", "projects", "portfolio", "all"],
+            onSelect: go("/projects"),
+          },
+          {
+            id: "go-certifications",
+            label: "All Certifications",
+            icon: <Sparkles className="size-4" />,
+            keywords: ["certifications", "certificates", "credentials"],
+            onSelect: go("/certifications"),
           },
           {
             id: "go-experience",

@@ -16,22 +16,78 @@ export const projectsConfig: Project[] = [
     tagline: "Enterprise workforce & SaaS platform",
     description:
       "Next-generation enterprise workforce and SaaS management system with WebAuthn biometric auth, geo-fenced attendance, real-time chat, and employee directories.",
-    content: `EGC Workforce Core is a highly secure, next-generation enterprise workforce and SaaS management platform built to optimize payroll, attendance, and internal communications.
+    content: `## Overview
 
-The system utilizes cutting-edge biometric security via WebAuthn, providing passwordless Face ID and fingerprint sign-in. It features precision geo-fencing using maps for location-tracked employee check-ins, a full-featured real-time chat workspace, and advanced administrative dashboards for payroll planning, employee onboarding, and attendance auditing.
+EGC Workforce Core is a next-generation enterprise workforce and SaaS management platform built to unify attendance tracking, payroll planning, employee directories, and internal team communication.
 
-### Key Highlights
+I built both the frontend workspace and backend APIs to solve real enterprise operations challenges — combining passwordless biometric security, location-verified check-ins, and real-time messaging in a single cohesive application.
 
-- Architected a full-stack SaaS platform using Next.js 16 (App Router), React 19, and TypeScript
-- Implemented passwordless secure login using WebAuthn (SimpleWebAuthn) and native Capacitor biometrics
-- Designed real-time messaging channels and group chats using Redis and socket-based communications
-- Built geo-fencing features using Leaflet and React-Leaflet maps for location-authenticated attendance check-ins
-- Leveraged Prisma ORM with MongoDB to store relational and document data efficiently
-- Developed complex data tables with filtering, pagination, and CSV/XLSX exports using TanStack Table
-- Integrated AWS S3 for secure file and document storage`,
+## Why I built it
+
+Traditional HR and attendance tools are often fragmented across separate portals for attendance, chat, and payroll exports. I wanted to design a unified, high-trust workspace where employees can check in securely from mobile or desktop and HR teams can audit attendance and export payroll data without friction.
+
+## Current implementation
+
+- **Biometric authentication:** Passwordless Face ID and fingerprint sign-in via WebAuthn (SimpleWebAuthn) and native Capacitor biometrics.
+- **Geo-fenced attendance:** Location-verified check-ins and interactive zone boundaries built with Leaflet and React-Leaflet maps.
+- **Real-time team chat:** Channels, direct messages, and live workspace updates powered by Redis and socket-based messaging.
+- **Employee directory & RBAC:** Role-based access control, onboarding workflows, and profile management.
+- **Data tables & exports:** Filterable, paginated attendance and payroll tables with CSV and XLSX export support via TanStack Table.
+- **Document storage:** Secure employee document uploads and retrieval backed by AWS S3.
+
+## Engineering decisions
+
+### Passwordless-first security with WebAuthn
+
+Instead of relying solely on passwords or OTPs for daily attendance, integrating SimpleWebAuthn allowed hardware-backed biometric verification directly in the browser and mobile wrapper, reducing login friction while preventing proxy check-ins.
+
+### Hybrid relational and document modeling
+
+Using Prisma ORM over MongoDB provided type-safe queries across complex employee, attendance log, and chat schemas while keeping iteration fast for evolving enterprise modules.
+
+## Technology stack
+
+| Area | Technologies |
+| --- | --- |
+| Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS |
+| Authentication | WebAuthn (SimpleWebAuthn), Capacitor Biometrics |
+| Backend & Data | Prisma ORM, MongoDB, Redis |
+| Maps & Tables | Leaflet, React-Leaflet, TanStack Table |
+| Storage | AWS S3 |
+
+## What I learned
+
+Building EGC Workforce Core deepened my experience with WebAuthn credential ceremonies, real-time state synchronization, and designing dense enterprise data tables that remain fast and accessible on both desktop and mobile.`,
     image: "/projects/workforce/dashboard.png",
     imageAlt: "EGC Workforce Core dashboard overview",
     imageTone: "light",
+    gallery: [
+      {
+        src: "/projects/workforce/dashboard.png",
+        alt: "EGC Workforce Core dashboard overview",
+        caption: "Admin Dashboard & Attendance Analytics",
+      },
+      {
+        src: "/projects/workforce/biometric.png",
+        alt: "EGC Workforce Core WebAuthn biometric login",
+        caption: "WebAuthn Biometric Authentication",
+      },
+      {
+        src: "/projects/workforce/chat.png",
+        alt: "EGC Workforce Core real-time team chat",
+        caption: "Real-Time Team Messaging",
+      },
+      {
+        src: "/projects/workforce/employees.png",
+        alt: "EGC Workforce Core employee directory",
+        caption: "Employee Directory & Role Management",
+      },
+      {
+        src: "/projects/workforce/login.png",
+        alt: "EGC Workforce Core sign-in portal",
+        caption: "Passwordless Sign-In Portal",
+      },
+    ],
     liveUrl: "https://workforce-core-system.vercel.app",
     githubUrl: "https://github.com/SwapnilMk/workforce_core_System",
     tags: [
@@ -57,22 +113,77 @@ The system utilizes cutting-edge biometric security via WebAuthn, providing pass
     tagline: "AI behavioral reflection & decision intelligence",
     description:
       "AI-powered behavioral reflection and decision-intelligence platform acting as your cognitive twin to track decision patterns and provide personalized insights.",
-    content: `MirrorMind is an AI-powered decision intelligence and journaling platform that functions as a personal cognitive twin. It allows users to write rich journal entries, reason through critical decisions, and get insights generated by Anthropic's Claude model.
+    content: `## Overview
 
-By tracking entries over time, the platform identifies cognitive loops, emotional patterns, and behavioral contradictions, helping users develop greater self-awareness and decision alignment. It also features a Simulation Suite where users can begin consultations with specific advisor personas like a Stoic Mentor or Brutal Analyst.
+MirrorMind is an AI-powered behavioral reflection and decision-intelligence platform that acts as a personal cognitive twin. It helps users write structured journal entries, reason through high-stakes decisions, and uncover recurring thought patterns using Anthropic Claude.
 
-### Key Highlights
+I built both the interactive reflection workspace and the backend analytics pipeline, bringing journaling, AI persona consultations, and behavioral trend tracking into one application.
 
-- Developed a high-performance full-stack web application using Next.js 15 (App Router) and TypeScript
-- Integrated Anthropic Claude to generate cognitive insights and reflections
-- Designed and implemented a relational database schema using Prisma ORM and PostgreSQL
-- Developed a secure authentication system using NextAuth.js
-- Created a responsive, interactive UI utilizing Tailwind CSS and shadcn/ui components
-- Configured cross-platform mobile compatibility with Capacitor
-- Implemented decision logging, emotional analytics, and exportable data features`,
+## Why I built it
+
+Standard note-taking and journaling apps are passive — they store thoughts but rarely help surface blind spots or recurring cognitive loops. I wanted to explore how LLMs, structured prompts, and relational history can work together to turn personal reflections into actionable decision intelligence.
+
+## Current implementation
+
+- **AI reflection companion:** Context-aware analysis and follow-up prompts powered by Anthropic Claude and LangChain.
+- **Advisor Personas Simulation Suite:** Interactive consultations with distinct personas such as a Stoic Mentor or Brutal Analyst to stress-test decisions.
+- **Pattern & loop detection:** Tracks emotional trends, recurring themes, and behavioral contradictions across journal history.
+- **Authentication & user profiles:** Secure session management with NextAuth.js and persistent cognitive profiles.
+- **Cross-platform support:** Responsive Tailwind CSS + shadcn/ui interface with Capacitor mobile packaging and data export.
+
+## Engineering decisions
+
+### Structured PostgreSQL modeling with Prisma
+
+Storing journal entries, decision logs, and AI-extracted tags in PostgreSQL with Prisma gives strong relational integrity for longitudinal pattern queries and fast filtering by mood, persona, or timeframe.
+
+### Persona-scoped prompt architecture
+
+Separating system instructions and context retrieval per advisor persona keeps responses consistent and distinct without duplicating the underlying conversation and persistence layer.
+
+## Technology stack
+
+| Area | Technologies |
+| --- | --- |
+| Frontend | Next.js 15, React, TypeScript, Tailwind CSS, shadcn/ui |
+| Authentication | NextAuth.js |
+| Backend & Data | Prisma ORM, PostgreSQL |
+| AI & Orchestration | Anthropic Claude, LangChain |
+| Mobile | Capacitor |
+
+## What I learned
+
+MirrorMind taught me how to balance LLM latency, structured output parsing, and thoughtful UX so AI insights feel grounded in the user's own history rather than generic advice.`,
     image: "/projects/mirrormind/dashboard.png",
     imageAlt: "MirrorMind cognitive dashboard",
     imageTone: "dark",
+    gallery: [
+      {
+        src: "/projects/mirrormind/dashboard.png",
+        alt: "MirrorMind cognitive dashboard",
+        caption: "Decision Intelligence Dashboard",
+      },
+      {
+        src: "/projects/mirrormind/companion.png",
+        alt: "MirrorMind AI companion conversation",
+        caption: "Claude AI Reflection Companion",
+      },
+      {
+        src: "/projects/mirrormind/patterns.png",
+        alt: "MirrorMind behavioral pattern analytics",
+        caption: "Cognitive Loop & Pattern Detection",
+      },
+      {
+        src: "/projects/mirrormind/personas.png",
+        alt: "MirrorMind advisor personas simulation suite",
+        caption: "Advisor Personas Simulation Suite",
+      },
+      {
+        src: "/projects/mirrormind/profile.png",
+        alt: "MirrorMind user cognitive profile",
+        caption: "Cognitive Profile & Insights",
+      },
+    ],
     liveUrl: "https://mirror-mind-app.vercel.app/",
     githubUrl: "https://github.com/SwapnilMk/mirror-mind",
     tags: [
@@ -97,20 +208,69 @@ By tracking entries over time, the platform identifies cognitive loops, emotiona
     tagline: "Luxury fragrance e-commerce platform",
     description:
       "Modern e-commerce platform specializing in premium attars and perfumes with real-time cart management, wishlists, and an intuitive admin dashboard.",
-    content: `Amorattar is a luxury fragrance e-commerce platform that brings the rich tradition of attars to the modern world. The platform offers a curated collection of premium attars and perfumes, combining traditional craftsmanship with contemporary design.
+    content: `## Overview
 
-Built with modern web technologies, Amorattar provides a seamless shopping experience with features like real-time cart management, wishlist functionality, and an intuitive admin dashboard for comprehensive product management.
+Amorattar is a luxury fragrance e-commerce platform built to bring traditional attars and modern perfumery into a fast, refined online storefront with an integrated administrative suite.
 
-### Key Highlights
+I designed and engineered both the customer shopping experience and the operations dashboard, covering product discovery, variant pricing, real-time cart state, and order fulfillment.
 
-- Developed a modern e-commerce platform using Next.js 14, TypeScript, and Tailwind CSS
-- Implemented advanced product catalog features including filtering, sorting, and detailed product pages with multiple images and variants
-- Created a secure admin dashboard with comprehensive product management, order tracking, and sales analytics
-- Integrated MongoDB with Prisma ORM for efficient data management and real-time updates
-- Utilized Framer Motion for smooth animations and Redux Toolkit for real-time cart functionality`,
+## Why I built it
+
+Boutique fragrance brands need storefronts that feel editorial and sensory while still handling complex variant sizes, inventory updates, and order workflows cleanly behind the scenes.
+
+## Current implementation
+
+- **Storefront & catalog:** Multi-image product pages, scent/category filtering, sorting, and variant selection.
+- **Cart & wishlist:** Real-time cart drawer and saved wishlist state powered by Redux Toolkit.
+- **Admin dashboard:** Full product CRUD, inventory tracking, order status management, and sales analytics.
+- **Smooth interactions:** Micro-animations and page transitions built with Framer Motion.
+
+## Technology stack
+
+| Area | Technologies |
+| --- | --- |
+| Frontend | Next.js 14, TypeScript, Tailwind CSS, Framer Motion |
+| State Management | Redux Toolkit |
+| Backend & Data | Prisma ORM, MongoDB |
+
+## What I learned
+
+Building Amorattar reinforced how important optimistic UI updates, clean variant modeling, and fast image optimization are for conversion-focused e-commerce experiences.`,
     image: "/projects/amorattar/home.webp",
     imageAlt: "Amorattar e-commerce homepage",
     imageTone: "light",
+    gallery: [
+      {
+        src: "/projects/amorattar/home.webp",
+        alt: "Amorattar e-commerce homepage",
+        caption: "Storefront Homepage",
+      },
+      {
+        src: "/projects/amorattar/landing_1.webp",
+        alt: "Amorattar featured fragrance showcase",
+        caption: "Featured Fragrance Showcase",
+      },
+      {
+        src: "/projects/amorattar/catalog_1.webp",
+        alt: "Amorattar product catalog view",
+        caption: "Product Catalog & Filters",
+      },
+      {
+        src: "/projects/amorattar/cart_1.webp",
+        alt: "Amorattar shopping cart drawer",
+        caption: "Real-Time Cart & Checkout",
+      },
+      {
+        src: "/projects/amorattar/admin_1.webp",
+        alt: "Amorattar admin sales dashboard",
+        caption: "Admin Analytics & Orders",
+      },
+      {
+        src: "/projects/amorattar/admin_3.webp",
+        alt: "Amorattar product management dashboard",
+        caption: "Inventory & Variant Management",
+      },
+    ],
     liveUrl: "https://amorperfumes786.com/",
     tags: [
       "Next.js",
@@ -134,21 +294,69 @@ Built with modern web technologies, Amorattar provides a seamless shopping exper
     tagline: "Full-stack membership & operations platform",
     description:
       "Official digital platform for party operations, multi-tier member management, wallet & donation tracking, and state-district master data hierarchy.",
-    content: `Developed and maintained the official website for Bharatiya Popular Party (BPP). The platform serves as a comprehensive digital solution for party operations, member management, and public engagement.
+    content: `## Overview
 
-Implemented a robust role-based access control system with multiple user types (Superadmin, Admin, Manager, Cashier) to manage different aspects of party operations securely, backed by Redis caching, Bull Queue background jobs, and real-time Socket.IO updates.
+The Bharatiya Popular Party (BPP) platform is a full-stack digital operations and membership system supporting public engagement, multi-tier member onboarding, wallet & donation workflows, and hierarchical state-district administration.
 
-### Key Highlights
+## Why I built it
 
-- Architected and developed a full-stack web application using React, Node.js, Express.js, and MongoDB
-- Created an interactive dashboard with real-time statistics, charts, and member distribution maps using Recharts
-- Implemented a multi-tier membership system (Member, Primary Member, Active Member) with document verification
-- Developed a secure wallet and donation system with payment gateway integration and transaction tracking
-- Integrated AWS services (S3 for storage, SES for email, SNS for SMS) and Bull Queue for background jobs
-- Implemented JWT and Passport.js authentication with Google OAuth, i18n support, and Swagger/OpenAPI docs`,
+Managing large-scale membership verification, regional hierarchy, and transparent financial workflows required a fault-tolerant backend with strict role-based access control and asynchronous job processing.
+
+## Current implementation
+
+- **Role-based access control:** Dedicated dashboards and permissions for Superadmin, Admin, Manager, and Cashier roles.
+- **Multi-tier membership:** Guided onboarding for Member, Primary Member, and Active Member tiers with document verification.
+- **Wallet & donations:** Secure payment gateway integration, transaction history, and referral tracking.
+- **Real-time & async infrastructure:** Redis caching, Bull Queue background jobs, and live Socket.IO notifications.
+- **Cloud integrations:** AWS S3 for document storage, SES for transactional email, SNS for SMS alerts, plus Google OAuth and Swagger API docs.
+
+## Technology stack
+
+| Area | Technologies |
+| --- | --- |
+| Frontend | React, TypeScript, Recharts, i18n |
+| Backend & Auth | Node.js, Express.js, JWT, Passport.js, Google OAuth |
+| Data & Queues | MongoDB, Redis, Bull Queue, Socket.IO |
+| Cloud Services | AWS S3, AWS SES, AWS SNS |
+
+## What I learned
+
+Operating a multi-role platform taught me how to structure background job retries, design clean RBAC boundaries, and keep analytics dashboards responsive with Redis caching.`,
     image: "/projects/bppindia/home.webp",
     imageAlt: "Bharatiya Popular Party platform homepage",
     imageTone: "light",
+    gallery: [
+      {
+        src: "/projects/bppindia/home.webp",
+        alt: "Bharatiya Popular Party homepage",
+        caption: "Public Portal Homepage",
+      },
+      {
+        src: "/projects/bppindia/dashboard_1.webp",
+        alt: "BPP India member dashboard",
+        caption: "Member Analytics Dashboard",
+      },
+      {
+        src: "/projects/bppindia/masterDashboard_1.webp",
+        alt: "BPP India master operations dashboard",
+        caption: "Master Operations & RBAC Panel",
+      },
+      {
+        src: "/projects/bppindia/membership.webp",
+        alt: "BPP India multi-tier membership flow",
+        caption: "Multi-Tier Membership Registration",
+      },
+      {
+        src: "/projects/bppindia/wallet.webp",
+        alt: "BPP India wallet and donations",
+        caption: "Wallet & Donation Tracking",
+      },
+      {
+        src: "/projects/bppindia/referral.webp",
+        alt: "BPP India referral network",
+        caption: "Referral & Member Network",
+      },
+    ],
     liveUrl: "https://bppindia.com/",
     tags: [
       "React",
@@ -173,17 +381,23 @@ Implemented a robust role-based access control system with multiple user types (
     tagline: "Corporate & commercial services SPA",
     description:
       "Official website of EGC India (Econs Gateway Commercial Services Pvt. Ltd.) showcasing global commercial services and technology platforms.",
-    content: `Official website of EGC India (Econs Gateway Commercial Services Pvt. Ltd.) — a modern, responsive single-page application built with React, Vite, and TypeScript.
+    content: `## Overview
 
-EGC India is a technology-driven company providing comprehensive solutions in Commercial Services and IT & Technology. The website serves as the primary digital presence for EGC India, offering information about services, platforms, partners, and company vision.
+Official digital presence for EGC India (Econs Gateway Commercial Services Pvt. Ltd.) — a modern, responsive single-page application highlighting global commercial services, technology platforms, partners, and company vision.
 
-### Key Highlights
+## Current implementation
 
-- Developed a responsive corporate website using React, TypeScript, and Tailwind CSS
-- Implemented Framer Motion for smooth animations and engaging UI transitions
-- Built reusable components using shadcn/ui for design consistency
-- Integrated React Hook Form and Zod for robust form validation
-- Configured Vite for optimized builds and fast HMR`,
+- **Responsive SPA:** Built with React, Vite, TypeScript, and Tailwind CSS for fast navigation and clean typography.
+- **Component system:** Reusable UI primitives built with shadcn/ui and smooth transitions via Framer Motion.
+- **Validated inquiry forms:** React Hook Form and Zod schemas for reliable client-side and server-side validation.
+
+## Technology stack
+
+| Area | Technologies |
+| --- | --- |
+| Frontend | React, TypeScript, Vite, Tailwind CSS |
+| UI & Motion | shadcn/ui, Framer Motion |
+| Forms & Validation | React Hook Form, Zod |`,
     image: "/projects/econs/dashboard.png",
     imageAlt: "EGC India website preview",
     imageTone: "light",
@@ -202,20 +416,59 @@ EGC India is a technology-driven company providing comprehensive solutions in Co
     tagline: "MERN property discovery & agent portal",
     description:
       "Full-stack MERN application facilitating property management for agents and map-based property discovery for clients with JWT auth.",
-    content: `A comprehensive web application for a real estate agency, built using the MERN stack (MongoDB, Express.js, React, Node.js). This application facilitates property management for agents and property discovery for clients, featuring secure authentication, real-time updates, and a responsive design.
+    content: `## Overview
 
-The system is divided into two main portals: one for agents to manage listings and view insights, and another for clients to search for properties, manage their wishlist, and contact agents.
+A comprehensive MERN stack real estate platform connecting property buyers and agents through two dedicated portals: one for agents to manage listings and inquiries, and another for clients to search properties on an interactive map.
 
-### Key Highlights
+## Current implementation
 
-- Developed a full-stack real estate platform using MongoDB, Express.js, React, and Node.js
-- Implemented secure authentication using JWT with refresh token rotation
-- Created a comprehensive agent dashboard for property management and client insights
-- Built an advanced property search system with filters for location, price, type, and map search
-- Integrated Cloudinary for image storage and Nodemailer for email notifications`,
+- **Dual-portal architecture:** Client property discovery portal and an agent management console with listing analytics.
+- **Map & filter search:** Filter properties by location, price, property type, and interactive map coordinates.
+- **Authentication:** Secure JWT authentication with refresh token rotation.
+- **Media & notifications:** Cloudinary image uploads and Nodemailer email alerts for property inquiries.
+
+## Technology stack
+
+| Area | Technologies |
+| --- | --- |
+| Frontend | React, Vite, TypeScript, Redux Toolkit |
+| Backend & Auth | Node.js, Express.js, JWT |
+| Data & Media | MongoDB, Cloudinary, Nodemailer |`,
     image: "/projects/real-estate-management/home.webp",
     imageAlt: "Real Estate Management System homepage",
     imageTone: "light",
+    gallery: [
+      {
+        src: "/projects/real-estate-management/home.webp",
+        alt: "Real Estate Management System homepage",
+        caption: "Property Discovery Homepage",
+      },
+      {
+        src: "/projects/real-estate-management/listing.webp",
+        alt: "Real Estate property listings grid",
+        caption: "Filtered Property Listings",
+      },
+      {
+        src: "/projects/real-estate-management/map-search.webp",
+        alt: "Real Estate interactive map search",
+        caption: "Interactive Map Search",
+      },
+      {
+        src: "/projects/real-estate-management/agent-dashboard.webp",
+        alt: "Real Estate agent dashboard",
+        caption: "Agent Analytics Dashboard",
+      },
+      {
+        src: "/projects/real-estate-management/property-management.webp",
+        alt: "Real Estate property management",
+        caption: "Property Management Console",
+      },
+      {
+        src: "/projects/real-estate-management/inquires-dashboard.webp",
+        alt: "Real Estate client inquiries dashboard",
+        caption: "Client Inquiries Tracker",
+      },
+    ],
     liveUrl: "https://real-estate-management-web.vercel.app/",
     githubUrl: "https://github.com/SwapnilMk/real-estate-management-system.git",
     tags: [
@@ -240,20 +493,58 @@ The system is divided into two main portals: one for agents to manage listings a
     tagline: "Full-stack Vue.js store & admin suite",
     description:
       "Full-stack e-commerce web application built with Vue.js, Express.js, and MongoDB featuring user auth, product catalog, cart, wishlist, and admin dashboard.",
-    content: `A full-stack e-commerce web application built using Vue.js, Express.js, and MongoDB. It provides a seamless shopping experience for users and a powerful management interface for administrators.
+    content: `## Overview
 
-The application features secure user authentication, a dynamic product catalog, and a robust shopping cart system. The admin dashboard allows for easy management of products, orders, and user accounts.
+A full-stack e-commerce web application built with Vue.js, Express.js, and MongoDB, delivering a responsive storefront for shoppers and an administrative suite for managing products, orders, and users.
 
-### Key Highlights
+## Current implementation
 
-- Built a full-stack e-commerce application using Vue.js, TypeScript, and Node.js
-- Implemented secure user authentication and authorization with JWT
-- Developed a responsive product catalog with search, filter, cart, and wishlist functionality
-- Built a comprehensive admin dashboard for managing products, orders, and users
-- Integrated Cloudinary for efficient image management and MongoDB for data storage`,
+- **Storefront experience:** Searchable product catalog, category filters, detailed product pages, shopping cart, and wishlist.
+- **Admin management:** Dashboard for product creation/editing, order fulfillment, and user management.
+- **Authentication & storage:** JWT-based auth and Cloudinary media hosting.
+
+## Technology stack
+
+| Area | Technologies |
+| --- | --- |
+| Frontend | Vue.js, Vite, TypeScript |
+| Backend & Auth | Node.js, Express.js, JWT |
+| Data & Media | MongoDB, Cloudinary |`,
     image: "/projects/vue-ecommerce/homepage.webp",
     imageAlt: "Vue E-commerce App homepage",
     imageTone: "light",
+    gallery: [
+      {
+        src: "/projects/vue-ecommerce/homepage.webp",
+        alt: "Vue E-commerce App homepage",
+        caption: "Storefront Homepage",
+      },
+      {
+        src: "/projects/vue-ecommerce/productDetailpage.webp",
+        alt: "Vue E-commerce product detail page",
+        caption: "Product Detail & Reviews",
+      },
+      {
+        src: "/projects/vue-ecommerce/cartPage.webp",
+        alt: "Vue E-commerce shopping cart",
+        caption: "Shopping Cart",
+      },
+      {
+        src: "/projects/vue-ecommerce/wishlistpage.webp",
+        alt: "Vue E-commerce wishlist",
+        caption: "Saved Wishlist",
+      },
+      {
+        src: "/projects/vue-ecommerce/adminDashboard.webp",
+        alt: "Vue E-commerce admin dashboard",
+        caption: "Admin Overview",
+      },
+      {
+        src: "/projects/vue-ecommerce/orders.webp",
+        alt: "Vue E-commerce orders management",
+        caption: "Order Management",
+      },
+    ],
     liveUrl: "https://ecommerce-app-vue.vercel.app/",
     githubUrl: "https://github.com/SwapnilMk/vue-ecommerce-app",
     tags: ["Vue.js", "Vite", "TypeScript", "Node.js", "Express.js", "MongoDB"],
@@ -270,20 +561,47 @@ The application features secure user authentication, a dynamic product catalog, 
     tagline: "MERN financial tracking & analytics",
     description:
       "Full-stack expense tracker built with the MERN stack allowing users to add, view, and manage income and expenses with visual analytics and category filters.",
-    content: `The Expense Tracker App is a full-stack financial management tool that enables users to track their income and expenses efficiently. It includes CRUD operations, filtering, and interactive charts for data visualization.
+    content: `## Overview
 
-The frontend is built using React, Vite, and Material-UI (MUI), while the backend is powered by Node.js, Express, and MongoDB. State management is handled with Redux Toolkit.
+A full-stack personal finance tracker built with the MERN stack, enabling users to log income and expenses, filter transaction history, and visualize spending patterns in light and dark themes.
 
-### Key Highlights
+## Current implementation
 
-- Built a full-stack MERN application for managing income and expenses
-- Implemented CRUD operations with input validation and error handling
-- Integrated Redux Toolkit for global state management and MUI X Charts for interactive data visualization
-- Developed RESTful APIs with Express and MongoDB (Mongoose)
-- Added transaction filtering by type, category, and date with Winston backend logging`,
+- **Transaction CRUD:** Add, edit, and delete income and expense entries with schema validation.
+- **Visual analytics:** Interactive charts powered by MUI X Charts and global state via Redux Toolkit.
+- **History & filtering:** Filter transactions by type, category, and date range with structured Winston backend logging.
+
+## Technology stack
+
+| Area | Technologies |
+| --- | --- |
+| Frontend | React, Vite, Material UI, Redux Toolkit |
+| Backend & Data | Node.js, Express.js, MongoDB (Mongoose), Winston |`,
     image: "/projects/expense-tracker/overview.webp",
     imageAlt: "Expense Tracker dashboard overview",
     imageTone: "light",
+    gallery: [
+      {
+        src: "/projects/expense-tracker/overview.webp",
+        alt: "Expense Tracker light mode overview",
+        caption: "Dashboard Overview (Light)",
+      },
+      {
+        src: "/projects/expense-tracker/overview_dark.webp",
+        alt: "Expense Tracker dark mode overview",
+        caption: "Dashboard Overview (Dark)",
+      },
+      {
+        src: "/projects/expense-tracker/add_transaction.webp",
+        alt: "Expense Tracker add transaction form",
+        caption: "Add Income / Expense",
+      },
+      {
+        src: "/projects/expense-tracker/history.webp",
+        alt: "Expense Tracker transaction history",
+        caption: "Filtered Transaction History",
+      },
+    ],
     liveUrl: "https://swap-expense-tracker.vercel.app/",
     githubUrl: "https://github.com/SwapnilMk/expense-tracker",
     tags: [
@@ -307,19 +625,52 @@ The frontend is built using React, Vite, and Material-UI (MUI), while the backen
     tagline: "Modern React tech blog platform",
     description:
       "Modern React-based blog platform for tech enthusiasts to share, create, and discuss technology news with rich text editing and real-time feedback.",
-    content: `TechTea is a modern blog platform specifically designed for tech enthusiasts and content creators. The platform features a clean, intuitive interface that makes it easy for users to share and discover the latest technology news and insights.
+    content: `## Overview
 
-Built with performance and user experience in mind, TechTea implements modern web development practices including lazy loading, state management with Redux, and responsive design principles.
+TechTea is a modern full-stack blogging platform built for developers and tech enthusiasts to publish, discover, and discuss engineering articles with rich-text editing and interactive engagement.
 
-### Key Highlights
+## Current implementation
 
-- Developed a full-stack blog platform using React 18, Node.js, and MongoDB
-- Implemented user authentication and authorization with protected routes
-- Built rich-text blog post creation, commenting, and likes with toast notifications
-- Integrated Redux Toolkit for state management and Tailwind CSS for responsive styling`,
+- **Publishing workflow:** Rich-text article creation, editing, and author profile pages.
+- **Community engagement:** Real-time likes, comments, and toast notifications.
+- **Protected routes:** Authenticated publishing and profile management backed by Node.js and MongoDB.
+
+## Technology stack
+
+| Area | Technologies |
+| --- | --- |
+| Frontend | React 18, Vite, Redux Toolkit, Tailwind CSS |
+| Backend & Data | Node.js, Express.js, MongoDB |`,
     image: "/projects/techtea/home.webp",
     imageAlt: "TechTea blog platform homepage",
     imageTone: "light",
+    gallery: [
+      {
+        src: "/projects/techtea/home.webp",
+        alt: "TechTea blog platform homepage",
+        caption: "Blog Feed Homepage",
+      },
+      {
+        src: "/projects/techtea/landing_1.webp",
+        alt: "TechTea landing showcase",
+        caption: "Editorial Landing Section",
+      },
+      {
+        src: "/projects/techtea/blog_1.webp",
+        alt: "TechTea article reading view",
+        caption: "Article Reading View",
+      },
+      {
+        src: "/projects/techtea/blog_create.webp",
+        alt: "TechTea rich-text post editor",
+        caption: "Rich-Text Article Editor",
+      },
+      {
+        src: "/projects/techtea/profile.webp",
+        alt: "TechTea author profile",
+        caption: "Author Profile & Posts",
+      },
+    ],
     liveUrl: "https://techtea-two.vercel.app/",
     tags: [
       "React",

@@ -314,7 +314,7 @@ export function Hero() {
 
       <div>
         <Link
-          href="/#about"
+          href="/about"
           className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-xs font-medium transition-colors"
         >
           More about me <ArrowRight className="size-3.5" />

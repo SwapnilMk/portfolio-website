@@ -244,6 +244,11 @@ export interface Project {
   image: string;
   imageAlt: string;
   imageTone: "light" | "dark";
+  gallery?: Array<{
+    src: string;
+    alt: string;
+    caption?: string;
+  }>;
   faviconTone?: "light" | "dark";
   liveUrl?: string;
   githubUrl?: string;
@@ -267,6 +272,7 @@ export interface ExperienceItem {
   period: string;
   summary: string;
   highlights?: string[];
+  logo?: string;
   order: number;
   enabled?: boolean;
 }
@@ -353,6 +359,7 @@ export interface Certification {
   title: string;
   domain: string;
   date?: string;
+  image?: string;
   icon?: LinkCardIcon;
 }
 

@@ -12,6 +12,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const extraEntries: MetadataRoute.Sitemap = [
     {
+      url: `${siteConfig.meta.url}/about`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    },
+    {
+      url: `${siteConfig.meta.url}/projects`,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    },
+    {
+      url: `${siteConfig.meta.url}/certifications`,
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
+    },
+    {
       url: `${siteConfig.meta.url}/blog`,
       changeFrequency: "monthly" as const,
       priority: 0.7,

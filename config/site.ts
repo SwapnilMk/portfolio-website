@@ -293,6 +293,7 @@ export const siteConfig: PortfolioConfig = {
         title: "Frontend Development Libraries & Responsive Web Design",
         domain: "freeCodeCamp",
         date: "2024",
+        image: "/certifications/freecodecamp-responsive-web-design.png",
         icon: SiFreecodecamp,
       },
       {
@@ -301,6 +302,7 @@ export const siteConfig: PortfolioConfig = {
         title: "HTML, CSS, and JavaScript for Web Developers",
         domain: "Johns Hopkins University (Coursera)",
         date: "2020",
+        image: "/certifications/html-css-js.jpg",
         icon: SiCoursera,
       },
       {
@@ -309,6 +311,7 @@ export const siteConfig: PortfolioConfig = {
         title: "Node.js (Intermediate) Certificate",
         domain: "HackerRank",
         date: "2024",
+        image: "/certifications/hackerrank-nodejs-intermediate.png",
         icon: SiHackerrank,
       },
       {
@@ -317,6 +320,7 @@ export const siteConfig: PortfolioConfig = {
         title: "React (Basic) Certificate",
         domain: "HackerRank",
         date: "2024",
+        image: "/certifications/hackerrank-react-basic.png",
         icon: SiHackerrank,
       },
       {
@@ -325,6 +329,7 @@ export const siteConfig: PortfolioConfig = {
         title: "JavaScript (Intermediate) Certificate",
         domain: "HackerRank",
         date: "2024",
+        image: "/certifications/hackerrank-javascript-intermediate.png",
         icon: SiHackerrank,
       },
       {
@@ -333,6 +338,7 @@ export const siteConfig: PortfolioConfig = {
         title: "Git and GitHub from Scratch",
         domain: "Udemy",
         date: "2022",
+        image: "/certifications/udemy-git-github.png",
         icon: SiUdemy,
       },
       {
@@ -341,6 +347,7 @@ export const siteConfig: PortfolioConfig = {
         title: "TechFryDay Participation",
         domain: "Event",
         date: "2019",
+        image: "/certifications/techfryday.png",
         icon: BookmarkCheckIcon,
       },
     ],

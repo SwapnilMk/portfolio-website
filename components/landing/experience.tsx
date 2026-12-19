@@ -2,6 +2,7 @@
 
 import { experienceConfig, experienceSectionConfig } from "@/config/experience";
 import { motion } from "motion/react";
+import Image from "next/image";
 
 const enabledExperience = experienceConfig
   .filter((item) => item.enabled !== false)
@@ -25,11 +26,26 @@ export function Experience() {
             transition={{ duration: 0.2, delay: idx * 0.05 }}
             className="border border-dashed p-4"
           >
-            <h3 className="text-base font-semibold">{item.role}</h3>
-            <p className="text-muted-foreground text-sm">
-              {item.company} ·{" "}
-              <span className="font-mono text-xs">{item.period}</span>
-            </p>
+            <div className="flex items-start gap-3">
+              {item.logo && (
+                <div className="relative size-10 shrink-0 overflow-hidden rounded-md border bg-background">
+                  <Image
+                    src={item.logo}
+                    alt={`${item.company} logo`}
+                    fill
+                    sizes="40px"
+                    className="object-cover"
+                  />
+                </div>
+              )}
+              <div className="min-w-0 flex-1">
+                <h3 className="text-base font-semibold">{item.role}</h3>
+                <p className="text-muted-foreground text-sm">
+                  {item.company} ·{" "}
+                  <span className="font-mono text-xs">{item.period}</span>
+                </p>
+              </div>
+            </div>
             <p className="text-muted-foreground mt-2 text-sm">{item.summary}</p>
             {item.highlights?.length ? (
               <ul className="text-muted-foreground mt-2 list-disc space-y-1 pl-4 text-sm">

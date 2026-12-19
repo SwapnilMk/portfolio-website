@@ -1,4 +1,5 @@
 import "@/app/prose.css";
+import { Footer } from "@/components/landing/footer";
 import { MotionProvider } from "@/components/shared/motion-provider";
 import { projectsConfig } from "@/config/projects";
 import { siteConfig } from "@/config/site";
@@ -185,6 +186,7 @@ export default async function ProjectPage({
           renderedContent={renderedContent}
         />
       </MotionProvider>
+      <Footer />
     </>
   );
 }

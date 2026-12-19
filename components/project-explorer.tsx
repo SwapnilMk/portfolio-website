@@ -246,14 +246,10 @@ function WorkRow({
   const subtitle = project.subtitle ?? titleSubtitle;
   const href =
     project.href ??
-    project.liveUrl ??
-    (project.id ? `/project/${project.id}` : "#");
-  const isExternal = Boolean(
-    project.liveUrl ||
-    (project.href &&
-      (project.href.startsWith("http://") ||
-        project.href.startsWith("https://"))),
-  );
+    (project.id ? `/project/${project.id}` : project.liveUrl) ??
+    "#";
+  const isExternal =
+    href.startsWith("http://") || href.startsWith("https://");
 
   const handleClick = () => {
     onProjectClick?.(project, isExternal ? "external_url" : "case_study", href);
@@ -339,6 +335,10 @@ export type ProjectExplorerProps = {
   linkIcon?: ReactNode;
   /** Artwork for the year toggle, with the current expanded state. */
   yearIcon?: ComponentType<{ open: boolean; className?: string }>;
+  /** Optional "View all" destination rendered beside the section heading. */
+  viewAllHref?: string;
+  /** Label for the "View all" link. Default: "View all". */
+  viewAllLabel?: string;
   /** Optional DOM id for the section container */
   id?: string;
   /** Additional classes for the container section */
@@ -356,6 +356,8 @@ export function ProjectExplorer({
   onYearToggle,
   linkIcon,
   yearIcon: YearIcon = PaperFolderIcon,
+  viewAllHref,
+  viewAllLabel = "View all",
   className,
 }: ProjectExplorerProps) {
   const [activeProject, setActiveProject] =
@@ -613,7 +615,18 @@ export function ProjectExplorer({
       className={cn(showHeading && "border-t border-dashed", "pt-6", className)}
     >
       {showHeading ? (
-        <h2 className="no-js-visible section-heading mb-3">{title}</h2>
+        <div className="mb-3 flex items-baseline justify-between pr-6">
+          <h2 className="no-js-visible section-heading">{title}</h2>
+          {viewAllHref && (
+            <Link
+              href={viewAllHref}
+              className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 font-mono text-xs transition-colors"
+            >
+              {viewAllLabel}
+              <ArrowUpRight className="size-3.5" />
+            </Link>
+          )}
+        </div>
       ) : null}
 
       <div

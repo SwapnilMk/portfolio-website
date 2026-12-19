@@ -1,6 +1,7 @@
 import { BottomNav } from "@/components/landing/bottom-nav";
 import { BackToTop } from "@/components/shared/back-to-top";
 import { FrameGutters } from "@/components/shared/frame-gutters";
+import { MusicProvider } from "@/components/shared/music-provider";
 import { OnekoCat } from "@/components/shared/oneko";
 import { SiteHeader } from "@/components/shared/site-header";
 import { ThemeProvider } from "@/components/shared/theme-provider";
@@ -179,26 +180,28 @@ export default function RootLayout({
         </noscript>
         <ThemeProvider>
           <TooltipProvider>
-            <div data-site-chrome="" className="contents">
-              <SiteHeader />
-              <FrameGutters />
-            </div>
-            <div
-              data-site-frame=""
-              className="relative mx-auto w-full max-w-[var(--frame-max-w)]"
-            >
-              <div
-                data-site-surface=""
-                className="bg-muted/20 relative w-full border-x"
-              >
-                {children}
-              </div>
+            <MusicProvider>
               <div data-site-chrome="" className="contents">
-                <BottomNav />
-                <BackToTop />
+                <SiteHeader />
+                <FrameGutters />
               </div>
-            </div>
-            <OnekoCat />
+              <div
+                data-site-frame=""
+                className="relative mx-auto w-full max-w-[var(--frame-max-w)]"
+              >
+                <div
+                  data-site-surface=""
+                  className="bg-muted/20 relative w-full border-x"
+                >
+                  {children}
+                </div>
+                <div data-site-chrome="" className="contents">
+                  <BottomNav />
+                  <BackToTop />
+                </div>
+              </div>
+              <OnekoCat />
+            </MusicProvider>
           </TooltipProvider>
         </ThemeProvider>
         <Analytics />

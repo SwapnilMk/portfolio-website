@@ -14,6 +14,7 @@ export const experienceConfig: ExperienceItem[] = [
     role: "Full-stack Developer",
     company: "Mytek Innovations Pvt Ltd · Turbhe, Navi Mumbai",
     period: "Dec 2025 - Present",
+    logo: "/experience/myteklogo.png",
     summary:
       "Developing and maintaining responsive, high-performance web applications using React, Next.js, and Node.js.",
     highlights: [
@@ -30,6 +31,7 @@ export const experienceConfig: ExperienceItem[] = [
     company:
       "Asian Exporters Chamber of Commerce and Industry (AECCI) · Belapur CBD, Navi Mumbai",
     period: "Feb 2024 - Apr 2025",
+    logo: "/experience/aeccilogo.png",
     summary:
       "Delivered scalable full-stack solutions and managed backend infrastructure and cloud services on AWS.",
     highlights: [
@@ -46,6 +48,7 @@ export const experienceConfig: ExperienceItem[] = [
     role: "Web Developer Intern",
     company: "Zencommerce India · Nerul, Navi Mumbai",
     period: "Aug 2023 - Nov 2023",
+    logo: "/experience/zencommerce.png",
     summary:
       "Developed responsive e-commerce websites and dynamic UI components.",
     highlights: [
@@ -64,6 +67,7 @@ export const educationConfig: ExperienceItem[] = [
     role: "Bachelor of Computer Science",
     company: "Pillai HOC College, Rasayani",
     period: "2017 - 2020",
+    logo: "/experience/pillai.png",
     summary:
       "Undergraduate degree in Computer Science covering software engineering, databases, algorithms, and web technologies.",
     order: 1,

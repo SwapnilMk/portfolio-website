@@ -28,6 +28,8 @@ export function HomeProjectExplorer(props: ProjectExplorerProps) {
   return (
     <ProjectExplorer
       {...props}
+      viewAllHref="/projects"
+      viewAllLabel="View all"
       yearIcon={WorkYearSticker}
       linkIcon={<ArrowUpRight className="size-4" />}
       onProjectClick={(project, targetType, url) => {
