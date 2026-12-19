@@ -49,6 +49,10 @@ export const sectionNotes: Partial<Record<SectionId, SectionNoteConfig>> = {
     text: "Books I keep\ncoming back to",
     side: "right",
   },
+  favourites: {
+    text: "Movies, series\n& songs I love",
+    side: "left",
+  },
   bookmarks: {
     text: "Links & reads\nworth saving",
     side: "left",

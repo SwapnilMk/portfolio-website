@@ -127,6 +127,20 @@ export function SiteCommandPalette({
             onSelect: go("/certifications"),
           },
           {
+            id: "go-books",
+            label: "Bookshelf",
+            icon: <Sparkles className="size-4" />,
+            keywords: ["books", "bookshelf", "reading"],
+            onSelect: go("/books"),
+          },
+          {
+            id: "go-favourites",
+            label: "Favourites",
+            icon: <Sparkles className="size-4" />,
+            keywords: ["favourites", "movies", "series", "songs"],
+            onSelect: go("/favourites"),
+          },
+          {
             id: "go-experience",
             label: "Experience",
             icon: <MessageSquareQuote className="size-4" />,

@@ -14,6 +14,7 @@ export type SectionId =
   | "github"
   | "bookmarks"
   | "bookshelf"
+  | "favourites"
   | "certifications"
   | "insights"
   | "sponsors"

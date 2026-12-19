@@ -5,6 +5,7 @@ import { Bookshelf } from "@/components/landing/bookshelf";
 import { Certifications } from "@/components/landing/certifications";
 import { Education } from "@/components/landing/education";
 import { Experience } from "@/components/landing/experience";
+import { Favourites } from "@/components/landing/favourites";
 import { Footer } from "@/components/landing/footer";
 import { GitHubSection } from "@/components/landing/github-section";
 import { Guestbook } from "@/components/landing/guestbook";
@@ -91,6 +92,7 @@ const staticSections: Partial<
       }))}
     />
   ),
+  favourites: () => <Favourites />,
   testimonials: () => <Testimonials />,
   projects: () => (
     <HomeProjectExplorer

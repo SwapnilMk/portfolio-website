@@ -235,7 +235,7 @@ export default function AboutPage() {
           <h2 className="section-heading">My picks</h2>
           <div className="grid grid-cols-1 border-t sm:grid-cols-3">
             <Link
-              href="/#bookshelf"
+              href="/books"
               className="group flex items-center justify-between border-b p-4 text-sm transition-colors hover:bg-muted/20 sm:border-r sm:border-b-0"
             >
               <span>Books on my shelf</span>
@@ -249,10 +249,10 @@ export default function AboutPage() {
               <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
             </Link>
             <Link
-              href="/#projects"
+              href="/favourites"
               className="group flex items-center justify-between p-4 text-sm transition-colors hover:bg-muted/20"
             >
-              <span>Featured work</span>
+              <span>Movies, series &amp; songs</span>
               <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
             </Link>
           </div>

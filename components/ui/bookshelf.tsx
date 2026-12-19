@@ -31,7 +31,7 @@ const loadDomMax = () =>
     domMaxWaiters.add(resolve);
   });
 
-const TRANSITION = { duration: 0.38, ease: [0.22, 1, 0.36, 1] as const };
+const TRANSITION = { duration: 0.42, ease: [0.22, 1, 0.36, 1] as const };
 const LIFT_TRANSITION = {
   type: "spring",
   stiffness: 340,
@@ -118,7 +118,7 @@ export function Bookshelf({
   const root = useRef<HTMLDivElement>(null);
   const rail = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
-  const instant = reduceMotion !== false;
+  const instant = Boolean(reduceMotion);
   const transition = instant ? { duration: 0 } : TRANSITION;
   const lift = Number.isFinite(liftAmount)
     ? Math.min(20, Math.max(0, liftAmount))
@@ -253,6 +253,7 @@ export function Bookshelf({
                     type="button"
                     layout="position"
                     transition={transition}
+                    whileTap={instant ? undefined : { scale: 0.97 }}
                     data-bookshelf-book={book.id}
                     data-open={active}
                     className={styles.book}
@@ -282,7 +283,10 @@ export function Bookshelf({
                         y:
                           !instant && !active && hoveredId === book.id
                             ? -lift
-                            : 0,
+                            : active && !instant
+                              ? -4
+                              : 0,
+                        scale: !instant && active ? 1.02 : 1,
                       }}
                       transition={
                         instant
@@ -295,8 +299,12 @@ export function Bookshelf({
                       <m.span
                         className={styles.volume}
                         initial={false}
-                        animate={{ opacity: active ? 1 : 0 }}
-                        transition={{ duration: instant ? 0 : 0.18 }}
+                        animate={{
+                          opacity: active ? 1 : 0,
+                          scale: active ? 1 : 0.94,
+                          rotateY: active ? 0 : -18,
+                        }}
+                        transition={instant ? { duration: 0 } : TRANSITION}
                         aria-hidden="true"
                       >
                         <BookCover
@@ -308,8 +316,12 @@ export function Bookshelf({
                       <m.span
                         className={styles.spine}
                         initial={false}
-                        animate={{ opacity: active ? 0 : 1 }}
-                        transition={{ duration: instant ? 0 : 0.18 }}
+                        animate={{
+                          opacity: active ? 0 : 1,
+                          scale: active ? 0.94 : 1,
+                          rotateY: active ? 18 : 0,
+                        }}
+                        transition={instant ? { duration: 0 } : TRANSITION}
                         aria-hidden="true"
                       >
                         {/* Artwork uses the supplied URL without a framework image loader. */}
