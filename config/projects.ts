@@ -11,6 +11,50 @@ export const projectsSectionConfig = {
 
 export const projectsConfig: Project[] = [
   {
+    id: "portfolio-website",
+    title: "Developer Portfolio & Engineering Hub",
+    tagline: "Interactive Next.js 16 portfolio, blog & case studies",
+    description:
+      "Personal developer portfolio built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, Motion, and Lenis — featuring interactive project case studies, command palette, live GitHub/Spotify/Discord integrations, and a custom shadcn/ui registry.",
+    content: `## Overview
+
+My personal portfolio and engineering showcase designed to present full-stack case studies, technical writing, and interactive UI experiments in a fast, editorial layout.
+
+## Current implementation
+
+- **Modern App Router architecture:** Built on Next.js 16 (Turbopack), React 19, and TypeScript with static generation for project and blog pages.
+- **Smooth motion & navigation:** Lenis inertia scrolling paired with GPU-composited Motion scroll-reveals, a floating section rail, and a keyboard-first command palette.
+- **Live integrations & API routes:** Server routes for Google Forms contact submission, Discord presence via Lanyard, Spotify playlist sync, and GitHub contribution activity.
+- **SEO & AI discoverability:** Dynamic OpenGraph image generation, JSON-LD structured data, sitemap, and \`llms.txt\` / \`llms-full.txt\` endpoints.
+
+## Technology stack
+
+| Area | Technologies |
+| --- | --- |
+| Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS v4, shadcn/ui |
+| Motion & Scroll | Motion, Lenis |
+| Integrations | GitHub API, Spotify API, Discord Lanyard, Google Forms |`,
+    image: "/projects/portfolio/home.jpg",
+    imageAlt: "Swapnil Mahadik developer portfolio homepage",
+    imageTone: "dark",
+    liveUrl: "https://iamswapnil.com/",
+    githubUrl: "https://github.com/SwapnilMk/portfolio-website",
+    tags: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Motion",
+      "shadcn/ui",
+    ],
+    year: 2026,
+    updatedAt: "2026-12-24",
+    status: "shipped",
+    category: "Full Stack",
+    order: 4,
+    enabled: true,
+  },
+  {
     id: "egc-workforce",
     title: "EGC Workforce Core",
     tagline: "Enterprise workforce & SaaS platform",
@@ -88,8 +132,7 @@ Building EGC Workforce Core deepened my experience with WebAuthn credential cere
         caption: "Passwordless Sign-In Portal",
       },
     ],
-    liveUrl: "https://workforce-core-system.vercel.app",
-    githubUrl: "https://github.com/SwapnilMk/workforce_core_System",
+    liveUrl: "https://workforce.egcindia.in/",
     tags: [
       "Next.js",
       "TypeScript",
@@ -184,8 +227,7 @@ MirrorMind taught me how to balance LLM latency, structured output parsing, and 
         caption: "Cognitive Profile & Insights",
       },
     ],
-    liveUrl: "https://mirror-mind-app.vercel.app/",
-    githubUrl: "https://github.com/SwapnilMk/mirror-mind",
+    liveUrl: "https://mirrormind.egcindia.in/",
     tags: [
       "Next.js",
       "TypeScript",
@@ -373,41 +415,6 @@ Operating a multi-role platform taught me how to structure background job retrie
     status: "shipped",
     category: "Full Stack",
     order: 3,
-    enabled: true,
-  },
-  {
-    id: "econs-exim-gateway",
-    title: "EGC India (Econs Exim Gateway)",
-    tagline: "Corporate & commercial services SPA",
-    description:
-      "Official website of EGC India (Econs Gateway Commercial Services Pvt. Ltd.) showcasing global commercial services and technology platforms.",
-    content: `## Overview
-
-Official digital presence for EGC India (Econs Gateway Commercial Services Pvt. Ltd.) — a modern, responsive single-page application highlighting global commercial services, technology platforms, partners, and company vision.
-
-## Current implementation
-
-- **Responsive SPA:** Built with React, Vite, TypeScript, and Tailwind CSS for fast navigation and clean typography.
-- **Component system:** Reusable UI primitives built with shadcn/ui and smooth transitions via Framer Motion.
-- **Validated inquiry forms:** React Hook Form and Zod schemas for reliable client-side and server-side validation.
-
-## Technology stack
-
-| Area | Technologies |
-| --- | --- |
-| Frontend | React, TypeScript, Vite, Tailwind CSS |
-| UI & Motion | shadcn/ui, Framer Motion |
-| Forms & Validation | React Hook Form, Zod |`,
-    image: "/projects/econs/dashboard.png",
-    imageAlt: "EGC India website preview",
-    imageTone: "light",
-    liveUrl: "https://econs-exim-gateway.vercel.app/",
-    tags: ["React", "Vite", "Tailwind CSS", "shadcn/ui", "Framer Motion"],
-    year: 2025,
-    updatedAt: "2025-03-01",
-    status: "shipped",
-    category: "Frontend",
-    order: 4,
     enabled: true,
   },
   {
@@ -617,74 +624,6 @@ A full-stack personal finance tracker built with the MERN stack, enabling users 
     status: "shipped",
     category: "Full Stack",
     order: 7,
-    enabled: true,
-  },
-  {
-    id: "tech-tea",
-    title: "TechTea",
-    tagline: "Modern React tech blog platform",
-    description:
-      "Modern React-based blog platform for tech enthusiasts to share, create, and discuss technology news with rich text editing and real-time feedback.",
-    content: `## Overview
-
-TechTea is a modern full-stack blogging platform built for developers and tech enthusiasts to publish, discover, and discuss engineering articles with rich-text editing and interactive engagement.
-
-## Current implementation
-
-- **Publishing workflow:** Rich-text article creation, editing, and author profile pages.
-- **Community engagement:** Real-time likes, comments, and toast notifications.
-- **Protected routes:** Authenticated publishing and profile management backed by Node.js and MongoDB.
-
-## Technology stack
-
-| Area | Technologies |
-| --- | --- |
-| Frontend | React 18, Vite, Redux Toolkit, Tailwind CSS |
-| Backend & Data | Node.js, Express.js, MongoDB |`,
-    image: "/projects/techtea/home.webp",
-    imageAlt: "TechTea blog platform homepage",
-    imageTone: "light",
-    gallery: [
-      {
-        src: "/projects/techtea/home.webp",
-        alt: "TechTea blog platform homepage",
-        caption: "Blog Feed Homepage",
-      },
-      {
-        src: "/projects/techtea/landing_1.webp",
-        alt: "TechTea landing showcase",
-        caption: "Editorial Landing Section",
-      },
-      {
-        src: "/projects/techtea/blog_1.webp",
-        alt: "TechTea article reading view",
-        caption: "Article Reading View",
-      },
-      {
-        src: "/projects/techtea/blog_create.webp",
-        alt: "TechTea rich-text post editor",
-        caption: "Rich-Text Article Editor",
-      },
-      {
-        src: "/projects/techtea/profile.webp",
-        alt: "TechTea author profile",
-        caption: "Author Profile & Posts",
-      },
-    ],
-    liveUrl: "https://techtea-two.vercel.app/",
-    tags: [
-      "React",
-      "Redux Toolkit",
-      "Tailwind CSS",
-      "Vite",
-      "Node.js",
-      "MongoDB",
-    ],
-    year: 2024,
-    updatedAt: "2024-03-01",
-    status: "shipped",
-    category: "Full Stack",
-    order: 8,
     enabled: true,
   },
 ];

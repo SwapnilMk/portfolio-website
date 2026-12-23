@@ -17,6 +17,7 @@ import { Services } from "@/components/landing/services";
 import { Skills } from "@/components/landing/skills";
 import type { ProjectExplorerItem } from "@/components/project-explorer";
 import { SideNote } from "@/components/shared/side-note";
+import { ScrollReveal } from "@/components/shared/scroll-reveal";
 import { GitSkeleton } from "@/components/skeletons/github-skeleton";
 import { PixelDissolve } from "@/components/ui/pixel-dissolve";
 import { getEnabledBooks } from "@/config/books";
@@ -150,7 +151,7 @@ export default function Home() {
               className="bg-background relative scroll-mt-20"
             >
               {note && <SideNote side={note.side}>{note.text}</SideNote>}
-              {content}
+              <ScrollReveal>{content}</ScrollReveal>
             </div>
           );
         })}

@@ -5,7 +5,6 @@ import { SiteSticker } from "@/components/shared/site-sticker";
 import { heroConfig } from "@/config/hero";
 import { personalClientConfig } from "@/config/site-client";
 import { socialsConfig } from "@/config/socials";
-import { cn } from "@/lib/utils";
 import Peerlist from "@/public/peerlist";
 import {
   ArrowRight,
@@ -196,10 +195,7 @@ export function Hero() {
                     alt={personalClientConfig.avatar.alt}
                     fill
                     sizes="80px"
-                    className={cn(
-                      "object-cover object-top",
-                      revealed && "contrast-105",
-                    )}
+                    className="object-cover object-top"
                     priority
                   />
                 </motion.div>

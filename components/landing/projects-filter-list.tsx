@@ -4,6 +4,7 @@ import { PaperFrame } from "@/components/shared/paper-frame";
 import { ArrowUpRight } from "@/components/shared/site-icons";
 import type { Project } from "@/config/types";
 import { cn } from "@/lib/utils";
+import { ImageIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -91,17 +92,22 @@ export function ProjectsFilterList({ projects }: { projects: Project[] }) {
                     aria-label={`View ${project.title} details`}
                   >
                     <PaperFrame className="aspect-[16/10] w-full overflow-hidden">
-                      <Image
-                        src={project.image}
-                        alt={project.imageAlt}
-                        fill
-                        sizes="(min-width: 640px) 220px, 100vw"
-                        className={cn(
-                          "object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]",
-                          project.imageTone === "light" &&
-                            "dark:[filter:invert(0.9)_hue-rotate(180deg)]",
-                        )}
-                      />
+                      {project.image ? (
+                        <Image
+                          src={project.image}
+                          alt={project.imageAlt ?? project.title}
+                          fill
+                          sizes="(min-width: 640px) 220px, 100vw"
+                          className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                      ) : (
+                        <div className="text-muted-foreground flex h-full w-full items-center justify-center">
+                          <ImageIcon
+                            aria-hidden="true"
+                            className="size-8 stroke-[1.25]"
+                          />
+                        </div>
+                      )}
                     </PaperFrame>
                   </Link>
 

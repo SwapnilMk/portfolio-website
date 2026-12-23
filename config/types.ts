@@ -242,9 +242,9 @@ export interface Project {
 
   description: string;
   content?: string;
-  image: string;
-  imageAlt: string;
-  imageTone: "light" | "dark";
+  image?: string;
+  imageAlt?: string;
+  imageTone?: "light" | "dark";
   gallery?: Array<{
     src: string;
     alt: string;

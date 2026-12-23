@@ -4,6 +4,7 @@ import { FrameGutters } from "@/components/shared/frame-gutters";
 import { MusicProvider } from "@/components/shared/music-provider";
 import { OnekoCat } from "@/components/shared/oneko";
 import { SiteHeader } from "@/components/shared/site-header";
+import { SmoothScroll } from "@/components/shared/smooth-scroll";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { heroConfig } from "@/config/hero";
@@ -179,6 +180,7 @@ export default function RootLayout({
           <style>{`.no-js-visible { opacity: 1 !important; transform: none !important; filter: none !important; stroke-dashoffset: 0 !important; stroke-dasharray: none !important; }`}</style>
         </noscript>
         <ThemeProvider>
+          <SmoothScroll />
           <TooltipProvider>
             <MusicProvider>
               <div data-site-chrome="" className="contents">

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0F172A"/>
+  <path d="M32 8L52 15.5V30.5C52 43.2 43.4 52.8 32 56C20.6 52.8 12 43.2 12 30.5V15.5L32 8Z" fill="#1E293B" stroke="#38BDF8" stroke-width="2.2"/>
+  <path d="M21 25.5C24.5 23.8 28.5 23.8 32 25.8C35.5 23.8 39.5 23.8 43 25.5V37.5C39.5 36 35.5 36 32 37.8C28.5 36 24.5 36 21 37.5V25.5Z" fill="#0EA5E9" fill-opacity="0.2" stroke="#E2E8F0" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="32" y1="25.8" x2="32" y2="37.8" stroke="#E2E8F0" stroke-width="1.6"/>
+  <text x="32" y="48.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1" fill="#F8FAFC">JJC</text>
+</svg>

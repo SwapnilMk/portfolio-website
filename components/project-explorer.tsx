@@ -721,7 +721,7 @@ export function ProjectExplorer({
                   width={600}
                   height={338}
                   sizes="276px"
-                  className="aspect-video w-full object-cover saturate-[0.7]"
+                  className="aspect-video w-full object-cover"
                 />
               ) : (
                 <div className="text-muted-foreground flex aspect-video w-full items-center justify-center">

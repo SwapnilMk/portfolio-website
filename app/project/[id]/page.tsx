@@ -74,7 +74,9 @@ function buildJsonLd(project: Project) {
         mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
         applicationCategory: mapApplicationCategory(project.category),
         operatingSystem: "Web",
-        image: `${siteConfig.meta.url}${project.image}`,
+        ...(project.image
+          ? { image: `${siteConfig.meta.url}${project.image}` }
+          : {}),
         author: { "@id": `${siteConfig.meta.url}/#person` },
         datePublished: String(project.year),
         ...(project.updatedAt ? { dateModified: project.updatedAt } : {}),
