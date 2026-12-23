@@ -1,8 +1,28 @@
 "use client";
 
+import { Artwork, artworkColors } from "@/components/islandcn/artwork";
+import {
+  PlayerBackGlyph,
+  PlayerForwardGlyph,
+  PlayerPauseGlyph,
+  PlayerPlayGlyph,
+} from "@/components/islandcn/glyphs";
+import { IslandRoundButton } from "@/components/islandcn/island-button";
+import {
+  ExpandedBottom,
+  ExpandedSide,
+} from "@/components/islandcn/island-layout";
+import {
+  Caption,
+  CompactText,
+  TitleStack,
+} from "@/components/islandcn/island-text";
+import { LevelMeter } from "@/components/islandcn/level-meter";
+import { LinearProgress } from "@/components/islandcn/linear-progress";
+import { islandInk, islandRow } from "@/components/islandcn/theme";
+import { useActivity, useLatest } from "@/components/islandcn/use-activity";
 import { musicTracks, type MusicTrack } from "@/config/music";
-import { cn } from "@/lib/utils";
-import { AnimatePresence, motion } from "motion/react";
+import { Island, IslandProvider } from "@/lib/island";
 import { usePathname } from "next/navigation";
 import {
   createContext,
@@ -11,16 +31,13 @@ import {
   useEffect,
   useRef,
   useState,
-  useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { createPortal } from "react-dom";
-
-const emptySubscribe = () => () => {};
 
 function formatMinutesSeconds(totalSeconds: number): string {
-  const mins = Math.floor(totalSeconds / 60);
-  const secs = totalSeconds % 60;
+  const safe = Math.max(0, Math.floor(totalSeconds));
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
   return `${mins}:${secs.toString().padStart(2, "0")}`;
 }
 
@@ -31,8 +48,11 @@ interface MusicContextValue {
   isPlaying: boolean;
   hasStarted: boolean;
   elapsedSeconds: number;
+  durationSeconds: number;
   togglePlay: () => void;
   handleNext: () => void;
+  handlePrev: () => void;
+  seekTo: (seconds: number) => void;
   setIsScrolledPast: (val: boolean) => void;
 }
 
@@ -46,6 +66,207 @@ export function useMusic() {
   return ctx;
 }
 
+/**
+ * Reads live playback timestamps directly from MusicContext so the Dynamic
+ * Island activity does not call `island.update()` on every 1s tick.
+ */
+function IslandPlaybackScrubber({ accent }: { accent: string }) {
+  const { elapsedSeconds, durationSeconds, seekTo } = useMusic();
+  const progress =
+    durationSeconds > 0
+      ? Math.min(1, Math.max(0, elapsedSeconds / durationSeconds))
+      : 0;
+
+  return (
+    <div style={{ display: "grid", gap: 3 }}>
+      <div
+        role="slider"
+        tabIndex={0}
+        aria-label="Seek audio position"
+        aria-valuemin={0}
+        aria-valuemax={Math.max(1, durationSeconds)}
+        aria-valuenow={elapsedSeconds}
+        onClick={(e) => {
+          e.stopPropagation();
+          if (durationSeconds <= 0) return;
+          const rect = e.currentTarget.getBoundingClientRect();
+          const ratio = Math.min(
+            1,
+            Math.max(0, (e.clientX - rect.left) / rect.width),
+          );
+          seekTo(Math.round(ratio * durationSeconds));
+        }}
+        onPointerDown={(e) => e.stopPropagation()}
+        style={{
+          cursor: durationSeconds > 0 ? "pointer" : "default",
+          padding: "2px 0",
+        }}
+      >
+        <LinearProgress
+          value={progress}
+          color={accent}
+          track={islandInk.track}
+          height={4}
+          ends="square"
+          glide={400}
+        />
+      </div>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
+        <Caption>{formatMinutesSeconds(elapsedSeconds)}</Caption>
+        <Caption>
+          {durationSeconds > 0
+            ? `-${formatMinutesSeconds(Math.max(0, durationSeconds - elapsedSeconds))}`
+            : "--:--"}
+        </Caption>
+      </div>
+    </div>
+  );
+}
+
+function MusicDynamicIslandActivity({
+  track,
+  isPlaying,
+  onTogglePlay,
+  onNext,
+  onPrev,
+  hasMultipleTracks,
+}: {
+  track: MusicTrack;
+  isPlaying: boolean;
+  onTogglePlay: () => void;
+  onNext: () => void;
+  onPrev: () => void;
+  hasMultipleTracks: boolean;
+}) {
+  const toggleRef = useLatest(onTogglePlay);
+  const nextRef = useLatest(onNext);
+  const prevRef = useLatest(onPrev);
+
+  const seed = `${track.id}-${track.title}`;
+  const accent = track.accent || artworkColors(seed).accent;
+  const statusLabel = isPlaying ? "listen while you read" : "paused";
+
+  useActivity(
+    () => ({
+      id: "now-playing",
+      priority: 10,
+      compact: {
+        leading: (
+          <span
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 7,
+              minWidth: 0,
+            }}
+          >
+            <Artwork seed={seed} src={track.coverUrl} size={22} />
+            <CompactText
+              style={{
+                fontSize: 12,
+                fontWeight: 500,
+                letterSpacing: "-0.01em",
+              }}
+            >
+              {statusLabel}
+            </CompactText>
+          </span>
+        ),
+        trailing: (
+          <LevelMeter bars={4} color={accent} active={isPlaying} height={14} />
+        ),
+      },
+      minimal: <Artwork seed={seed} src={track.coverUrl} size={22} />,
+      expanded: {
+        leading: (
+          <ExpandedSide line={islandRow.stackLine}>
+            <Artwork seed={seed} src={track.coverUrl} size={48} />
+          </ExpandedSide>
+        ),
+        center: (
+          <TitleStack
+            title={track.title}
+            subtitle={`${track.artist} · ${statusLabel}`}
+          />
+        ),
+        trailing: (
+          <ExpandedSide align="end" line={islandRow.stackLine}>
+            <LevelMeter
+              bars={4}
+              color={accent}
+              active={isPlaying}
+              height={16}
+            />
+          </ExpandedSide>
+        ),
+        bottom: (
+          <ExpandedBottom reach="inset" gap={6} style={{ paddingBottom: 2 }}>
+            <IslandPlaybackScrubber accent={accent} />
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 14,
+              }}
+            >
+              <IslandRoundButton
+                label="Previous track"
+                size={36}
+                disabled={!hasMultipleTracks}
+                onPress={() => prevRef.current()}
+              >
+                <PlayerBackGlyph size={16} />
+              </IslandRoundButton>
+
+              <IslandRoundButton
+                label={isPlaying ? "Pause music" : "Play music"}
+                size={38}
+                color={accent}
+                iconColor="#000000"
+                onPress={() => toggleRef.current()}
+              >
+                {isPlaying ? (
+                  <PlayerPauseGlyph size={16} />
+                ) : (
+                  <PlayerPlayGlyph size={16} />
+                )}
+              </IslandRoundButton>
+
+              <IslandRoundButton
+                label="Next track"
+                size={36}
+                disabled={!hasMultipleTracks}
+                onPress={() => nextRef.current()}
+              >
+                <PlayerForwardGlyph size={16} />
+              </IslandRoundButton>
+            </div>
+          </ExpandedBottom>
+        ),
+      },
+    }),
+    [
+      seed,
+      track.title,
+      track.artist,
+      track.coverUrl,
+      accent,
+      isPlaying,
+      statusLabel,
+      hasMultipleTracks,
+    ],
+  );
+
+  return null;
+}
+
 export function MusicProvider({ children }: { children: ReactNode }) {
   const [tracks, setTracks] = useState<MusicTrack[]>(musicTracks);
   const [loading, setLoading] = useState(musicTracks.length === 0);
@@ -53,18 +274,13 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [durationSeconds, setDurationSeconds] = useState(0);
   const [isScrolledPast, setIsScrolledPast] = useState(false);
 
   const pathname = usePathname();
-  const mounted = useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false,
-  );
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    // Primary audio is local /music/*.mp3 tracks; Spotify is used only as a fallback.
     if (musicTracks.length > 0) {
       if (musicTracks.length > 1) {
         const randomIndex = Math.floor(Math.random() * musicTracks.length);
@@ -132,6 +348,27 @@ export function MusicProvider({ children }: { children: ReactNode }) {
 
   const track = tracks[trackIndex];
 
+  const playIndex = useCallback(
+    (nextIdx: number) => {
+      const nextTrack = tracks[nextIdx];
+      setTrackIndex(nextIdx);
+      setElapsedSeconds(0);
+      setDurationSeconds(0);
+
+      if (isPlaying && nextTrack?.src && audioRef.current) {
+        audioRef.current.src = nextTrack.src;
+        audioRef.current.currentTime = 0;
+        audioRef.current.play().catch(() => {
+          setIsPlaying(false);
+        });
+      } else if (audioRef.current) {
+        audioRef.current.pause();
+        setIsPlaying(false);
+      }
+    },
+    [isPlaying, tracks],
+  );
+
   const togglePlay = useCallback(() => {
     if (!track?.src || !audioRef.current) return;
 
@@ -160,27 +397,24 @@ export function MusicProvider({ children }: { children: ReactNode }) {
 
   const handleNext = useCallback(() => {
     if (tracks.length === 0) return;
-    let nextIdx = 0;
-    if (tracks.length > 1) {
-      do {
-        nextIdx = Math.floor(Math.random() * tracks.length);
-      } while (nextIdx === trackIndex);
-    }
-    const nextTrack = tracks[nextIdx];
-    setTrackIndex(nextIdx);
-    setElapsedSeconds(0);
+    const nextIdx = tracks.length > 1 ? (trackIndex + 1) % tracks.length : 0;
+    playIndex(nextIdx);
+  }, [playIndex, trackIndex, tracks.length]);
 
-    if (isPlaying && nextTrack?.src && audioRef.current) {
-      audioRef.current.src = nextTrack.src;
-      audioRef.current.currentTime = 0;
-      audioRef.current.play().catch(() => {
-        setIsPlaying(false);
-      });
-    } else if (audioRef.current) {
-      audioRef.current.pause();
-      setIsPlaying(false);
-    }
-  }, [isPlaying, trackIndex, tracks]);
+  const handlePrev = useCallback(() => {
+    if (tracks.length === 0) return;
+    const prevIdx =
+      tracks.length > 1
+        ? (trackIndex - 1 + tracks.length) % tracks.length
+        : 0;
+    playIndex(prevIdx);
+  }, [playIndex, trackIndex, tracks.length]);
+
+  const seekTo = useCallback((seconds: number) => {
+    if (!audioRef.current) return;
+    audioRef.current.currentTime = Math.max(0, seconds);
+    setElapsedSeconds(Math.max(0, Math.floor(seconds)));
+  }, []);
 
   const showFloatingIsland =
     (isPlaying || hasStarted) && (pathname !== "/" || isScrolledPast);
@@ -194,14 +428,27 @@ export function MusicProvider({ children }: { children: ReactNode }) {
         isPlaying,
         hasStarted,
         elapsedSeconds,
+        durationSeconds,
         togglePlay,
         handleNext,
+        handlePrev,
+        seekTo,
         setIsScrolledPast,
       }}
     >
       <audio
         ref={audioRef}
         preload="none"
+        onLoadedMetadata={() => {
+          if (audioRef.current && Number.isFinite(audioRef.current.duration)) {
+            setDurationSeconds(Math.floor(audioRef.current.duration));
+          }
+        }}
+        onDurationChange={() => {
+          if (audioRef.current && Number.isFinite(audioRef.current.duration)) {
+            setDurationSeconds(Math.floor(audioRef.current.duration));
+          }
+        }}
         onTimeUpdate={() => {
           if (audioRef.current) {
             setElapsedSeconds(Math.floor(audioRef.current.currentTime));
@@ -213,78 +460,26 @@ export function MusicProvider({ children }: { children: ReactNode }) {
         }}
       />
 
-      {children}
-
-      {mounted &&
-        track &&
-        createPortal(
-          <AnimatePresence>
-            {showFloatingIsland && (
-              <motion.div
-                initial={{ opacity: 0, y: -24, scale: 0.85 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -24, scale: 0.85 }}
-                transition={{ type: "spring", stiffness: 380, damping: 28 }}
-                className="fixed left-1/2 top-[72px] z-[60] -translate-x-1/2 sm:top-[76px]"
-              >
-                <motion.button
-                  type="button"
-                  layout
-                  onClick={togglePlay}
-                  aria-label={
-                    isPlaying
-                      ? `Pause ${track.title}`
-                      : `Resume ${track.title}`
-                  }
-                  transition={{ type: "spring", stiffness: 380, damping: 28 }}
-                  className={cn(
-                    "flex cursor-pointer items-center gap-3 rounded-full bg-black px-3.5 py-2 text-white shadow-xl transition-transform hover:scale-[1.03] active:scale-[0.98]",
-                    isPlaying
-                      ? "ring-1 ring-white/15"
-                      : "ring-2 ring-amber-400 ring-offset-2 ring-offset-background",
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "relative flex size-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-tr from-zinc-400 via-white to-zinc-300 shadow-inner",
-                      isPlaying && "animate-vinyl-spin",
-                    )}
-                  >
-                    <span className="size-2 rounded-full bg-black ring-1 ring-zinc-500" />
-                  </span>
-
-                  <span className="whitespace-nowrap text-xs font-medium tracking-tight text-white">
-                    {isPlaying ? "listen while you read" : "paused"}
-                  </span>
-
-                  {isPlaying && (
-                    <span
-                      className="music-waveform flex h-3.5 items-center gap-[2px]"
-                      data-paused={!isPlaying}
-                      aria-hidden="true"
-                    >
-                      {[55, 100, 70, 45].map((h, i) => (
-                        <span
-                          key={i}
-                          className="music-waveform-bar block w-[2px] rounded-full bg-amber-400"
-                          style={{
-                            height: `${h}%`,
-                            animationDelay: `${i * 0.14}s`,
-                          }}
-                        />
-                      ))}
-                    </span>
-                  )}
-
-                  <span className="font-mono text-xs italic tabular-nums text-zinc-400">
-                    {formatMinutesSeconds(elapsedSeconds)}
-                  </span>
-                </motion.button>
-              </motion.div>
-            )}
-          </AnimatePresence>,
-          document.body,
+      <IslandProvider>
+        {children}
+        {showFloatingIsland && track && (
+          <>
+            <Island
+              placement="viewport"
+              label="Now playing"
+              style={{ top: 72, zIndex: 60 }}
+            />
+            <MusicDynamicIslandActivity
+              track={track}
+              isPlaying={isPlaying}
+              onTogglePlay={togglePlay}
+              onNext={handleNext}
+              onPrev={handlePrev}
+              hasMultipleTracks={tracks.length > 1}
+            />
+          </>
         )}
+      </IslandProvider>
     </MusicContext.Provider>
   );
 }

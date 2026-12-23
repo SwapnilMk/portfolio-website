@@ -25,6 +25,8 @@ const eslintConfig = defineConfig([
     // Vendored third-party bundles and committed skill scripts.
     "public/diwali/vendor/**",
     "dithered-isometric-scenes/**",
+    "components/islandcn/**",
+    "lib/island/**",
     // Scratch artifacts from local registry install tests and debug dumps.
     ".tmp-registry-consumer-*/**",
     ".lint*.out",
