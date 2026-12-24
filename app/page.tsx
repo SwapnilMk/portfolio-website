@@ -10,6 +10,7 @@ import { Footer } from "@/components/landing/footer";
 import { GitHubSection } from "@/components/landing/github-section";
 import { Guestbook } from "@/components/landing/guestbook";
 import { Hero } from "@/components/landing/hero";
+import { HowIWork } from "@/components/landing/how-i-work";
 import { Insights } from "@/components/landing/insights";
 import { LetsTalk } from "@/components/landing/lets-talk";
 import { ProfileBanner } from "@/components/landing/profile-banner";
@@ -73,6 +74,7 @@ const staticSections: Partial<
   experience: () => <Experience />,
   education: () => <Education />,
   services: () => <Services />,
+  workflow: () => <HowIWork />,
   blog: () => <Blog limit={3} />,
   guestbook: () => <Guestbook limit={4} />,
   insights: () => <Insights />,

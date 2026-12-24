@@ -52,7 +52,7 @@ const workIcons: Record<WorkflowIcon, React.ReactElement> = {
 
 export function HowIWork() {
   return (
-    <AccordionSection title={siteConfig.workflow.title}>
+    <AccordionSection title={siteConfig.workflow.title} defaultExpanded>
       <div className="flex flex-col gap-4 px-6">
         <ul className="text-muted-foreground space-y-2.5 text-sm">
           {siteConfig.workflow.items.map((item) => (

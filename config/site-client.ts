@@ -5,7 +5,7 @@ import type {
   TrazoColophonConfig,
 } from "@/config/types";
 
-export const siteUrl = "https://swapnil-portfolioweb.vercel.app";
+export const siteUrl = "https://iamswapnil.com";
 
 export const personalClientConfig: PersonalInfo = {
   fullName: "Swapnil Mahadik",
