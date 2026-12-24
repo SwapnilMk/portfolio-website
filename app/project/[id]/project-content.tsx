@@ -217,6 +217,7 @@ export function ProjectContent({
                       sizes="(min-width: 768px) 672px, 100vw"
                       className="object-cover object-top transition-transform duration-300 hover:scale-[1.01]"
                       priority
+                      loading="eager"
                     />
                   </PaperFrame>
                 </button>
@@ -272,6 +273,7 @@ export function ProjectContent({
                       alt={item.alt}
                       fill
                       sizes="(min-width: 640px) 320px, 100vw"
+                      loading={index === 0 ? "eager" : undefined}
                       className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </PaperFrame>
