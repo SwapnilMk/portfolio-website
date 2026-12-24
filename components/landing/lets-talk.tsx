@@ -88,6 +88,16 @@ export function LetsTalk() {
               <ArrowUpRight className="size-3.5" />
             </Link>
             <Link
+              href="mailto:info@iamswapnil.com"
+              className="flex items-center justify-between py-2.5 text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <span className="flex items-center gap-2 font-mono">
+                <Mail className="size-3.5" />
+                info@iamswapnil.com
+              </span>
+              <ArrowUpRight className="size-3.5" />
+            </Link>
+            <Link
               href="mailto:mswapnil218@gmail.com"
               className="flex items-center justify-between py-2.5 text-muted-foreground transition-colors hover:text-foreground"
             >

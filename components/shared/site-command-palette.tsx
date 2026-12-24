@@ -12,6 +12,8 @@ import {
   Sparkles,
   Sun,
 } from "@/components/shared/site-icons";
+import { useMusic } from "@/components/shared/music-provider";
+import { Calendar, Music } from "lucide-react";
 import { useTheme } from "next-themes";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -75,6 +77,7 @@ export function SiteCommandPalette({
 }) {
   const router = useRouter();
   const { setTheme } = useTheme();
+  const { isPlaying, togglePlay, track } = useMusic();
 
   const groups = useMemo<CommandPaletteGroup[]>(() => {
     const go = (href: string) => () => router.push(href);
@@ -203,6 +206,24 @@ export function SiteCommandPalette({
         label: "Actions",
         items: [
           {
+            id: "book-call",
+            label: "Book 15-min call (Cal.com)",
+            icon: <Calendar className="size-4" />,
+            badge: "external",
+            keywords: ["cal", "call", "meeting", "schedule", "book"],
+            onSelect: () =>
+              window.open("https://cal.com/swapnilmk/15min", "_blank"),
+          },
+          {
+            id: "toggle-music",
+            label: isPlaying ? "Pause music" : "Play music",
+            icon: <Music className="size-4" />,
+            keywords: ["music", "play", "pause", "audio", "song"],
+            onSelect: () => {
+              if (track?.src) togglePlay();
+            },
+          },
+          {
             id: "open-github",
             label: "Open GitHub",
             icon: <FaGithub className="size-4" />,
@@ -233,7 +254,7 @@ export function SiteCommandPalette({
         ],
       },
     ];
-  }, [router]);
+  }, [router, isPlaying, togglePlay, track?.src]);
 
   const pages = useMemo<CommandPalettePage[]>(
     () => [

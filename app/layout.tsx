@@ -70,17 +70,39 @@ export const metadata: Metadata = {
     title: siteConfig.meta.title,
     description: siteConfig.meta.description,
     siteName: siteConfig.meta.shortTitle,
+    images: [
+      {
+        url: siteConfig.meta.ogImage.url,
+        width: siteConfig.meta.ogImage.width,
+        height: siteConfig.meta.ogImage.height,
+        alt: siteConfig.meta.ogImage.alt,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.meta.title,
     description: siteConfig.meta.description,
     creator: siteConfig.meta.twitterCreator,
+    images: [siteConfig.meta.ogImage.url],
   },
   icons: {
-    icon: siteConfig.meta.icon,
-    shortcut: siteConfig.meta.icon,
-    apple: siteConfig.meta.appleIcon,
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
+  manifest: "/manifest.webmanifest",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
   },
   robots: {
     index: true,
@@ -119,6 +141,21 @@ const jsonLd = {
       url: siteConfig.meta.url,
       jobTitle: "Full Stack Developer",
       description: heroConfig.description,
+      email: "mailto:info@iamswapnil.com",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Mumbai",
+        addressRegion: "Maharashtra",
+        addressCountry: "IN",
+      },
+      worksFor: {
+        "@type": "Organization",
+        name: "Mytek Innovations Pvt Ltd",
+      },
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "Pillai HOC College, Rasayani",
+      },
       knowsAbout: [
         "Next.js",
         "TypeScript",
