@@ -18,8 +18,8 @@ import Link from "next/link";
 import { FaLinkedin } from "react-icons/fa6";
 
 export const metadata: Metadata = {
-  title: "Resume",
-  description: "Resume of Swapnil Mahadik — Full-Stack Developer.",
+  title: "CV",
+  description: "CV of Swapnil Mahadik — Full-Stack Developer.",
 };
 
 const SKILLS = [
@@ -119,7 +119,7 @@ export default function ResumePage() {
               </Link>
               <a
                 href="/resume.pdf"
-                download="Swapnil-Mahadik-Resume.pdf"
+                download="Swapnil-Mahadik-CV.pdf"
                 className="bg-foreground text-background inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 font-mono text-xs font-medium transition-opacity hover:opacity-90"
               >
                 <Download className="size-3.5" />

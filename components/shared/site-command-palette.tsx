@@ -194,9 +194,9 @@ export function SiteCommandPalette({
           },
           {
             id: "go-resume",
-            label: "Resume",
+            label: "CV",
             icon: <Layers className="size-4" />,
-            keywords: ["resume", "cv", "pdf"],
+            keywords: ["cv", "resume", "pdf"],
             onSelect: go("/resume"),
           },
         ],

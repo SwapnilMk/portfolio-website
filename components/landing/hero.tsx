@@ -9,6 +9,7 @@ import Peerlist from "@/public/peerlist";
 import {
   ArrowRight,
   BadgeCheck,
+  Calendar,
   FileText,
   Mail,
   MapPin,
@@ -171,35 +172,46 @@ export function Hero() {
               aria-label={
                 revealed ? "Show illustrated avatar" : "Reveal profile photo"
               }
+              style={{ perspective: "600px" }}
               className="border-background bg-muted focus-visible:ring-ring relative size-20 shrink-0 cursor-pointer overflow-hidden rounded-full border-4 shadow-sm focus-visible:ring-2 focus-visible:outline-none"
             >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={revealed ? "real" : "mascot"}
-                  initial={{
-                    opacity: 0,
-                    scale: 0.84,
-                    rotate: revealed ? -8 : 8,
-                  }}
-                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                  exit={{ opacity: 0, scale: 0.84, rotate: revealed ? 8 : -8 }}
-                  transition={{ type: "spring", stiffness: 380, damping: 24 }}
-                  className="relative size-full"
+              <motion.div
+                initial={false}
+                animate={{ rotateY: revealed ? 180 : 0 }}
+                transition={{ type: "spring", stiffness: 360, damping: 26 }}
+                style={{ transformStyle: "preserve-3d" }}
+                className="relative size-full"
+              >
+                <div
+                  style={{ backfaceVisibility: "hidden" }}
+                  className="absolute inset-0"
                 >
                   <Image
-                    src={
-                      revealed
-                        ? "/swapnil-profile.jpg"
-                        : "/images/profile-mascot-sticker.webp"
-                    }
+                    src="/images/profile-anime-avatar.jpg"
                     alt={personalClientConfig.avatar.alt}
                     fill
                     sizes="80px"
                     className="object-cover object-top"
                     priority
                   />
-                </motion.div>
-              </AnimatePresence>
+                </div>
+                <div
+                  style={{
+                    backfaceVisibility: "hidden",
+                    transform: "rotateY(180deg)",
+                  }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src="/swapnil-profile.jpg"
+                    alt={personalClientConfig.avatar.alt}
+                    fill
+                    sizes="80px"
+                    className="object-cover object-top"
+                    priority
+                  />
+                </div>
+              </motion.div>
             </motion.button>
           </div>
 
@@ -235,6 +247,16 @@ export function Hero() {
         </div>
 
         <div className="text-muted-foreground mb-2 flex flex-wrap items-center justify-end gap-2 font-mono text-xs">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-sans text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+            <span className="relative flex size-1.5">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+              <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
+            </span>
+            Available for work
+          </span>
+          <span aria-hidden="true" className="text-muted-foreground/50">
+            ·
+          </span>
           <span className="inline-flex items-center gap-1">
             <MapPin className="size-3.5 shrink-0" />
             <span>{personalClientConfig.location.label}</span>
@@ -281,7 +303,7 @@ export function Hero() {
           className="bg-foreground text-background inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-xs font-medium transition-opacity hover:opacity-90"
         >
           <FileText className="size-3.5" />
-          Resume
+          CV
         </Link>
         <Link
           href="/#contact"
@@ -289,6 +311,15 @@ export function Hero() {
         >
           <MessageCircle className="size-3.5" />
           Let&apos;s Talk
+        </Link>
+        <Link
+          href="https://cal.com/swapnilmk/15min"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="border-border bg-background text-foreground hover:bg-muted inline-flex h-8 items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors"
+        >
+          <Calendar className="size-3.5" />
+          Book a call
         </Link>
       </div>
 
@@ -306,11 +337,19 @@ export function Hero() {
               className={`${styles.headlineSticker} no-js-visible`}
             />{" "}
             {heroConfig.highlightedPhrases[0]}
-          </span>{" "}
-          <span className="whitespace-nowrap">
-            in {heroConfig.highlightedPhrases[1]}
-            {isHeadlineAfterPunctuation ? headlineAfter : null}
+            {!heroConfig.highlightedPhrases[1] && isHeadlineAfterPunctuation
+              ? headlineAfter
+              : null}
           </span>
+          {heroConfig.highlightedPhrases[1] ? (
+            <>
+              {" "}
+              <span className="whitespace-nowrap">
+                in {heroConfig.highlightedPhrases[1]}
+                {isHeadlineAfterPunctuation ? headlineAfter : null}
+              </span>
+            </>
+          ) : null}
           {!isHeadlineAfterPunctuation ? headlineAfter : null}
         </h2>
 
@@ -360,8 +399,8 @@ export function Hero() {
 
         <Link
           href="/resume"
-          aria-label="Resume"
-          title="Resume"
+          aria-label="CV"
+          title="CV"
           className="text-muted-foreground hover:text-foreground transition-colors"
         >
           <FileText className="size-4" />
@@ -373,11 +412,13 @@ export function Hero() {
             setPaletteMounted(true);
             setPaletteOpen(true);
           }}
-          aria-label="Open command terminal"
+          aria-label="Open command palette"
           title="Open command palette (⌘K)"
-          className="text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+          className="border-border/70 bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[11px] transition-colors"
         >
-          <Terminal className="size-4" />
+          <Terminal className="size-3" />
+          <span className="hidden sm:inline">Explore</span>
+          <kbd className="text-foreground/70 text-[10px]">⌘K</kbd>
         </button>
       </div>
 
