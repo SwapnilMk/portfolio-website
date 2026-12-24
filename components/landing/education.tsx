@@ -29,7 +29,7 @@ export function Education() {
           >
             <div className="flex items-start gap-3">
               {item.logo ? (
-                <div className="relative size-10 shrink-0 overflow-hidden rounded-md border bg-background">
+                <div className="bg-background relative size-10 shrink-0 overflow-hidden rounded-md border">
                   <Image
                     src={item.logo}
                     alt={`${item.company} logo`}

@@ -15,19 +15,30 @@ import type { BlurSkirt } from "./motion";
  */
 
 /** The weight of the wide part for a slot blurred `sigma` points on screen (`BlurSkirt`): 0 when sharp. */
-export const skirtWeight = (skirt: BlurSkirt | undefined, sigma: number, leaving: boolean) => {
+export const skirtWeight = (
+  skirt: BlurSkirt | undefined,
+  sigma: number,
+  leaving: boolean,
+) => {
   if (!skirt || sigma <= 0) return 0;
   const gain = leaving ? (skirt.exitGain ?? skirt.gain) : skirt.gain;
   const tail = skirt.tail ?? 0;
   const ending = tail > 0 ? Math.min(1, sigma / tail) : 1;
-  return Math.min(skirt.max, Math.max(0, gain * sigma ** (skirt.power ?? 2) - skirt.floor)) * ending;
+  return (
+    Math.min(
+      skirt.max,
+      Math.max(0, gain * sigma ** (skirt.power ?? 2) - skirt.floor),
+    ) * ending
+  );
 };
 
 /** How much of the weight the slot itself gives up (`BlurSkirt.dim`). */
-export const skirtDim = (skirt: BlurSkirt | undefined) => (skirt ? Math.min(1, Math.max(0, skirt.dim ?? 1)) : 1);
+export const skirtDim = (skirt: BlurSkirt | undefined) =>
+  skirt ? Math.min(1, Math.max(0, skirt.dim ?? 1)) : 1;
 
 /** The copy's blur in its own units: `width` on screen through a scale of `scale`, never past 20 widths. */
-export const skirtBlur = (skirt: BlurSkirt, scale: number) => Math.min(skirt.width / Math.max(scale, 0.05), skirt.width * 20);
+export const skirtBlur = (skirt: BlurSkirt, scale: number) =>
+  Math.min(skirt.width / Math.max(scale, 0.05), skirt.width * 20);
 
 /** One element's copy: `node` is what was added to the page, `parts` each copied descendant by its source. */
 export interface Echo {
@@ -56,7 +67,8 @@ const follow = (root: Node, steps: number[]): Node | null => {
   return at;
 };
 
-const isElement = (node: Node | null): node is HTMLElement => node !== null && node.nodeType === 1;
+const isElement = (node: Node | null): node is HTMLElement =>
+  node !== null && node.nodeType === 1;
 
 /** Media a copy leaves out: a copied video or frame would load and play a second time. */
 const media = new Set(["VIDEO", "AUDIO", "IFRAME"]);
@@ -85,7 +97,8 @@ export class Skirts {
   private echoes = new Map<HTMLElement, Echo>();
 
   /** Whether this page can copy elements (the interruption probe's DOM may not). */
-  static canCopy = (element: HTMLElement) => typeof element.cloneNode === "function";
+  static canCopy = (element: HTMLElement) =>
+    typeof element.cloneNode === "function";
 
   /** Call before a frame's writes: copies not asked for again by `end` are removed. */
   begin() {
@@ -113,9 +126,19 @@ export class Skirts {
    * the blur then applies after the copy's own clip. `parts` are descendants of `source` whose
    * copies the caller writes to.
    */
-  echo(source: HTMLElement, parent: HTMLElement, wrap: boolean, parts: readonly HTMLElement[]): Echo | null {
+  echo(
+    source: HTMLElement,
+    parent: HTMLElement,
+    wrap: boolean,
+    parts: readonly HTMLElement[],
+  ): Echo | null {
     const was = this.echoes.get(source);
-    if (was && !was.stale && was.node.parentNode === parent && parts.every((part) => was.parts.has(part))) {
+    if (
+      was &&
+      !was.stale &&
+      was.node.parentNode === parent &&
+      parts.every((part) => was.parts.has(part))
+    ) {
       was.used = true;
       return was;
     }
@@ -146,12 +169,23 @@ export class Skirts {
     // Its own layer while it shows (Apple's WebKit draws small blurs right only on a layer; platform.ts).
     node.style.willChange = "transform, opacity, filter";
     parent.appendChild(node);
-    const echo: Echo = { source, node, parts: mapped, observer: null, stale: false, used: true };
+    const echo: Echo = {
+      source,
+      node,
+      parts: mapped,
+      observer: null,
+      stale: false,
+      used: true,
+    };
     if (typeof MutationObserver !== "undefined") {
       echo.observer = new MutationObserver(() => {
         echo.stale = true;
       });
-      echo.observer.observe(source, { childList: true, characterData: true, subtree: true });
+      echo.observer.observe(source, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
     }
     this.echoes.set(source, echo);
     return echo;

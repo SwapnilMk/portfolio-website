@@ -47,20 +47,37 @@ interface Vec {
  * (optional, defaults to `radius`) is the two left corners' radius: a shrinking island's leading end
  * can stay rounder than its trailing one (round 43, `islandMotion.cornerLead`).
  */
-export const continuousRectPath = (x: number, y: number, width: number, height: number, radius: number, smoothing: number, leading: number = radius): string => {
+export const continuousRectPath = (
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  radius: number,
+  smoothing: number,
+  leading: number = radius,
+): string => {
   const w = Math.max(0, width);
   const h = Math.max(0, height);
   if (w === 0 || h === 0) return "";
   const r = Math.max(0, Math.min(radius, w / 2, h / 2));
   const rl = Math.max(0, Math.min(leading, w / 2, h / 2));
-  if (r < 1e-3 && rl < 1e-3) return `M ${fmt(x)} ${fmt(y)} H ${fmt(x + w)} V ${fmt(y + h)} H ${fmt(x)} Z`;
+  if (r < 1e-3 && rl < 1e-3)
+    return `M ${fmt(x)} ${fmt(y)} H ${fmt(x + w)} V ${fmt(y + h)} H ${fmt(x)} Z`;
   const across = edgeEase(r, smoothing, w / 2);
   const down = edgeEase(r, smoothing, h / 2);
   const acrossL = rl === r ? across : edgeEase(rl, smoothing, w / 2);
   const downL = rl === r ? down : edgeEase(rl, smoothing, h / 2);
-  const pt = (k: Vec, u: Vec, du: number, v: Vec, dv: number) => `${fmt(k.x + u.x * du + v.x * dv)} ${fmt(k.y + u.y * du + v.y * dv)}`;
+  const pt = (k: Vec, u: Vec, du: number, v: Vec, dv: number) =>
+    `${fmt(k.x + u.x * du + v.x * dv)} ${fmt(k.y + u.y * du + v.y * dv)}`;
   // `u` points back along the edge the path arrives on, `v` along the edge it leaves on.
-  const corner = (k: Vec, u: Vec, v: Vec, inc: EdgeEase, out: EdgeEase, rc: number) =>
+  const corner = (
+    k: Vec,
+    u: Vec,
+    v: Vec,
+    inc: EdgeEase,
+    out: EdgeEase,
+    rc: number,
+  ) =>
     `L ${pt(k, u, inc.p, v, 0)} ` +
     `C ${pt(k, u, inc.p - inc.a, v, 0)} ${pt(k, u, inc.p - inc.a - inc.b, v, 0)} ${pt(k, u, inc.along, v, inc.across)} ` +
     `A ${fmt(rc)} ${fmt(rc)} 0 0 1 ${pt(k, v, out.along, u, out.across)} ` +
@@ -70,8 +87,22 @@ export const continuousRectPath = (x: number, y: number, width: number, height: 
   return (
     `M ${fmt(x + acrossL.p)} ${fmt(y)} ` +
     corner({ x: right, y }, { x: -1, y: 0 }, { x: 0, y: 1 }, across, down, r) +
-    corner({ x: right, y: bottom }, { x: 0, y: -1 }, { x: -1, y: 0 }, down, across, r) +
-    corner({ x, y: bottom }, { x: 1, y: 0 }, { x: 0, y: -1 }, acrossL, downL, rl) +
+    corner(
+      { x: right, y: bottom },
+      { x: 0, y: -1 },
+      { x: -1, y: 0 },
+      down,
+      across,
+      r,
+    ) +
+    corner(
+      { x, y: bottom },
+      { x: 1, y: 0 },
+      { x: 0, y: -1 },
+      acrossL,
+      downL,
+      rl,
+    ) +
     corner({ x, y }, { x: 0, y: 1 }, { x: 1, y: 0 }, downL, acrossL, rl) +
     "Z"
   );
@@ -82,7 +113,12 @@ export const continuousRectPath = (x: number, y: number, width: number, height: 
 const segments = 24;
 
 /** One quadrant centred at (cx, cy), starting at angle `from` (radians, clockwise on screen). */
-const cornerPath = (cx: number, cy: number, c: CornerShape, from: number): string => {
+const cornerPath = (
+  cx: number,
+  cy: number,
+  c: CornerShape,
+  from: number,
+): string => {
   if (c.rx <= 0 || c.ry <= 0) return "";
   if (Math.abs(c.exponent - 2) < 1e-3) {
     const end = from + Math.PI / 2;
@@ -105,8 +141,24 @@ const cornerPath = (cx: number, cy: number, c: CornerShape, from: number): strin
  * A rectangle with superellipse corners, drawn clockwise. Corner axes clamp to half each side.
  * `leading` (optional, defaults to `corner`) shapes the two left corners.
  */
-export const roundedRectPath = (x: number, y: number, width: number, height: number, corner: CornerShape, leading: CornerShape = corner): string => {
-  if ((corner.smoothing ?? 0) > 0) return continuousRectPath(x, y, width, height, corner.rx, corner.smoothing ?? 0, leading.rx);
+export const roundedRectPath = (
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  corner: CornerShape,
+  leading: CornerShape = corner,
+): string => {
+  if ((corner.smoothing ?? 0) > 0)
+    return continuousRectPath(
+      x,
+      y,
+      width,
+      height,
+      corner.rx,
+      corner.smoothing ?? 0,
+      leading.rx,
+    );
   const w = Math.max(0, width);
   const h = Math.max(0, height);
   if (w === 0 || h === 0) return "";
@@ -134,9 +186,20 @@ export const roundedRectPath = (x: number, y: number, width: number, height: num
 };
 
 /** A capsule: round ends on the shorter side, semicircles unless `smoothing` (0 to 1) eases the shoulders. */
-export const capsulePath = (x: number, y: number, width: number, height: number, smoothing = 0): string => {
+export const capsulePath = (
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  smoothing = 0,
+): string => {
   const r = Math.min(width, height) / 2;
-  return roundedRectPath(x, y, width, height, { rx: r, ry: r, exponent: 2, smoothing });
+  return roundedRectPath(x, y, width, height, {
+    rx: r,
+    ry: r,
+    exponent: 2,
+    smoothing,
+  });
 };
 
 interface Circle {
@@ -166,7 +229,11 @@ const polar = (c: { x: number; y: number }, angle: number, length: number) => ({
  * both circles. Fill it with the circles and the union reads as one liquid shape. The neck
  * thins to nothing as the gap reaches `maxGap`, so the pinch-off has no pop.
  */
-export const bridgePath = (a: Circle, b: Circle, options: BridgeOptions): string => {
+export const bridgePath = (
+  a: Circle,
+  b: Circle,
+  options: BridgeOptions,
+): string => {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
   const d = Math.hypot(dx, dy);
@@ -182,8 +249,18 @@ export const bridgePath = (a: Circle, b: Circle, options: BridgeOptions): string
   let u1 = 0;
   let u2 = 0;
   if (d < a.r + b.r) {
-    u1 = Math.acos(Math.min(1, Math.max(-1, (a.r * a.r + d * d - b.r * b.r) / (2 * a.r * d))));
-    u2 = Math.acos(Math.min(1, Math.max(-1, (b.r * b.r + d * d - a.r * a.r) / (2 * b.r * d))));
+    u1 = Math.acos(
+      Math.min(
+        1,
+        Math.max(-1, (a.r * a.r + d * d - b.r * b.r) / (2 * a.r * d)),
+      ),
+    );
+    u2 = Math.acos(
+      Math.min(
+        1,
+        Math.max(-1, (b.r * b.r + d * d - a.r * a.r) / (2 * b.r * d)),
+      ),
+    );
   }
   const between = Math.atan2(dy, dx);
   const maxSpread = Math.acos(Math.min(1, Math.max(-1, (a.r - b.r) / d)));
@@ -199,7 +276,11 @@ export const bridgePath = (a: Circle, b: Circle, options: BridgeOptions): string
   const p4 = polar(b, angle4, b.r);
 
   const total = a.r + b.r;
-  const handle = Math.min(v * options.handleSize, Math.hypot(p1.x - p3.x, p1.y - p3.y) / total) * Math.min(1, (d * 2) / total);
+  const handle =
+    Math.min(
+      v * options.handleSize,
+      Math.hypot(p1.x - p3.x, p1.y - p3.y) / total,
+    ) * Math.min(1, (d * 2) / total);
   const h1 = polar(p1, angle1 - Math.PI / 2, a.r * handle);
   const h2 = polar(p2, angle2 + Math.PI / 2, a.r * handle);
   const h3 = polar(p3, angle3 + Math.PI / 2, b.r * handle);
@@ -216,7 +297,12 @@ export const bridgePath = (a: Circle, b: Circle, options: BridgeOptions): string
  * narrow. Drawn as a closed path through the circle's centre, so filled with the circle it adds
  * only the nub. Empty for a length under 0.01 pt.
  */
-export const cuspPath = (c: Circle, toward: { x: number; y: number }, length: number, base = 0.5): string => {
+export const cuspPath = (
+  c: Circle,
+  toward: { x: number; y: number },
+  length: number,
+  base = 0.5,
+): string => {
   const d = Math.hypot(toward.x - c.x, toward.y - c.y);
   if (c.r <= 0 || d < 1e-6 || length < 0.01) return "";
   const aim = Math.atan2(toward.y - c.y, toward.x - c.x);
@@ -234,7 +320,13 @@ export const cuspPath = (c: Circle, toward: { x: number; y: number }, length: nu
  * The simulator clips expanded content this way (the 52 pt square and the bar lose their outer
  * corners along x + y = r).
  */
-export const chamferPath = (x: number, y: number, width: number, height: number, leg: number): string => {
+export const chamferPath = (
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  leg: number,
+): string => {
   const w = Math.max(0, width);
   const h = Math.max(0, height);
   if (w === 0 || h === 0) return "";

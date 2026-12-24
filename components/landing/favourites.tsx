@@ -17,7 +17,7 @@ async function FavouritesContent() {
           href={item.searchUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex flex-col gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          className="group focus-visible:outline-ring flex flex-col gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           <PaperFrame className="bg-muted/20 relative aspect-[2/3] w-full overflow-hidden">
             {item.posterUrl ? (

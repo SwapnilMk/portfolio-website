@@ -4,7 +4,6 @@ import { DiscordStatus } from "@/components/landing/discord-status";
 import { TrazoColophon } from "@/components/landing/trazo-colophon";
 import { footerClientConfig as footerConfig } from "@/config/site-client";
 import { Coffee, Heart, Music } from "lucide-react";
-import { SiBuymeacoffee } from "react-icons/si";
 import dynamic from "next/dynamic";
 import {
   Fragment,
@@ -14,6 +13,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
+import { SiBuymeacoffee } from "react-icons/si";
 import styles from "./footer-scene.module.css";
 
 const FooterEarth = dynamic(

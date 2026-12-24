@@ -1,5 +1,6 @@
 "use client";
 
+import { useMusic } from "@/components/shared/music-provider";
 import {
   Contrast,
   FolderOpen,
@@ -12,7 +13,6 @@ import {
   Sparkles,
   Sun,
 } from "@/components/shared/site-icons";
-import { useMusic } from "@/components/shared/music-provider";
 import { Calendar, Music } from "lucide-react";
 import { useTheme } from "next-themes";
 import Image from "next/image";
@@ -194,9 +194,9 @@ export function SiteCommandPalette({
           },
           {
             id: "go-resume",
-            label: "CV",
+            label: "Resume",
             icon: <Layers className="size-4" />,
-            keywords: ["cv", "resume", "pdf"],
+            keywords: ["resume", "cv", "pdf"],
             onSelect: go("/resume"),
           },
         ],

@@ -7,7 +7,9 @@ export const isAppleWebKit = (): boolean => {
   const ua = navigator.userAgent;
   // Blink keeps "AppleWebKit" in its user agent for compatibility, so rule its tokens out.
   // Chrome, Edge and Firefox on iOS say CriOS, EdgiOS and FxiOS: they run Apple's WebKit.
-  cached = /AppleWebKit\//.test(ua) && !/(Chrome|Chromium|Edg|OPR|SamsungBrowser)\/|Android/.test(ua);
+  cached =
+    /AppleWebKit\//.test(ua) &&
+    !/(Chrome|Chromium|Edg|OPR|SamsungBrowser)\/|Android/.test(ua);
   return cached;
 };
 
@@ -19,8 +21,13 @@ export const isAppleWebKit = (): boolean => {
  * turn stalled every digit roll (round q2: 27 to 63 ms on the turn's second frame, every second
  * on a running timer). Elsewhere it writes the filter alone, as before.
  */
-export const writeBlur = (element: HTMLElement, px: number, holdLayer = false) => {
+export const writeBlur = (
+  element: HTMLElement,
+  px: number,
+  holdLayer = false,
+) => {
   const on = px > 0.01;
   element.style.filter = on ? `blur(${px.toFixed(2)}px)` : "none";
-  if (isAppleWebKit()) element.style.willChange = on || holdLayer ? "filter" : "auto";
+  if (isAppleWebKit())
+    element.style.willChange = on || holdLayer ? "filter" : "auto";
 };

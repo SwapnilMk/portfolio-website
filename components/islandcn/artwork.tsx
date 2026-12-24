@@ -31,14 +31,62 @@ interface Palette {
  * random hues. Each pairs a dark ground with one light family and one contrasting glow.
  */
 const palettes = [
-  { deep: "#062a33", mid: "#11616b", light: "#5fc8b4", glow: "#f2dfae", accent: "#5fe0c4" },
-  { deep: "#24091a", mid: "#7c1a3b", light: "#e8604c", glow: "#ffc68c", accent: "#ff7a5c" },
-  { deep: "#16123a", mid: "#43358a", light: "#c06cc4", glow: "#ffb3a0", accent: "#d68cff" },
-  { deep: "#0d241a", mid: "#2b6236", light: "#a3c552", glow: "#f1e7c8", accent: "#a9e05a" },
-  { deep: "#081a3d", mid: "#1b4a85", light: "#5aa6d6", glow: "#e6f0f2", accent: "#5cb8ff" },
-  { deep: "#2e1604", mid: "#a44c17", light: "#eea23f", glow: "#fde7bb", accent: "#ffb547" },
-  { deep: "#331a25", mid: "#97445f", light: "#e39ab2", glow: "#fbe3ea", accent: "#ff8fb6" },
-  { deep: "#111316", mid: "#363b44", light: "#8a94a6", glow: "#ff6b3d", accent: "#ff7d52" },
+  {
+    deep: "#062a33",
+    mid: "#11616b",
+    light: "#5fc8b4",
+    glow: "#f2dfae",
+    accent: "#5fe0c4",
+  },
+  {
+    deep: "#24091a",
+    mid: "#7c1a3b",
+    light: "#e8604c",
+    glow: "#ffc68c",
+    accent: "#ff7a5c",
+  },
+  {
+    deep: "#16123a",
+    mid: "#43358a",
+    light: "#c06cc4",
+    glow: "#ffb3a0",
+    accent: "#d68cff",
+  },
+  {
+    deep: "#0d241a",
+    mid: "#2b6236",
+    light: "#a3c552",
+    glow: "#f1e7c8",
+    accent: "#a9e05a",
+  },
+  {
+    deep: "#081a3d",
+    mid: "#1b4a85",
+    light: "#5aa6d6",
+    glow: "#e6f0f2",
+    accent: "#5cb8ff",
+  },
+  {
+    deep: "#2e1604",
+    mid: "#a44c17",
+    light: "#eea23f",
+    glow: "#fde7bb",
+    accent: "#ffb547",
+  },
+  {
+    deep: "#331a25",
+    mid: "#97445f",
+    light: "#e39ab2",
+    glow: "#fbe3ea",
+    accent: "#ff8fb6",
+  },
+  {
+    deep: "#111316",
+    mid: "#363b44",
+    light: "#8a94a6",
+    glow: "#ff6b3d",
+    accent: "#ff7d52",
+  },
 ] as const satisfies readonly Palette[];
 
 const compositions = ["arcs", "horizon", "rings", "bands"] as const;
@@ -64,10 +112,12 @@ const randomFrom = (seed: number) => {
   };
 };
 
-const pick = <T,>(list: readonly [T, ...T[]], index: number): T => list[index % list.length] ?? list[0];
+const pick = <T,>(list: readonly [T, ...T[]], index: number): T =>
+  list[index % list.length] ?? list[0];
 
 /** The palette a seed picks. */
-export const paletteFor = (seed: string): Palette => pick<Palette>(palettes, seedHash(seed));
+export const paletteFor = (seed: string): Palette =>
+  pick<Palette>(palettes, seedHash(seed));
 
 /** The seed's accent (for meters and text on black) and its light and deep tones. */
 export const artworkColors = (seed: string) => {
@@ -93,16 +143,36 @@ const Grain = ({ id, seed }: Omit<DrawingProps, "p">) => {
   const specks: ReactNode[] = [];
   for (let i = 0; i < 70; i += 1) {
     const light = i % 2 === 0;
-    specks.push(<rect key={i} x={round(random() * 20)} y={round(random() * 20)} width={0.7} height={0.7} fill={light ? "#fff" : "#000"} opacity={light ? 0.5 : 0.6} />);
+    specks.push(
+      <rect
+        key={i}
+        x={round(random() * 20)}
+        y={round(random() * 20)}
+        width={0.7}
+        height={0.7}
+        fill={light ? "#fff" : "#000"}
+        opacity={light ? 0.5 : 0.6}
+      />,
+    );
   }
   return (
     <>
       <defs>
-        <pattern id={`${id}-grain`} width={20} height={20} patternUnits="userSpaceOnUse">
+        <pattern
+          id={`${id}-grain`}
+          width={20}
+          height={20}
+          patternUnits="userSpaceOnUse"
+        >
           {specks}
         </pattern>
       </defs>
-      <rect width={100} height={100} fill={`url(#${id}-grain)`} opacity={0.14} />
+      <rect
+        width={100}
+        height={100}
+        fill={`url(#${id}-grain)`}
+        opacity={0.14}
+      />
     </>
   );
 };
@@ -149,11 +219,23 @@ const Arcs = ({ id, p, seed }: DrawingProps) => {
         const cy = y + (turn >= 2 ? 50 : 0);
         return (
           <g key={i}>
-            <rect x={x} y={y} width={50} height={50} fill={`url(#${id}-t${back})`} />
+            <rect
+              x={x}
+              y={y}
+              width={50}
+              height={50}
+              fill={`url(#${id}-t${back})`}
+            />
             <clipPath id={`${id}-c${i}`}>
               <rect x={x} y={y} width={50} height={50} />
             </clipPath>
-            <circle cx={cx} cy={cy} r={50} fill={`url(#${id}-t${front})`} clipPath={`url(#${id}-c${i})`} />
+            <circle
+              cx={cx}
+              cy={cy}
+              r={50}
+              fill={`url(#${id}-t${front})`}
+              clipPath={`url(#${id}-c${i})`}
+            />
           </g>
         );
       })}
@@ -179,9 +261,22 @@ const Horizon = ({ id, p, seed }: DrawingProps) => {
         </clipPath>
       </defs>
       <rect width={100} height={100} fill={`url(#${id}-sky)`} />
-      <circle cx={cx} cy={horizon} r={r} fill={`url(#${id}-sun)`} clipPath={`url(#${id}-above)`} />
+      <circle
+        cx={cx}
+        cy={horizon}
+        r={r}
+        fill={`url(#${id}-sun)`}
+        clipPath={`url(#${id}-above)`}
+      />
       {bands.map((color, i) => (
-        <rect key={i} y={round(horizon + band * i)} width={100} height={round(band + 0.5)} fill={color} opacity={1 - i * 0.18} />
+        <rect
+          key={i}
+          y={round(horizon + band * i)}
+          width={100}
+          height={round(band + 0.5)}
+          fill={color}
+          opacity={1 - i * 0.18}
+        />
       ))}
     </>
   );
@@ -218,7 +313,11 @@ const Rings = ({ id, p, seed }: DrawingProps) => {
 const Bands = ({ id, p, seed }: DrawingProps) => {
   const random = randomFrom(seed);
   const tones = [p.deep, p.mid, p.light, p.mid, p.deep] as const;
-  const disc = { x: round(28 + random() * 44), y: round(28 + random() * 44), r: round(9 + random() * 4) };
+  const disc = {
+    x: round(28 + random() * 44),
+    y: round(28 + random() * 44),
+    r: round(9 + random() * 4),
+  };
   return (
     <>
       <defs>
@@ -226,7 +325,14 @@ const Bands = ({ id, p, seed }: DrawingProps) => {
       </defs>
       <g transform="rotate(-35 50 50)">
         {tones.map((tone, i) => (
-          <rect key={i} x={-40} y={-40 + i * 36} width={180} height={37} fill={tone} />
+          <rect
+            key={i}
+            x={-40}
+            y={-40 + i * 36}
+            width={180}
+            height={37}
+            fill={tone}
+          />
         ))}
       </g>
       <circle cx={disc.x} cy={disc.y} r={disc.r} fill={`url(#${id}-disc)`} />
@@ -234,7 +340,12 @@ const Bands = ({ id, p, seed }: DrawingProps) => {
   );
 };
 
-const drawings = { arcs: Arcs, horizon: Horizon, rings: Rings, bands: Bands } as const satisfies Record<Composition, (props: DrawingProps) => ReactNode>;
+const drawings = {
+  arcs: Arcs,
+  horizon: Horizon,
+  rings: Rings,
+  bands: Bands,
+} as const satisfies Record<Composition, (props: DrawingProps) => ReactNode>;
 
 /**
  * Album art for the now-playing preset: an abstract cover generated from a seed (a palette and a
@@ -242,19 +353,45 @@ const drawings = { arcs: Arcs, horizon: Horizon, rings: Rings, bands: Bands } as
  * keyline), or your own
  * image over it. Never ships real cover art. Its corners are continuous, as the reference phone draws album art.
  */
-export const Artwork = ({ seed, src, size = 22, radius = Math.round(size * 0.24) }: ArtworkProps) => {
+export const Artwork = ({
+  seed,
+  src,
+  size = 22,
+  radius = Math.round(size * 0.24),
+}: ArtworkProps) => {
   const id = `icn${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const hash = seedHash(seed);
   const palette = paletteFor(seed);
   const composition = pick(compositions, hash >>> 8);
   const Drawing = drawings[composition];
-  const outline = continuousRectPath(0, 0, size, size, radius, islandMetrics.corner.smoothing);
+  const outline = continuousRectPath(
+    0,
+    0,
+    size,
+    size,
+    radius,
+    islandMetrics.corner.smoothing,
+  );
   return (
     <span
       aria-hidden
-      style={{ display: "block", position: "relative", width: size, height: size, flex: "none", clipPath: continuousCorner(size, size, radius), background: palette.deep }}
+      style={{
+        display: "block",
+        position: "relative",
+        width: size,
+        height: size,
+        flex: "none",
+        clipPath: continuousCorner(size, size, radius),
+        background: palette.deep,
+      }}
     >
-      <svg width={size} height={size} viewBox="0 0 100 100" preserveAspectRatio="none" style={{ position: "absolute", inset: 0, display: "block" }}>
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        style={{ position: "absolute", inset: 0, display: "block" }}
+      >
         <defs>
           <radialGradient id={`${id}-light`} cx={0.2} cy={0.1} r={0.9}>
             <stop offset={0} stopColor="#fff" stopOpacity={0.12} />
@@ -271,10 +408,28 @@ export const Artwork = ({ seed, src, size = 22, radius = Math.round(size * 0.24)
         {/* Grain disappears below about 30 pt, so small covers skip it. */}
         {size >= 30 ? <Grain id={id} seed={hash} /> : null}
       </svg>
-      {src ? <span style={{ position: "absolute", inset: 0, background: `center / cover no-repeat url(${JSON.stringify(src)})` }} /> : null}
+      {src ? (
+        <span
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: `center / cover no-repeat url(${JSON.stringify(src)})`,
+          }}
+        />
+      ) : null}
       {/* The hairline keyline follows the corner: a 1 pt stroke on the outline, half of it clipped away. */}
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ position: "absolute", inset: 0, display: "block" }}>
-        <path d={outline} fill="none" stroke="rgba(255, 255, 255, 0.14)" strokeWidth={1} />
+      <svg
+        width={size}
+        height={size}
+        viewBox={`0 0 ${size} ${size}`}
+        style={{ position: "absolute", inset: 0, display: "block" }}
+      >
+        <path
+          d={outline}
+          fill="none"
+          stroke="rgba(255, 255, 255, 0.14)"
+          strokeWidth={1}
+        />
       </svg>
     </span>
   );

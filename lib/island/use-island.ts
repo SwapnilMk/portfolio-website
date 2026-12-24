@@ -11,7 +11,10 @@ import type { IslandApi } from "./types";
  */
 export const useIsland = (): IslandApi => {
   const context = useIslandContext();
-  if (!context) throw new Error("islandcn: useIsland() must be called inside <IslandProvider>.");
+  if (!context)
+    throw new Error(
+      "islandcn: useIsland() must be called inside <IslandProvider>.",
+    );
   const { store } = context;
   // Subscribing keeps `activities` and `presentation` fresh for callers that render them.
   useSyncExternalStore(store.subscribe, store.getSnapshot, store.getSnapshot);
@@ -25,7 +28,10 @@ export const useIsland = (): IslandApi => {
  */
 export const useIslandActions = (): IslandApi => {
   const context = useIslandContext();
-  if (!context) throw new Error("islandcn: useIslandActions() must be called inside <IslandProvider>.");
+  if (!context)
+    throw new Error(
+      "islandcn: useIslandActions() must be called inside <IslandProvider>.",
+    );
   return context.store.api;
 };
 

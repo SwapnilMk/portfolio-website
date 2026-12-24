@@ -1,6 +1,12 @@
 "use client";
 
-import { type CSSProperties, type ReactNode, useLayoutEffect, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  type ReactNode,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 
 import type { IslandMetrics } from "./metrics";
 import type { IslandPresentation } from "./types";
@@ -24,7 +30,10 @@ export type SlotName =
   | "expandedTrailing"
   | "expandedBottom";
 
-export type RegisterSlot = (slot: SlotName, element: HTMLElement | null) => void;
+export type RegisterSlot = (
+  slot: SlotName,
+  element: HTMLElement | null,
+) => void;
 
 interface IslandLayerProps {
   /** What this layer shows. */
@@ -55,22 +64,53 @@ const slotBase: CSSProperties = {
  */
 const fitText = (children: ReactNode, maxWidth: number) =>
   typeof children === "string" || typeof children === "number" ? (
-    <span style={{ display: "block", maxWidth, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{children}</span>
+    <span
+      style={{
+        display: "block",
+        maxWidth,
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap",
+      }}
+    >
+      {children}
+    </span>
   ) : (
     children
   );
 
-const Slot = ({ name, register, style, children }: { name: SlotName; register: RegisterSlot; style: CSSProperties; children?: ReactNode }) => (
-  <div data-slot={name} ref={(element) => register(name, element)} style={style}>
+const Slot = ({
+  name,
+  register,
+  style,
+  children,
+}: {
+  name: SlotName;
+  register: RegisterSlot;
+  style: CSSProperties;
+  children?: ReactNode;
+}) => (
+  <div
+    data-slot={name}
+    ref={(element) => register(name, element)}
+    style={style}
+  >
     {children}
   </div>
 );
 
-export const IslandLayer = ({ presentation, register, metrics, expandedWidth, leaving }: IslandLayerProps) => {
+export const IslandLayer = ({
+  presentation,
+  register,
+  metrics,
+  expandedWidth,
+  leaving,
+}: IslandLayerProps) => {
   const rootStyle: CSSProperties = {
     position: "absolute",
     inset: 0,
-    pointerEvents: presentation.kind === "expanded" && !leaving ? "auto" : "none",
+    pointerEvents:
+      presentation.kind === "expanded" && !leaving ? "auto" : "none",
   };
   const root = (children: ReactNode) => (
     <div
@@ -90,7 +130,12 @@ export const IslandLayer = ({ presentation, register, metrics, expandedWidth, le
     case "compact": {
       const max = metrics.compact.maxSlotWidth;
       // Clipped across only, so rings and glows can still spill a little above and below.
-      const style: CSSProperties = { ...slotBase, height: metrics.compact.height, maxWidth: max, overflowX: "clip" };
+      const style: CSSProperties = {
+        ...slotBase,
+        height: metrics.compact.height,
+        maxWidth: max,
+        overflowX: "clip",
+      };
       return root(
         <>
           <Slot name="leading" register={register} style={style}>
@@ -103,7 +148,10 @@ export const IslandLayer = ({ presentation, register, metrics, expandedWidth, le
       );
     }
     case "minimal": {
-      const box: CSSProperties = { ...slotBase, height: metrics.minimal.height };
+      const box: CSSProperties = {
+        ...slotBase,
+        height: metrics.minimal.height,
+      };
       const split = presentation.split;
       // Both layouts render; the frame loop shows the split when it fits and `minimal` otherwise.
       return root(
@@ -121,13 +169,21 @@ export const IslandLayer = ({ presentation, register, metrics, expandedWidth, le
               <Slot name="splitAttachedLeading" register={register} style={box}>
                 {split.attached.leading}
               </Slot>
-              <Slot name="splitAttachedTrailing" register={register} style={box}>
+              <Slot
+                name="splitAttachedTrailing"
+                register={register}
+                style={box}
+              >
                 {split.attached.trailing}
               </Slot>
               <Slot name="splitDetachedLeading" register={register} style={box}>
                 {split.detached.leading}
               </Slot>
-              <Slot name="splitDetachedTrailing" register={register} style={box}>
+              <Slot
+                name="splitDetachedTrailing"
+                register={register}
+                style={box}
+              >
                 {split.detached.trailing}
               </Slot>
             </>
@@ -138,8 +194,17 @@ export const IslandLayer = ({ presentation, register, metrics, expandedWidth, le
     case "expanded":
       // The content clip sits inside the layer's blur, so the blur softens the clip's cut too.
       return root(
-        <Slot name="expandedClip" register={register} style={{ position: "absolute", inset: 0 }}>
-          <ExpandedGrid presentation={presentation} register={register} metrics={metrics} expandedWidth={expandedWidth} />
+        <Slot
+          name="expandedClip"
+          register={register}
+          style={{ position: "absolute", inset: 0 }}
+        >
+          <ExpandedGrid
+            presentation={presentation}
+            register={register}
+            metrics={metrics}
+            expandedWidth={expandedWidth}
+          />
         </Slot>,
       );
     default: {
@@ -179,11 +244,14 @@ const ExpandedGrid = ({
   expandedWidth: number;
 }) => {
   const e = metrics.expanded;
-  const hasBottom = presentation.bottom !== undefined && presentation.bottom !== null;
+  const hasBottom =
+    presentation.bottom !== undefined && presentation.bottom !== null;
   // ActivityKit puts the center region below the sensor: its top is the sensor's bottom edge.
   const sensorBottom = metrics.top + metrics.idle.height;
-  const centerTop = Math.max(0, sensorBottom - (e.top + e.padding.top)) + e.centerTop;
-  const centerShift = ((e.padding.trailing ?? e.padding.side) - e.padding.side) / 2;
+  const centerTop =
+    Math.max(0, sensorBottom - (e.top + e.padding.top)) + e.centerTop;
+  const centerShift =
+    ((e.padding.trailing ?? e.padding.side) - e.padding.side) / 2;
   // Each region moves on its own while the shape morphs (content follows the container).
   // No will-change here: a layer per region would snap to device pixels on top of the slot's
   // own snap and land the content a third of a point high.
@@ -216,7 +284,10 @@ const ExpandedGrid = ({
       const side = Math.max(l, t);
       // Equal sides keep the center on the island's centre line. When that would squeeze the
       // center below its own width, each side keeps its own width and the center takes the rest.
-      const next = c + 2 * side <= room ? `${side}px minmax(0, 1fr) ${side}px` : `${l}px minmax(0, 1fr) ${t}px`;
+      const next =
+        c + 2 * side <= room
+          ? `${side}px minmax(0, 1fr) ${side}px`
+          : `${l}px minmax(0, 1fr) ${t}px`;
       setColumns((previous) => (previous === next ? previous : next));
     };
     measure();
@@ -226,7 +297,13 @@ const ExpandedGrid = ({
     });
     if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(measure);
-    for (const element of [inner.current, leading.current, center.current, trailing.current]) if (element) observer.observe(element);
+    for (const element of [
+      inner.current,
+      leading.current,
+      center.current,
+      trailing.current,
+    ])
+      if (element) observer.observe(element);
     return () => {
       live = false;
       observer.disconnect();
@@ -253,14 +330,20 @@ const ExpandedGrid = ({
         }}
         style={{
           display: "grid",
-          gridTemplateColumns: columns ?? "max-content minmax(0, 1fr) max-content",
-          gridTemplateAreas: hasBottom ? '"leading center trailing" "bottom bottom bottom"' : '"leading center trailing"',
+          gridTemplateColumns:
+            columns ?? "max-content minmax(0, 1fr) max-content",
+          gridTemplateAreas: hasBottom
+            ? '"leading center trailing" "bottom bottom bottom"'
+            : '"leading center trailing"',
           columnGap: gap,
           rowGap: hasBottom ? e.rowGap : 0,
           alignItems: "start",
         }}
       >
-        <div ref={(element) => register("expandedLeading", element)} style={{ ...region, gridArea: "leading" }}>
+        <div
+          ref={(element) => register("expandedLeading", element)}
+          style={{ ...region, gridArea: "leading" }}
+        >
           <div ref={leading} style={intrinsic}>
             {presentation.leading}
           </div>
@@ -286,7 +369,10 @@ const ExpandedGrid = ({
             {presentation.center}
           </div>
         </div>
-        <div ref={(element) => register("expandedTrailing", element)} style={{ ...region, gridArea: "trailing", justifySelf: "end" }}>
+        <div
+          ref={(element) => register("expandedTrailing", element)}
+          style={{ ...region, gridArea: "trailing", justifySelf: "end" }}
+        >
           <div ref={trailing} style={intrinsic}>
             {presentation.trailing}
           </div>
@@ -294,7 +380,12 @@ const ExpandedGrid = ({
         {hasBottom ? (
           <div
             ref={(element) => register("expandedBottom", element)}
-            style={{ ...region, gridArea: "bottom", paddingInline: e.bottomInset, contain: "inline-size" }}
+            style={{
+              ...region,
+              gridArea: "bottom",
+              paddingInline: e.bottomInset,
+              contain: "inline-size",
+            }}
           >
             {presentation.bottom}
           </div>

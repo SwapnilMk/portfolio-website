@@ -64,13 +64,18 @@ export const createDevtools = (options: {
 
   const load = (name: string, paused: boolean) => {
     const sequence = sequences[name];
-    if (!sequence) throw new Error(`islandcn: no sequence named "${name}". Known: ${Object.keys(sequences).join(", ")}`);
+    if (!sequence)
+      throw new Error(
+        `islandcn: no sequence named "${name}". Known: ${Object.keys(sequences).join(", ")}`,
+      );
     for (const cancel of loaded?.cancels ?? []) cancel();
     clock.pause();
     clock.setTime(0);
     flush(() => store.reset());
     flush(() => store.instantly(() => sequence.setup?.(api)));
-    const cancels = sequence.events.map((event) => clock.at(event.at, () => event.run(api)));
+    const cancels = sequence.events.map((event) =>
+      clock.at(event.at, () => event.run(api)),
+    );
     loaded = { name, cancels };
     recorder.clear();
     if (!paused) clock.resume();

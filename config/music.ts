@@ -126,4 +126,53 @@ export const musicTracks: MusicTrack[] = [
       "https://open.spotify.com/search/Space%20Song%20Beach%20House",
     accent: "#8b5cf6",
   },
+  {
+    id: "starboy",
+    title: "Starboy",
+    artist: "The Weeknd feat. Daft Punk",
+    src: "/music/starboy.mp3",
+    coverUrl: "/music/covers/starboy.jpg",
+    spotifySearchUrl:
+      "https://open.spotify.com/search/Starboy%20The%20Weeknd%20Daft%20Punk",
+    accent: "#e11d48",
+  },
+  {
+    id: "blinding-lights",
+    title: "Blinding Lights",
+    artist: "The Weeknd",
+    src: "/music/blinding-lights.mp3",
+    coverUrl: "/music/covers/blinding-lights.jpg",
+    spotifySearchUrl:
+      "https://open.spotify.com/search/Blinding%20Lights%20The%20Weeknd",
+    accent: "#ef4444",
+  },
+  {
+    id: "sweater-weather",
+    title: "Sweater Weather",
+    artist: "The Neighbourhood",
+    src: "/music/sweater-weather.mp3",
+    coverUrl: "/music/covers/sweater-weather.jpg",
+    spotifySearchUrl:
+      "https://open.spotify.com/search/Sweater%20Weather%20The%20Neighbourhood",
+    accent: "#64748b",
+  },
+  {
+    id: "505",
+    title: "505",
+    artist: "Arctic Monkeys",
+    src: "/music/505.mp3",
+    coverUrl: "/music/covers/505.jpg",
+    spotifySearchUrl: "https://open.spotify.com/search/505%20Arctic%20Monkeys",
+    accent: "#71717a",
+  },
+  {
+    id: "instant-crush",
+    title: "Instant Crush",
+    artist: "Daft Punk feat. Julian Casablancas",
+    src: "/music/instant-crush.mp3",
+    coverUrl: "/music/covers/instant-crush.jpg",
+    spotifySearchUrl:
+      "https://open.spotify.com/search/Instant%20Crush%20Daft%20Punk",
+    accent: "#3b82f6",
+  },
 ];

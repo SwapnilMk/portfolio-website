@@ -2,7 +2,14 @@ import type { CSSProperties, ReactNode } from "react";
 
 import { islandMetrics } from "@/lib/island";
 
-import { islandBaseline, islandFont, islandLine, islandRow, islandSafe, islandSize } from "./theme";
+import {
+  islandBaseline,
+  islandFont,
+  islandLine,
+  islandRow,
+  islandSafe,
+  islandSize,
+} from "./theme";
 
 interface ExpandedBottomProps {
   children: ReactNode;
@@ -26,7 +33,8 @@ const expanded = islandMetrics.expanded;
 /** The island's bottom corner centres, measured from the expanded content box's bottom corners. */
 const corner = {
   leading: expanded.radius - expanded.padding.side,
-  trailing: expanded.radius - (expanded.padding.trailing ?? expanded.padding.side),
+  trailing:
+    expanded.radius - (expanded.padding.trailing ?? expanded.padding.side),
   y: expanded.radius - expanded.padding.bottom,
 };
 /** The content clip's corner arc, less 1 pt so sub-pixel layout never touches it (as `islandSafe`). */
@@ -56,7 +64,16 @@ export const cornerClearance = (size: number): number => {
   if (a * a + b * b <= reach * reach) return 0;
   // Smallest t with (a - t)^2 + (b - t)^2 <= reach^2: move the centre along the diagonal.
   const sum = a + b;
-  return Math.ceil(((sum - Math.sqrt(Math.max(0, sum * sum - 2 * (a * a + b * b - reach * reach)))) / 2) * 10) / 10;
+  return (
+    Math.ceil(
+      ((sum -
+        Math.sqrt(
+          Math.max(0, sum * sum - 2 * (a * a + b * b - reach * reach)),
+        )) /
+        2) *
+        10,
+    ) / 10
+  );
 };
 
 /**
@@ -69,15 +86,28 @@ export const cornerSideClearance = (size: number): number => {
   const a = corner.trailing - size / 2;
   const b = Math.max(0, corner.y - size / 2);
   const reach = clipReach - size / 2;
-  return Math.max(0, Math.ceil((a - Math.sqrt(Math.max(0, reach * reach - b * b))) * 10) / 10);
+  return Math.max(
+    0,
+    Math.ceil((a - Math.sqrt(Math.max(0, reach * reach - b * b))) * 10) / 10,
+  );
 };
 
 const reachPadding = {
   none: {},
-  inset: { paddingLeft: bottomInset.leading, paddingRight: bottomInset.trailing },
+  inset: {
+    paddingLeft: bottomInset.leading,
+    paddingRight: bottomInset.trailing,
+  },
   lift: { paddingBottom: islandSafe.lift, paddingRight: islandSafe.mirror },
-  action: { paddingLeft: islandSafe.action.leading, paddingRight: islandSafe.action.trailing, paddingBottom: islandSafe.action.bottom },
-} as const satisfies Record<NonNullable<ExpandedBottomProps["reach"]>, CSSProperties>;
+  action: {
+    paddingLeft: islandSafe.action.leading,
+    paddingRight: islandSafe.action.trailing,
+    paddingBottom: islandSafe.action.bottom,
+  },
+} as const satisfies Record<
+  NonNullable<ExpandedBottomProps["reach"]>,
+  CSSProperties
+>;
 
 /**
  * The root of an expanded view's `bottom` region. The region spans the island's full width, but
@@ -88,8 +118,23 @@ const reachPadding = {
  * width, so on a narrow phone a row of a meter and two buttons would run past the island's edge
  * and push the last button out of the clip. Rows get exactly the island's width instead.
  */
-export const ExpandedBottom = ({ children, reach = "none", gap = 8, style }: ExpandedBottomProps) => (
-  <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap, minWidth: 0, contain: "inline-size", ...reachPadding[reach], ...style }}>
+export const ExpandedBottom = ({
+  children,
+  reach = "none",
+  gap = 8,
+  style,
+}: ExpandedBottomProps) => (
+  <div
+    style={{
+      display: "grid",
+      gridTemplateColumns: "minmax(0, 1fr)",
+      gap,
+      minWidth: 0,
+      contain: "inline-size",
+      ...reachPadding[reach],
+      ...style,
+    }}
+  >
     {children}
   </div>
 );
@@ -149,15 +194,24 @@ const captionGap = captionTop - (valueTop + islandSize.expandedValue);
  * as tall as a tile centred on the title stack beside it.
  */
 const aloneCaptionInset = (() => {
-  const row = Math.max(islandRow.titleStack, islandRow.stackLine + islandSize.expandedTile / 2);
+  const row = Math.max(
+    islandRow.titleStack,
+    islandRow.stackLine + islandSize.expandedTile / 2,
+  );
   const height = expanded.padding.top + row + expanded.padding.bottom;
   const cornerY = height - expanded.radius - expanded.padding.top;
   const dy = captionTop + islandLine.caption - cornerY;
-  return Math.max(0, Math.ceil((corner.trailing - Math.sqrt(Math.max(0, clipReach ** 2 - dy ** 2))) * 10) / 10);
+  return Math.max(
+    0,
+    Math.ceil(
+      (corner.trailing - Math.sqrt(Math.max(0, clipReach ** 2 - dy ** 2))) * 10,
+    ) / 10,
+  );
 })();
 
 /** The top margin that puts a frame of `height` centred on `line`, never above the content top. */
-const rowOffset = (line: number, height: number) => Math.max(0, Math.round((line - height / 2) * 100) / 100);
+const rowOffset = (line: number, height: number) =>
+  Math.max(0, Math.round((line - height / 2) * 100) / 100);
 
 /**
  * The trailing region's big value with a caption under it. The value's baseline sits on the title's
@@ -165,7 +219,12 @@ const rowOffset = (line: number, height: number) => Math.max(0, Math.round((line
  * otherwise need its own row under the bar shares the top row, as live status activities pack it. With no
  * caption the value centres on `line`, level with the tile and the title stack beside it.
  */
-export const ValueStack = ({ value, caption, alone = false, line }: ValueStackProps) =>
+export const ValueStack = ({
+  value,
+  caption,
+  alone = false,
+  line,
+}: ValueStackProps) =>
   caption === undefined ? (
     <ExpandedSide height={islandSize.expandedValue} line={line} align="end">
       {value}
@@ -182,7 +241,15 @@ export const ValueStack = ({ value, caption, alone = false, line }: ValueStackPr
       }}
     >
       {value}
-      <span style={{ display: "block", minWidth: 0, paddingRight: alone ? aloneCaptionInset : 0 }}>{caption}</span>
+      <span
+        style={{
+          display: "block",
+          minWidth: 0,
+          paddingRight: alone ? aloneCaptionInset : 0,
+        }}
+      >
+        {caption}
+      </span>
     </div>
   );
 
@@ -198,14 +265,22 @@ interface CaptionButtonProps {
 }
 
 /** How far the touch area reaches past the 16 pt caption line on each side, so it is 44 pt tall. */
-const captionHit = { y: (islandSize.button - islandLine.caption) / 2, x: 12 } as const;
+const captionHit = {
+  y: (islandSize.button - islandLine.caption) / 2,
+  x: 12,
+} as const;
 
 /**
  * A one-word action on a caption line, such as Cancel under a percentage in `ValueStack`. It reads
  * as a caption in the accent and needs no row of its own; its touch area reaches 14 pt above and
  * below the line (44 pt in all) and 12 pt to each side, past what it draws.
  */
-export const CaptionButton = ({ children, label, color, onPress }: CaptionButtonProps) => (
+export const CaptionButton = ({
+  children,
+  label,
+  color,
+  onPress,
+}: CaptionButtonProps) => (
   <button
     type="button"
     aria-label={label}
@@ -228,7 +303,13 @@ export const CaptionButton = ({ children, label, color, onPress }: CaptionButton
       WebkitTapHighlightColor: "transparent",
     }}
   >
-    <span aria-hidden style={{ position: "absolute", inset: `${-captionHit.y}px ${-captionHit.x}px` }} />
+    <span
+      aria-hidden
+      style={{
+        position: "absolute",
+        inset: `${-captionHit.y}px ${-captionHit.x}px`,
+      }}
+    />
     {children}
   </button>
 );
@@ -237,8 +318,21 @@ export const CaptionButton = ({ children, label, color, onPress }: CaptionButton
  * A fixed-height frame for the expanded view's leading or trailing region, centred on a row line
  * (`line`), so side content sits level with the title beside it and with the other side.
  */
-export const ExpandedSide = ({ children, height = islandSize.expandedTile, line, align = "start" }: ExpandedSideProps) => (
-  <div style={{ display: "flex", alignItems: "center", justifyContent: align === "end" ? "flex-end" : "flex-start", height, marginTop: line === undefined ? 0 : rowOffset(line, height) }}>
+export const ExpandedSide = ({
+  children,
+  height = islandSize.expandedTile,
+  line,
+  align = "start",
+}: ExpandedSideProps) => (
+  <div
+    style={{
+      display: "flex",
+      alignItems: "center",
+      justifyContent: align === "end" ? "flex-end" : "flex-start",
+      height,
+      marginTop: line === undefined ? 0 : rowOffset(line, height),
+    }}
+  >
     {children}
   </div>
 );
@@ -247,7 +341,13 @@ export const ExpandedSide = ({ children, height = islandSize.expandedTile, line,
  * A glyph and a short label for the leading or trailing region of the expanded view, which sit
  * beside the sensor. The label ends in an ellipsis before it can slide under the sensor.
  */
-export const SensorSide = ({ glyph, children, color, align = "start", inset = false }: {
+export const SensorSide = ({
+  glyph,
+  children,
+  color,
+  align = "start",
+  inset = false,
+}: {
   /** A 22 pt glyph before the label. Defaults to none. */
   glyph?: ReactNode;
   /** The label, usually `CompactText`. */
@@ -265,7 +365,11 @@ export const SensorSide = ({ glyph, children, color, align = "start", inset = fa
       alignItems: "center",
       justifyContent: align === "end" ? "flex-end" : "flex-start",
       gap: 7,
-      maxWidth: islandSafe.besideSensor - (inset ? islandSafe.action[align === "end" ? "trailing" : "leading"] : 0),
+      maxWidth:
+        islandSafe.besideSensor -
+        (inset
+          ? islandSafe.action[align === "end" ? "trailing" : "leading"]
+          : 0),
       minWidth: 0,
       marginLeft: inset && align === "start" ? islandSafe.action.leading : 0,
       marginRight: inset && align === "end" ? islandSafe.action.trailing : 0,
@@ -274,7 +378,9 @@ export const SensorSide = ({ glyph, children, color, align = "start", inset = fa
     }}
   >
     {glyph}
-    {children === undefined ? null : <span style={{ minWidth: 0, overflow: "hidden" }}>{children}</span>}
+    {children === undefined ? null : (
+      <span style={{ minWidth: 0, overflow: "hidden" }}>{children}</span>
+    )}
   </span>
 );
 
@@ -288,7 +394,11 @@ export const sensorRowHeight = 26;
  * with the label instead of hanging below it. The trailing side keeps clear of the top corner's arc
  * by moving in, never down.
  */
-export const SensorRow = ({ children, glyph, align = "start" }: {
+export const SensorRow = ({
+  children,
+  glyph,
+  align = "start",
+}: {
   /** The label, a control or a time. */
   children: ReactNode;
   /** A glyph before the label, about 18 pt. Defaults to none. */
@@ -320,6 +430,13 @@ export const SensorRow = ({ children, glyph, align = "start" }: {
  * instead of lifting every row to clear them.
  */
 export const BottomBar = ({ children }: { children: ReactNode }) => (
-  <div style={{ paddingLeft: bottomInset.leading, paddingRight: bottomInset.trailing, paddingTop: 4 }}>{children}</div>
+  <div
+    style={{
+      paddingLeft: bottomInset.leading,
+      paddingRight: bottomInset.trailing,
+      paddingTop: 4,
+    }}
+  >
+    {children}
+  </div>
 );
-

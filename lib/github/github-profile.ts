@@ -145,8 +145,11 @@ async function fetchLiveAchievements(
       if (!slug || seen.has(slug)) continue;
 
       const block = match[2];
-      const imgMatch = block.match(/<img[^>]+src="([^"]+)"[^>]*alt="Achievement:\s*([^"]+)"/i)
-        ?? block.match(/<img[^>]+alt="Achievement:\s*([^"]+)"[^>]*src="([^"]+)"/i);
+      const imgMatch =
+        block.match(
+          /<img[^>]+src="([^"]+)"[^>]*alt="Achievement:\s*([^"]+)"/i,
+        ) ??
+        block.match(/<img[^>]+alt="Achievement:\s*([^"]+)"[^>]*src="([^"]+)"/i);
 
       if (!imgMatch) continue;
       const isSrcFirst = block.indexOf("src=") < block.indexOf("alt=");
@@ -215,7 +218,10 @@ async function fetchRecentPublicEvents(
           type: "commit",
           relativeTime,
         });
-      } else if (ev.type === "PullRequestEvent" && ev.payload?.pull_request?.title) {
+      } else if (
+        ev.type === "PullRequestEvent" &&
+        ev.payload?.pull_request?.title
+      ) {
         items.push({
           id: ev.id,
           repo: repoShort,
@@ -233,7 +239,10 @@ async function fetchRecentPublicEvents(
           type: "release",
           relativeTime,
         });
-      } else if (ev.type === "CreateEvent" && ev.payload?.ref_type === "repository") {
+      } else if (
+        ev.type === "CreateEvent" &&
+        ev.payload?.ref_type === "repository"
+      ) {
         items.push({
           id: ev.id,
           repo: repoShort,
@@ -331,8 +340,10 @@ export async function fetchGithubProfileInsights(
 
   // Pinned repos first; fill up to 4 from top non-fork repos if needed.
   const pinnedNodes = (user?.pinnedItems?.nodes ?? []).filter(
-    (n): n is Required<Pick<GithubRepoItem, "name" | "url">> & Partial<GithubRepoItem> =>
-      Boolean(n.name && n.url),
+    (
+      n,
+    ): n is Required<Pick<GithubRepoItem, "name" | "url">> &
+      Partial<GithubRepoItem> => Boolean(n.name && n.url),
   );
   const pinnedSet = new Set(pinnedNodes.map((n) => n.name));
   const pinnedOrTopRepos: GithubRepoItem[] = [

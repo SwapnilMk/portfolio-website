@@ -22,7 +22,7 @@ import { LinearProgress } from "@/components/islandcn/linear-progress";
 import { islandInk, islandRow } from "@/components/islandcn/theme";
 import { useActivity, useLatest } from "@/components/islandcn/use-activity";
 import { musicTracks, type MusicTrack } from "@/config/music";
-import { Island, IslandProvider } from "@/lib/island";
+import { Island, IslandProvider, useIslandActions } from "@/lib/island";
 import { usePathname } from "next/navigation";
 import {
   createContext,
@@ -45,13 +45,17 @@ interface MusicContextValue {
   tracks: MusicTrack[];
   loading: boolean;
   track: MusicTrack | undefined;
+  trackIndex: number;
   isPlaying: boolean;
+  isMuted: boolean;
   hasStarted: boolean;
   elapsedSeconds: number;
   durationSeconds: number;
   togglePlay: () => void;
+  toggleMute: () => void;
   handleNext: () => void;
   handlePrev: () => void;
+  playTrackAt: (index: number) => void;
   seekTo: (seconds: number) => void;
   setIsScrolledPast: (val: boolean) => void;
 }
@@ -144,43 +148,76 @@ function MusicDynamicIslandActivity({
   onPrev: () => void;
   hasMultipleTracks: boolean;
 }) {
+  const island = useIslandActions();
   const toggleRef = useLatest(onTogglePlay);
   const nextRef = useLatest(onNext);
   const prevRef = useLatest(onPrev);
 
   const seed = `${track.id}-${track.title}`;
   const accent = track.accent || artworkColors(seed).accent;
-  const compactLabel = isPlaying ? "Listening" : "Paused";
+  const compactStatus = isPlaying ? "listen & read" : "paused";
   const statusLabel = isPlaying ? "listen while you read" : "paused";
 
-  useActivity(
+  const activity = useActivity(
     () => ({
       id: "now-playing",
       priority: 10,
+      onPress: () => {
+        if (island.presentation === "expanded") {
+          island.collapse();
+        } else {
+          island.expand("now-playing");
+        }
+      },
       compact: {
         leading: (
           <span
             style={{
               display: "flex",
               alignItems: "center",
-              gap: 7,
+              gap: 6,
               minWidth: 0,
+              maxWidth: 145,
             }}
           >
             <Artwork seed={seed} src={track.coverUrl} size={22} />
             <CompactText
               style={{
                 fontSize: 12,
-                fontWeight: 500,
+                fontWeight: 600,
                 letterSpacing: "-0.01em",
               }}
             >
-              {compactLabel}
+              {track.title}
             </CompactText>
           </span>
         ),
         trailing: (
-          <LevelMeter bars={4} color={accent} active={isPlaying} height={14} />
+          <span
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 6,
+              minWidth: 0,
+            }}
+          >
+            <CompactText
+              color={islandInk.secondary}
+              style={{
+                fontSize: 11,
+                fontWeight: 500,
+                letterSpacing: "-0.01em",
+              }}
+            >
+              {compactStatus}
+            </CompactText>
+            <LevelMeter
+              bars={4}
+              color={accent}
+              active={isPlaying}
+              height={14}
+            />
+          </span>
         ),
       },
       minimal: <Artwork seed={seed} src={track.coverUrl} size={22} />,
@@ -260,13 +297,36 @@ function MusicDynamicIslandActivity({
       track.coverUrl,
       accent,
       isPlaying,
-      compactLabel,
+      compactStatus,
       statusLabel,
       hasMultipleTracks,
     ],
   );
 
+  const prevTrackIdRef = useRef(track.id);
+  useEffect(() => {
+    if (prevTrackIdRef.current !== track.id) {
+      prevTrackIdRef.current = track.id;
+      if (isPlaying) {
+        activity.alert();
+      }
+    }
+  }, [track.id, isPlaying, activity]);
+
   return null;
+}
+
+function mergeTracks(local: MusicTrack[], remote: MusicTrack[]): MusicTrack[] {
+  const seen = new Set(
+    local.map((t) => t.title.toLowerCase().replace(/[^a-z0-9]+/g, "")),
+  );
+  const extras = remote.filter((t) => {
+    const key = t.title.toLowerCase().replace(/[^a-z0-9]+/g, "");
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  return [...local, ...extras];
 }
 
 export function MusicProvider({ children }: { children: ReactNode }) {
@@ -274,6 +334,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(musicTracks.length === 0);
   const [trackIndex, setTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [durationSeconds, setDurationSeconds] = useState(0);
@@ -284,17 +345,20 @@ export function MusicProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (musicTracks.length > 0) {
-      if (musicTracks.length > 1) {
-        const randomIndex = Math.floor(Math.random() * musicTracks.length);
+      const playableIndices = musicTracks
+        .map((t, idx) => (t.src ? idx : -1))
+        .filter((idx) => idx !== -1);
+      if (playableIndices.length > 0) {
+        const randomIndex =
+          playableIndices[Math.floor(Math.random() * playableIndices.length)];
         queueMicrotask(() => {
           setTrackIndex(randomIndex);
         });
       }
-      return;
     }
 
     let active = true;
-    const cacheKey = "spotify-playlist-cache-v2";
+    const cacheKey = "spotify-playlist-cache-v3";
     try {
       const cached = sessionStorage.getItem(cacheKey);
       if (cached) {
@@ -310,7 +374,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
           const cachedTracks = parsed.tracks;
           queueMicrotask(() => {
             if (active) {
-              setTracks(cachedTracks);
+              setTracks(mergeTracks(musicTracks, cachedTracks));
               setLoading(false);
             }
           });
@@ -328,7 +392,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       .then((data: { tracks?: MusicTrack[] } | null) => {
         if (!active) return;
         if (data?.tracks?.length) {
-          setTracks(data.tracks);
+          setTracks(mergeTracks(musicTracks, data.tracks));
           try {
             sessionStorage.setItem(
               cacheKey,
@@ -406,9 +470,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   const handlePrev = useCallback(() => {
     if (tracks.length === 0) return;
     const prevIdx =
-      tracks.length > 1
-        ? (trackIndex - 1 + tracks.length) % tracks.length
-        : 0;
+      tracks.length > 1 ? (trackIndex - 1 + tracks.length) % tracks.length : 0;
     playIndex(prevIdx);
   }, [playIndex, trackIndex, tracks.length]);
 
@@ -417,6 +479,41 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     audioRef.current.currentTime = Math.max(0, seconds);
     setElapsedSeconds(Math.max(0, Math.floor(seconds)));
   }, []);
+
+  const toggleMute = useCallback(() => {
+    setIsMuted((prev) => {
+      const next = !prev;
+      if (audioRef.current) {
+        audioRef.current.muted = next;
+      }
+      return next;
+    });
+  }, []);
+
+  const playTrackAt = useCallback(
+    (index: number) => {
+      if (index < 0 || index >= tracks.length) return;
+      const nextTrack = tracks[index];
+      setTrackIndex(index);
+      setElapsedSeconds(0);
+      setDurationSeconds(0);
+      if (nextTrack?.src && audioRef.current) {
+        audioRef.current.src = nextTrack.src;
+        audioRef.current.currentTime = 0;
+        audioRef.current.muted = isMuted;
+        audioRef.current
+          .play()
+          .then(() => {
+            setIsPlaying(true);
+            setHasStarted(true);
+          })
+          .catch(() => {
+            setIsPlaying(false);
+          });
+      }
+    },
+    [isMuted, tracks],
+  );
 
   const showFloatingIsland =
     (isPlaying || hasStarted) && (pathname !== "/" || isScrolledPast);
@@ -427,19 +524,24 @@ export function MusicProvider({ children }: { children: ReactNode }) {
         tracks,
         loading,
         track,
+        trackIndex,
         isPlaying,
+        isMuted,
         hasStarted,
         elapsedSeconds,
         durationSeconds,
         togglePlay,
+        toggleMute,
         handleNext,
         handlePrev,
+        playTrackAt,
         seekTo,
         setIsScrolledPast,
       }}
     >
       <audio
         ref={audioRef}
+        muted={isMuted}
         preload="none"
         onLoadedMetadata={() => {
           if (audioRef.current && Number.isFinite(audioRef.current.duration)) {
@@ -462,7 +564,14 @@ export function MusicProvider({ children }: { children: ReactNode }) {
         }}
       />
 
-      <IslandProvider>
+      <IslandProvider
+        metrics={{
+          compact: {
+            maxSlotWidth: 145,
+            maxWidth: 360,
+          },
+        }}
+      >
         {children}
         {showFloatingIsland && track && (
           <>

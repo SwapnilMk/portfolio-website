@@ -248,8 +248,7 @@ function WorkRow({
     project.href ??
     (project.id ? `/project/${project.id}` : project.liveUrl) ??
     "#";
-  const isExternal =
-    href.startsWith("http://") || href.startsWith("https://");
+  const isExternal = href.startsWith("http://") || href.startsWith("https://");
 
   const handleClick = () => {
     onProjectClick?.(project, isExternal ? "external_url" : "case_study", href);

@@ -90,7 +90,7 @@ export async function GitHubSection() {
               Across {profile.publicRepos} repositories
             </span>
           </div>
-          <div className="flex h-2 w-full overflow-hidden rounded-full bg-muted">
+          <div className="bg-muted flex h-2 w-full overflow-hidden rounded-full">
             {profile.topLanguages.map((lang) => (
               <div
                 key={lang.name}
@@ -266,7 +266,7 @@ export async function GitHubSection() {
                     className="size-full object-contain transition-transform duration-200 group-hover:scale-105"
                   />
                   {badge.tier && (
-                    <span className="absolute -right-1 -bottom-0.5 rounded-full bg-amber-600 px-1 font-mono text-[9px] font-bold leading-tight text-white shadow-sm">
+                    <span className="absolute -right-1 -bottom-0.5 rounded-full bg-amber-600 px-1 font-mono text-[9px] leading-tight font-bold text-white shadow-sm">
                       {badge.tier}
                     </span>
                   )}

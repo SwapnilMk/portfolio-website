@@ -13,13 +13,19 @@ import { islandInk, islandSize } from "./theme";
  * glyph made from any Hugeicons icon with `glyphFrom` (in `./glyphs`), which draws at the island's
  * weight.
  */
-export type ForeignIcon = ComponentType<{ size?: number | string; color?: string; weight?: "fill" | "bold"; style?: CSSProperties }>;
+export type ForeignIcon = ComponentType<{
+  size?: number | string;
+  color?: string;
+  weight?: "fill" | "bold";
+  style?: CSSProperties;
+}>;
 
 /** What `Glyph` and `IconTile` draw: an islandcn glyph (from `./glyphs`), or an icon from another set. */
 export type GlyphIcon = IslandGlyph | ForeignIcon;
 
 /** True for islandcn glyphs (from `./glyphs`), which are drawn for the box and need no scaling. */
-export const isIslandGlyph = (icon: GlyphIcon): icon is IslandGlyph => "islandGlyph" in icon && icon.islandGlyph === true;
+export const isIslandGlyph = (icon: GlyphIcon): icon is IslandGlyph =>
+  "islandGlyph" in icon && icon.islandGlyph === true;
 
 interface GlyphProps {
   /** An islandcn glyph such as `TimerGlyph`, or an icon component from another set. */
@@ -40,19 +46,49 @@ interface GlyphProps {
 const foreignInkScale = 1.1;
 
 /** An icon sized for the island, concentric with the pill ends at the default size. */
-export const Glyph = ({ icon, color = islandInk.primary, size = islandSize.compactGlyph, weight = "fill" }: GlyphProps) => {
+export const Glyph = ({
+  icon,
+  color = islandInk.primary,
+  size = islandSize.compactGlyph,
+  weight = "fill",
+}: GlyphProps) => {
   if (isIslandGlyph(icon)) {
     const Drawn = icon;
     return (
-      <span aria-hidden style={{ display: "block", width: size, height: size, flex: "none", color }}>
+      <span
+        aria-hidden
+        style={{
+          display: "block",
+          width: size,
+          height: size,
+          flex: "none",
+          color,
+        }}
+      >
         <Drawn size={size} />
       </span>
     );
   }
   const Foreign = icon;
   return (
-    <span aria-hidden style={{ display: "grid", placeItems: "center", width: size, height: size, flex: "none", color, overflow: "visible" }}>
-      <Foreign size={Math.round(size * foreignInkScale)} weight={weight} color="currentColor" style={{ margin: (-size * (foreignInkScale - 1)) / 2 }} />
+    <span
+      aria-hidden
+      style={{
+        display: "grid",
+        placeItems: "center",
+        width: size,
+        height: size,
+        flex: "none",
+        color,
+        overflow: "visible",
+      }}
+    >
+      <Foreign
+        size={Math.round(size * foreignInkScale)}
+        weight={weight}
+        color="currentColor"
+        style={{ margin: (-size * (foreignInkScale - 1)) / 2 }}
+      />
     </span>
   );
 };
@@ -76,7 +112,10 @@ interface IconTileProps {
 const tileShare = {
   squircle: { island: 0.58, foreign: 0.54 },
   circle: { island: 0.5, foreign: 0.48 },
-} as const satisfies Record<NonNullable<IconTileProps["shape"]>, Record<"island" | "foreign", number>>;
+} as const satisfies Record<
+  NonNullable<IconTileProps["shape"]>,
+  Record<"island" | "foreign", number>
+>;
 
 /**
  * The tile's corner radius as a share of its side: 12 pt on the 52 pt expanded tile, as the reference
@@ -88,7 +127,8 @@ const tileCorner = islandSize.expandedTileRadius / islandSize.expandedTile;
 const channels = (hex: string): readonly [number, number, number] | null => {
   const match = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex);
   if (!match?.[1]) return null;
-  const digits = match[1].length === 3 ? [...match[1]].map((d) => d + d).join("") : match[1];
+  const digits =
+    match[1].length === 3 ? [...match[1]].map((d) => d + d).join("") : match[1];
   const value = Number.parseInt(digits, 16);
   return [(value >> 16) & 255, (value >> 8) & 255, value & 255];
 };
@@ -124,13 +164,25 @@ const inkOn = (hex: string): string => {
  * glyph in white (or dark ink on a light accent) with a faint shadow so it sits on the surface. No rim of light: on the black island a bright top edge reads as a bevel jammed into
  * the corner, and the reference tile has none. Drawn as one SVG, so the edge is as crisp as the path.
  */
-export const IconTile = ({ icon, accent, size = islandSize.expandedTile, shape = "squircle" }: IconTileProps) => {
+export const IconTile = ({
+  icon,
+  accent,
+  size = islandSize.expandedTile,
+  shape = "squircle",
+}: IconTileProps) => {
   const id = `icn-tile${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const share = tileShare[shape];
   const outline =
     shape === "circle"
       ? `M ${size / 2} 0 A ${size / 2} ${size / 2} 0 1 1 ${size / 2} ${size} A ${size / 2} ${size / 2} 0 1 1 ${size / 2} 0 Z`
-      : continuousRectPath(0, 0, size, size, size * tileCorner, islandMetrics.corner.smoothing);
+      : continuousRectPath(
+          0,
+          0,
+          size,
+          size,
+          size * tileCorner,
+          islandMetrics.corner.smoothing,
+        );
   const ink = inkOn(accent);
   const drawn = (() => {
     // Whole points keep the glyph's stems on the pixel grid inside the tile.
@@ -139,11 +191,33 @@ export const IconTile = ({ icon, accent, size = islandSize.expandedTile, shape =
       return <Drawn size={Math.round(size * share.island)} />;
     }
     const Foreign = icon;
-    return <Foreign size={Math.round(size * share.foreign)} weight="fill" color="currentColor" />;
+    return (
+      <Foreign
+        size={Math.round(size * share.foreign)}
+        weight="fill"
+        color="currentColor"
+      />
+    );
   })();
   return (
-    <span aria-hidden style={{ position: "relative", display: "grid", placeItems: "center", width: size, height: size, flex: "none", color: ink }}>
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ position: "absolute", inset: 0, display: "block" }}>
+    <span
+      aria-hidden
+      style={{
+        position: "relative",
+        display: "grid",
+        placeItems: "center",
+        width: size,
+        height: size,
+        flex: "none",
+        color: ink,
+      }}
+    >
+      <svg
+        width={size}
+        height={size}
+        viewBox={`0 0 ${size} ${size}`}
+        style={{ position: "absolute", inset: 0, display: "block" }}
+      >
         <defs>
           <linearGradient id={`${id}-fill`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor={shade(accent, 0.06)} />
@@ -152,7 +226,16 @@ export const IconTile = ({ icon, accent, size = islandSize.expandedTile, shape =
         </defs>
         <path d={outline} fill={`url(#${id}-fill)`} />
       </svg>
-      <span style={{ position: "relative", display: "grid", placeItems: "center", filter: "drop-shadow(0 0.5px 1px rgba(0, 0, 0, 0.22))" }}>{drawn}</span>
+      <span
+        style={{
+          position: "relative",
+          display: "grid",
+          placeItems: "center",
+          filter: "drop-shadow(0 0.5px 1px rgba(0, 0, 0, 0.22))",
+        }}
+      >
+        {drawn}
+      </span>
     </span>
   );
 };

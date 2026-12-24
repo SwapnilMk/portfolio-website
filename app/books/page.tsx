@@ -43,9 +43,9 @@ export default function BooksPage() {
                 href={book.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                className="group focus-visible:outline-ring flex flex-col gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4"
               >
-                <PaperFrame className="aspect-[2/3] w-full overflow-hidden bg-muted/20">
+                <PaperFrame className="bg-muted/20 aspect-[2/3] w-full overflow-hidden">
                   <Image
                     src={book.cover.src}
                     alt={book.cover.alt}
@@ -56,7 +56,7 @@ export default function BooksPage() {
                 </PaperFrame>
 
                 <div className="space-y-0.5">
-                  <h2 className="text-foreground group-hover:text-primary inline-flex items-center gap-1 text-sm font-semibold leading-snug transition-colors">
+                  <h2 className="text-foreground group-hover:text-primary inline-flex items-center gap-1 text-sm leading-snug font-semibold transition-colors">
                     <span>{book.title}</span>
                     <ArrowUpRight className="size-3 shrink-0 opacity-0 transition-opacity group-hover:opacity-80" />
                   </h2>

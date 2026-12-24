@@ -1,10 +1,12 @@
 import { continuousRectPath, islandMetrics } from "@/lib/island";
 
 /** System font first, so each platform gets its own UI font; Inter or Geist elsewhere. */
-export const islandFont = '-apple-system, BlinkMacSystemFont, "Inter", "Geist", system-ui, sans-serif';
+export const islandFont =
+  '-apple-system, BlinkMacSystemFont, "Inter", "Geist", system-ui, sans-serif';
 
 /** For commands and paths in the agent preset. */
-export const islandMono = 'ui-monospace, "Geist Mono", "JetBrains Mono", Menlo, Consolas, monospace';
+export const islandMono =
+  'ui-monospace, "Geist Mono", "JetBrains Mono", Menlo, Consolas, monospace';
 
 /**
  * One accent per activity. These are tuned to read on the black island (high chroma, light
@@ -78,7 +80,12 @@ const expanded = islandMetrics.expanded;
  * top: the same sum as the engine's layout.
  */
 const centerTop =
-  Math.max(0, islandMetrics.top + islandMetrics.idle.height - (expanded.top + expanded.padding.top)) + expanded.centerTop;
+  Math.max(
+    0,
+    islandMetrics.top +
+      islandMetrics.idle.height -
+      (expanded.top + expanded.padding.top),
+  ) + expanded.centerTop;
 
 /**
  * Where each text style's baseline sits below the top of its line box, in pt. Measured in Chrome
@@ -100,7 +107,8 @@ export const islandBaseline = {
  */
 export const islandRow = {
   /** Down to the bottom of a two-line `TitleStack` in the center region (63.07). */
-  titleStack: centerTop + islandLine.title + islandLine.stackGap + islandLine.subtitle,
+  titleStack:
+    centerTop + islandLine.title + islandLine.stackGap + islandLine.subtitle,
   /** Down to the bottom of a one-line `ExpandedSubtitle` in the center region (40.07). */
   subtitle: centerTop + islandLine.subtitle,
   /** Where the center region starts below the content top (20.07). */
@@ -109,7 +117,9 @@ export const islandRow = {
    * The centre of a title and subtitle in the center region (41.57). On the Mac the stack's ink, from
    * the title's cap top to the subtitle's baseline, centres within 0.3 pt of it.
    */
-  stackLine: centerTop + (islandLine.title + islandLine.stackGap + islandLine.subtitle) / 2,
+  stackLine:
+    centerTop +
+    (islandLine.title + islandLine.stackGap + islandLine.subtitle) / 2,
   /** The centre of a one-line title in the center region (31.07). */
   titleLine: centerTop + islandLine.title / 2,
   /** The centre of a one-line subtitle in the center region (30.07). */
@@ -117,7 +127,11 @@ export const islandRow = {
   /** The title's baseline (37.07): a big value with a caption under it sits its own baseline here. */
   titleBaseline: centerTop + islandBaseline.title,
   /** The subtitle's baseline under a title (59.07): the caption under a big value sits on it. */
-  subtitleBaseline: centerTop + islandLine.title + islandLine.stackGap + islandBaseline.subtitle,
+  subtitleBaseline:
+    centerTop +
+    islandLine.title +
+    islandLine.stackGap +
+    islandBaseline.subtitle,
 } as const satisfies Record<string, number>;
 /**
  * The expanded content frame's side insets. The engine insets it 18.5 pt on the leading side and
@@ -158,7 +172,9 @@ export const islandSafe = {
    * its left edge stays aligned with the content above it. The row also takes `mirror` on its
    * trailing side, so both its corners sit the same way in theirs.
    */
-  lift: cornerFromContent.y - Math.sqrt(clipReach ** 2 - cornerFromContent.leading ** 2),
+  lift:
+    cornerFromContent.y -
+    Math.sqrt(clipReach ** 2 - cornerFromContent.leading ** 2),
   /** Extra trailing padding (0.69) that gives a row the leading side's inset on both sides. */
   mirror: leadingPad - trailingPad,
   /**
@@ -166,13 +182,21 @@ export const islandSafe = {
    * `action.leading` or `action.trailing` (4), so its square corners clear the top corners' arcs.
    * The same on both sides: each inset puts the row's corner 22 from its corner centre.
    */
-  drop: Math.ceil(expanded.radius - expanded.padding.top - Math.sqrt(clipReach ** 2 - (islandSize.button / 2) ** 2)),
+  drop: Math.ceil(
+    expanded.radius -
+      expanded.padding.top -
+      Math.sqrt(clipReach ** 2 - (islandSize.button / 2) ** 2),
+  ),
   /**
    * Widest leading or trailing content that stays clear of the sensor beside it on the narrowest
    * common phone (375 pt): half the expanded width, less the sensor's half and the wider (leading)
    * padding.
    */
-  besideSensor: Math.floor((375 - 2 * expanded.sideInset - islandMetrics.idle.width) / 2 - Math.max(leadingPad, trailingPad)) - 4,
+  besideSensor:
+    Math.floor(
+      (375 - 2 * expanded.sideInset - islandMetrics.idle.width) / 2 -
+        Math.max(leadingPad, trailingPad),
+    ) - 4,
 } as const;
 
 /**
@@ -188,7 +212,8 @@ export const islandTracking = {
   34: -0.09,
 } as const satisfies Record<number, number>;
 
-const trackingTable: Readonly<Record<number, number | undefined>> = islandTracking;
+const trackingTable: Readonly<Record<number, number | undefined>> =
+  islandTracking;
 
 /** `islandTracking` for a font size in pt, 0 for sizes it doesn't list. */
 export const trackingFor = (size: number): number => trackingTable[size] ?? 0;
@@ -198,14 +223,19 @@ export const trackingFor = (size: number): number => trackingTable[size] ?? 0;
  * `radius`, the island's own smoothing), the shape the reference phone gives its rounded squares. A plain
  * `border-radius` draws a circular corner, which reads rounder at the shoulders.
  */
-export const continuousCorner = (width: number, height: number, radius: number): string =>
+export const continuousCorner = (
+  width: number,
+  height: number,
+  radius: number,
+): string =>
   `path("${continuousRectPath(0, 0, width, height, radius, islandMetrics.corner.smoothing)}")`;
 
 /** Mixes an accent with transparency: `tint("#ff9f0a", 0.2)`. Accepts #rgb and #rrggbb. */
 export const tint = (hex: string, alpha: number): string => {
   const match = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex);
   if (!match?.[1]) return hex;
-  const digits = match[1].length === 3 ? [...match[1]].map((d) => d + d).join("") : match[1];
+  const digits =
+    match[1].length === 3 ? [...match[1]].map((d) => d + d).join("") : match[1];
   const value = Number.parseInt(digits, 16);
   const r = (value >> 16) & 255;
   const g = (value >> 8) & 255;

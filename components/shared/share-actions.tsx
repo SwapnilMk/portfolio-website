@@ -5,13 +5,7 @@ import { Check, Link2 } from "lucide-react";
 import { useState } from "react";
 import { FaLinkedin, FaXTwitter } from "react-icons/fa6";
 
-export function ShareActions({
-  title,
-  path,
-}: {
-  title: string;
-  path: string;
-}) {
+export function ShareActions({ title, path }: { title: string; path: string }) {
   const [copied, setCopied] = useState(false);
 
   const shareUrl = `${siteConfig.meta.url}${path}`;

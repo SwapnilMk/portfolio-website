@@ -56,16 +56,16 @@ export function CertificationsGallery({
           return (
             <article
               key={item.id}
-              className="group flex flex-col gap-3 rounded-lg border border-dashed p-4 transition-colors hover:bg-muted/15"
+              className="group hover:bg-muted/15 flex flex-col gap-3 rounded-lg border border-dashed p-4 transition-colors"
             >
               {item.image && (
                 <button
                   type="button"
                   onClick={() => setLightboxIndex(imgIndex)}
                   aria-label={`View ${item.title} certificate`}
-                  className="block w-full cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                  className="focus-visible:outline-ring block w-full cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
-                  <PaperFrame className="aspect-[16/11] w-full overflow-hidden bg-muted/20">
+                  <PaperFrame className="bg-muted/20 aspect-[16/11] w-full overflow-hidden">
                     <Image
                       src={item.image}
                       alt={`${item.title} — ${item.domain}`}
@@ -79,7 +79,7 @@ export function CertificationsGallery({
 
               <div className="flex flex-1 flex-col justify-between gap-2">
                 <div>
-                  <h2 className="text-foreground text-sm font-semibold leading-snug">
+                  <h2 className="text-foreground text-sm leading-snug font-semibold">
                     {item.title}
                   </h2>
                   <p className="text-muted-foreground mt-1 font-mono text-xs">
@@ -111,14 +111,14 @@ export function CertificationsGallery({
           aria-modal="true"
           aria-label={imageItems[lightboxIndex].title}
           onClick={() => setLightboxIndex(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 p-4 backdrop-blur-sm"
+          className="bg-background/90 fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm"
         >
           <div
             onClick={(e) => e.stopPropagation()}
             className="relative flex w-full max-w-4xl flex-col gap-3"
           >
             <div className="flex items-center justify-between gap-4">
-              <p className="truncate font-mono text-xs text-muted-foreground">
+              <p className="text-muted-foreground truncate font-mono text-xs">
                 {imageItems[lightboxIndex].title} ·{" "}
                 {imageItems[lightboxIndex].domain} ({lightboxIndex + 1}/
                 {imageItems.length})
@@ -127,13 +127,13 @@ export function CertificationsGallery({
                 type="button"
                 onClick={() => setLightboxIndex(null)}
                 aria-label="Close certificate preview"
-                className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:bg-muted"
+                className="border-border bg-background text-foreground hover:bg-muted inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors"
               >
                 <X className="size-4" />
               </button>
             </div>
 
-            <div className="relative aspect-[16/11] w-full overflow-hidden rounded-lg border border-border bg-card shadow-xl">
+            <div className="border-border bg-card relative aspect-[16/11] w-full overflow-hidden rounded-lg border shadow-xl">
               <Image
                 src={imageItems[lightboxIndex].image!}
                 alt={imageItems[lightboxIndex].title}
@@ -153,7 +153,7 @@ export function CertificationsGallery({
                         imageItems.length,
                     )
                   }
-                  className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-full border border-border bg-background px-3 font-mono text-xs text-foreground transition-colors hover:bg-muted"
+                  className="border-border bg-background text-foreground hover:bg-muted inline-flex h-8 cursor-pointer items-center gap-1 rounded-full border px-3 font-mono text-xs transition-colors"
                 >
                   <ChevronLeft className="size-3.5" />
                   Prev
@@ -163,7 +163,7 @@ export function CertificationsGallery({
                   onClick={() =>
                     setLightboxIndex((lightboxIndex + 1) % imageItems.length)
                   }
-                  className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-full border border-border bg-background px-3 font-mono text-xs text-foreground transition-colors hover:bg-muted"
+                  className="border-border bg-background text-foreground hover:bg-muted inline-flex h-8 cursor-pointer items-center gap-1 rounded-full border px-3 font-mono text-xs transition-colors"
                 >
                   Next
                   <ChevronRight className="size-3.5" />

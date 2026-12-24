@@ -46,7 +46,7 @@ export const footerClientConfig: FooterConfig = {
 };
 
 export const trazoColophonConfig: TrazoColophonConfig = {
-  label: "View CV",
-  ctaLabel: "CV PDF",
-  href: "/resume.pdf",
+  label: "View Resume",
+  ctaLabel: "Resume",
+  href: "/resume",
 };

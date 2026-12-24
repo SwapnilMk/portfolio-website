@@ -100,7 +100,10 @@ export function ProjectContent({
       className="bg-background relative flex min-h-dvh flex-col justify-center overflow-x-clip px-5 pt-16 pb-24 md:pb-16"
     >
       <article className="mx-auto flex w-full max-w-2xl flex-col">
-        <m.div variants={itemVariants} className="mb-8 flex items-center justify-between gap-4">
+        <m.div
+          variants={itemVariants}
+          className="mb-8 flex items-center justify-between gap-4"
+        >
           <Link
             href="/projects"
             className="group text-muted-foreground hover:text-foreground focus-visible:text-foreground focus-visible:ring-ring inline-flex min-h-11 items-center gap-1.5 rounded-sm transition-colors focus-visible:ring-1 focus-visible:outline-none"
@@ -122,12 +125,12 @@ export function ProjectContent({
         </m.div>
 
         <m.header variants={itemVariants} className="space-y-3">
-          <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
+          <div className="text-muted-foreground flex flex-wrap items-center gap-2 font-mono text-xs">
             <span>{project.category}</span>
             <span aria-hidden="true">·</span>
             <span>{project.year}</span>
             <span aria-hidden="true">·</span>
-            <span className="rounded-full border border-border px-2 py-0.5 text-[11px] capitalize text-foreground">
+            <span className="border-border text-foreground rounded-full border px-2 py-0.5 text-[11px] capitalize">
               {project.status}
             </span>
           </div>
@@ -187,7 +190,7 @@ export function ProjectContent({
               {project.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-border bg-muted/40 px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground"
+                  className="border-border bg-muted/40 text-muted-foreground rounded-full border px-2.5 py-0.5 font-mono text-[11px]"
                 >
                   {tag}
                 </span>
@@ -203,7 +206,7 @@ export function ProjectContent({
                 <button
                   type="button"
                   onClick={() => setLightboxIndex(0)}
-                  className="block w-full cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                  className="focus-visible:outline-ring block w-full cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-offset-4"
                   aria-label={`View ${project.title} screenshot`}
                 >
                   <PaperFrame className="aspect-[16/10] w-full">
@@ -240,7 +243,7 @@ export function ProjectContent({
 
         {renderedContent && (
           <m.div variants={itemVariants} className="pt-4">
-            <div className="prose text-muted-foreground max-w-none text-[15px] leading-7 [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:border-t [&_h2]:border-dashed [&_h2]:pt-6 [&_h2]:text-base [&_h2]:font-semibold [&_h2]:text-foreground [&_h3]:mt-5 [&_h3]:mb-2 [&_h3]:text-sm [&_h3]:font-semibold [&_h3]:text-foreground [&_p]:my-3 [&_table]:my-4 [&_ul]:my-3">
+            <div className="prose text-muted-foreground [&_h2]:text-foreground [&_h3]:text-foreground max-w-none text-[15px] leading-7 [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:border-t [&_h2]:border-dashed [&_h2]:pt-6 [&_h2]:text-base [&_h2]:font-semibold [&_h3]:mt-5 [&_h3]:mb-2 [&_h3]:text-sm [&_h3]:font-semibold [&_p]:my-3 [&_table]:my-4 [&_ul]:my-3">
               {renderedContent}
             </div>
           </m.div>
@@ -252,7 +255,7 @@ export function ProjectContent({
             className="mt-8 border-t border-dashed pt-6"
             aria-label="Project screenshots"
           >
-            <h2 className="mb-3 font-mono text-xs uppercase tracking-wider text-muted-foreground">
+            <h2 className="text-muted-foreground mb-3 font-mono text-xs tracking-wider uppercase">
               Screenshots ({galleryImages.length})
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -261,7 +264,7 @@ export function ProjectContent({
                   key={item.src}
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
-                  className="group cursor-zoom-in space-y-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                  className="group focus-visible:outline-ring cursor-zoom-in space-y-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
                   <PaperFrame className="aspect-[16/10] w-full overflow-hidden">
                     <Image
@@ -273,7 +276,7 @@ export function ProjectContent({
                     />
                   </PaperFrame>
                   {item.caption && (
-                    <p className="font-mono text-[11px] text-muted-foreground transition-colors group-hover:text-foreground">
+                    <p className="text-muted-foreground group-hover:text-foreground font-mono text-[11px] transition-colors">
                       {item.caption}
                     </p>
                   )}
@@ -333,14 +336,14 @@ export function ProjectContent({
           aria-modal="true"
           aria-label={galleryImages[lightboxIndex]?.alt ?? project.title}
           onClick={() => setLightboxIndex(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 p-4 backdrop-blur-sm"
+          className="bg-background/90 fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm"
         >
           <div
             onClick={(e) => e.stopPropagation()}
             className="relative flex w-full max-w-4xl flex-col gap-3"
           >
             <div className="flex items-center justify-between">
-              <p className="font-mono text-xs text-muted-foreground">
+              <p className="text-muted-foreground font-mono text-xs">
                 {galleryImages[lightboxIndex]?.caption ??
                   galleryImages[lightboxIndex]?.alt}{" "}
                 ({lightboxIndex + 1}/{galleryImages.length})
@@ -349,13 +352,13 @@ export function ProjectContent({
                 type="button"
                 onClick={() => setLightboxIndex(null)}
                 aria-label="Close screenshot preview"
-                className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:bg-muted"
+                className="border-border bg-background text-foreground hover:bg-muted inline-flex size-8 cursor-pointer items-center justify-center rounded-full border transition-colors"
               >
                 <X className="size-4" />
               </button>
             </div>
 
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-border bg-card shadow-xl">
+            <div className="border-border bg-card relative aspect-[16/10] w-full overflow-hidden rounded-lg border shadow-xl">
               <Image
                 src={galleryImages[lightboxIndex].src}
                 alt={galleryImages[lightboxIndex].alt}
@@ -375,7 +378,7 @@ export function ProjectContent({
                         galleryImages.length,
                     )
                   }
-                  className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-full border border-border bg-background px-3 font-mono text-xs text-foreground transition-colors hover:bg-muted"
+                  className="border-border bg-background text-foreground hover:bg-muted inline-flex h-8 cursor-pointer items-center gap-1 rounded-full border px-3 font-mono text-xs transition-colors"
                 >
                   <ChevronLeft className="size-3.5" />
                   Prev
@@ -385,7 +388,7 @@ export function ProjectContent({
                   onClick={() =>
                     setLightboxIndex((lightboxIndex + 1) % galleryImages.length)
                   }
-                  className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-full border border-border bg-background px-3 font-mono text-xs text-foreground transition-colors hover:bg-muted"
+                  className="border-border bg-background text-foreground hover:bg-muted inline-flex h-8 cursor-pointer items-center gap-1 rounded-full border px-3 font-mono text-xs transition-colors"
                 >
                   Next
                   <ChevronRight className="size-3.5" />

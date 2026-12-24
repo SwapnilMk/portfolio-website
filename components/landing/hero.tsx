@@ -303,7 +303,7 @@ export function Hero() {
           className="bg-foreground text-background inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-xs font-medium transition-opacity hover:opacity-90"
         >
           <FileText className="size-3.5" />
-          CV
+          Resume
         </Link>
         <Link
           href="/#contact"
@@ -399,8 +399,8 @@ export function Hero() {
 
         <Link
           href="/resume"
-          aria-label="CV"
-          title="CV"
+          aria-label="Resume"
+          title="Resume"
           className="text-muted-foreground hover:text-foreground transition-colors"
         >
           <FileText className="size-4" />

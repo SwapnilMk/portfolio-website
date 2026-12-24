@@ -1,4 +1,5 @@
 import { BookmarkCheckIcon } from "@/components/shared/site-icons";
+import { getTotalExperienceYears } from "@/config/experience";
 import {
   bannerClientConfig,
   footerClientConfig,
@@ -6,7 +7,6 @@ import {
   siteUrl,
   trazoColophonConfig as trazoColophon,
 } from "@/config/site-client";
-import { getTotalExperienceYears } from "@/config/experience";
 import { socialsConfig } from "@/config/socials";
 import type {
   AboutGreetings,
@@ -61,8 +61,7 @@ export const siteConfig: PortfolioConfig = {
     title: "Swapnil Mahadik | Full Stack Developer",
     titleTemplate: "%s | Swapnil Mahadik",
     shortTitle: "Swapnil Mahadik",
-    description:
-      `Full Stack Developer with over ${getTotalExperienceYears()} years of experience designing and building scalable, maintainable web applications using React, Next.js, TypeScript, Node.js, and cloud infrastructure.`,
+    description: `Full Stack Developer with over ${getTotalExperienceYears()} years of experience designing and building scalable, maintainable web applications using React, Next.js, TypeScript, Node.js, and cloud infrastructure.`,
     keywords: [
       "Swapnil Mahadik",
       "Swapnil Mahadik Portfolio",

@@ -88,7 +88,7 @@ export function ProjectsFilterList({ projects }: { projects: Project[] }) {
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-[220px_1fr] sm:items-start">
                   <Link
                     href={`/project/${project.id}`}
-                    className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                    className="focus-visible:outline-ring block focus-visible:outline-2 focus-visible:outline-offset-4"
                     aria-label={`View ${project.title} details`}
                   >
                     <PaperFrame className="aspect-[16/10] w-full overflow-hidden">

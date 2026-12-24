@@ -17,7 +17,12 @@ interface SpringState {
 }
 
 /** Displacement and velocity `t` seconds after release from `x0` with velocity `v0`. */
-export const solveSpring = (config: SpringConfig, x0: number, v0: number, t: number): SpringState => {
+export const solveSpring = (
+  config: SpringConfig,
+  x0: number,
+  v0: number,
+  t: number,
+): SpringState => {
   const response = Math.max(config.response, 1e-4);
   const zeta = Math.max(config.dampingFraction, 0);
   const w0 = (2 * Math.PI) / response;
@@ -30,7 +35,9 @@ export const solveSpring = (config: SpringConfig, x0: number, v0: number, t: num
     const cos = Math.cos(wd * t);
     const sin = Math.sin(wd * t);
     const x = decay * (x0 * cos + b * sin);
-    const v = decay * (-zeta * w0 * (x0 * cos + b * sin) + (-x0 * wd * sin + b * wd * cos));
+    const v =
+      decay *
+      (-zeta * w0 * (x0 * cos + b * sin) + (-x0 * wd * sin + b * wd * cos));
     return { x, v };
   }
 
@@ -74,32 +81,59 @@ type Segment =
       /** Clock time the segment was asked for (before its delay). */
       issued: number;
     }
-  | { kind: "tween"; start: number; from: number; to: number; duration: number; previous: Segment | null; issued: number };
+  | {
+      kind: "tween";
+      start: number;
+      from: number;
+      to: number;
+      duration: number;
+      previous: Segment | null;
+      issued: number;
+    };
 
 const easeOutCubic = (u: number) => 1 - (1 - u) ** 3;
 const smoothstep = (u: number) => u * u * (3 - 2 * u);
 
-const sample = (segment: Segment, t: number): { value: number; velocity: number } => {
+const sample = (
+  segment: Segment,
+  t: number,
+): { value: number; velocity: number } => {
   switch (segment.kind) {
     case "static":
       return { value: segment.value, velocity: 0 };
     case "tween": {
       if (t < segment.start) {
-        return segment.previous ? sample(segment.previous, t) : { value: segment.from, velocity: 0 };
+        return segment.previous
+          ? sample(segment.previous, t)
+          : { value: segment.from, velocity: 0 };
       }
       // A tween of no duration is a step at its start (a lobe absorbed in one go, no in-between).
       if (segment.duration <= 0) return { value: segment.to, velocity: 0 };
-      const u = Math.min(1, (t - segment.start) / Math.max(segment.duration, 1e-4));
-      const value = segment.from + (segment.to - segment.from) * easeOutCubic(u);
-      const velocity = u >= 1 ? 0 : ((segment.to - segment.from) * 3 * (1 - u) ** 2) / segment.duration;
+      const u = Math.min(
+        1,
+        (t - segment.start) / Math.max(segment.duration, 1e-4),
+      );
+      const value =
+        segment.from + (segment.to - segment.from) * easeOutCubic(u);
+      const velocity =
+        u >= 1
+          ? 0
+          : ((segment.to - segment.from) * 3 * (1 - u) ** 2) / segment.duration;
       return { value, velocity };
     }
     case "spring": {
       if (t < segment.start) {
-        return segment.previous ? sample(segment.previous, t) : { value: segment.from, velocity: 0 };
+        return segment.previous
+          ? sample(segment.previous, t)
+          : { value: segment.from, velocity: 0 };
       }
       const elapsed = t - segment.start;
-      const { x, v } = solveSpring(segment.spring, segment.from - segment.to, segment.v0, elapsed);
+      const { x, v } = solveSpring(
+        segment.spring,
+        segment.from - segment.to,
+        segment.v0,
+        elapsed,
+      );
       const next = { value: segment.to + x, velocity: v };
       const blend = segment.spring.blendDuration ?? 0;
       if (blend <= 0 || !segment.previous || elapsed >= blend) return next;
@@ -110,7 +144,10 @@ const sample = (segment: Segment, t: number): { value: number; velocity: number 
       const dw = (6 * u * (1 - u)) / blend;
       return {
         value: old.value + (next.value - old.value) * w,
-        velocity: old.velocity + (next.velocity - old.velocity) * w + (next.value - old.value) * dw,
+        velocity:
+          old.velocity +
+          (next.velocity - old.velocity) * w +
+          (next.value - old.value) * dw,
       };
     }
     default: {
@@ -154,7 +191,9 @@ export class AnimatedValue {
 
   /** The value the motion is heading to. */
   get target(): number {
-    return this.segment.kind === "static" ? this.segment.value : this.segment.to;
+    return this.segment.kind === "static"
+      ? this.segment.value
+      : this.segment.to;
   }
 
   /** Value at `t` seconds on the island clock. */
@@ -171,7 +210,12 @@ export class AnimatedValue {
    * replaces the value and velocity the motion starts with, for a hand-off from another value
    * (the long-press swell folding into the expansion).
    */
-  set(to: number, t: number, transition: Transition, from?: { value: number; velocity: number }): void {
+  set(
+    to: number,
+    t: number,
+    transition: Transition,
+    from?: { value: number; velocity: number },
+  ): void {
     if (transition.kind === "instant") {
       this.segment = { kind: "static", value: to };
       return;
@@ -180,14 +224,21 @@ export class AnimatedValue {
     const pending = this.segment.kind !== "static" && this.segment.start > t;
     // Legs planned together (same call time, each starting after the last) queue up: a value can
     // head somewhere, then somewhere else, then settle. Any other retarget replaces a pending leg.
-    const queued = pending && this.segment.kind !== "static" && this.segment.issued === t && start >= this.segment.start;
+    const queued =
+      pending &&
+      this.segment.kind !== "static" &&
+      this.segment.issued === t &&
+      start >= this.segment.start;
     // A pending leg that started from rest has no predecessor: what an earlier call's leg replaces
     // is the value it starts from. Kept as the motion in flight, it still ran: a card whose cut
     // waited on an alert's lag came back on the next change and was cut anyway 1.1 frames later
     // (seed 5511). Legs set in the same call keep the order they were planned in.
     const pendingPrevious: Segment =
       !queued && this.segment.kind !== "static" && this.segment.start > t
-        ? (this.segment.previous ?? (this.segment.issued !== t ? { kind: "static", value: this.segment.from } : this.segment))
+        ? (this.segment.previous ??
+          (this.segment.issued !== t
+            ? { kind: "static", value: this.segment.from }
+            : this.segment))
         : this.segment;
     // A hand-off (`from`) is the value at `t`, the call. A leg that waits (`delay`) drew the motion
     // in flight until it started and then jumped to the hand-off: a long-press swell folded into a
@@ -196,16 +247,28 @@ export class AnimatedValue {
     // from where that has got to. Over a value at rest the hand-off waits for the leg as before
     // (a tap's swell into an expansion, 0.019 s: every canonical expand and press draws it so).
     const flying = sample(pendingPrevious, t);
-    const restingAt = pendingPrevious.kind === "static" ? pendingPrevious.value : pendingPrevious.to;
-    const moving = Math.abs(flying.value - restingAt) >= this.precision || Math.abs(flying.velocity) >= this.precision * 10;
+    const restingAt =
+      pendingPrevious.kind === "static"
+        ? pendingPrevious.value
+        : pendingPrevious.to;
+    const moving =
+      Math.abs(flying.value - restingAt) >= this.precision ||
+      Math.abs(flying.velocity) >= this.precision * 10;
     const handOff =
-      from !== undefined && start > t && moving && (Math.abs(from.value - flying.value) >= this.precision || Math.abs(from.velocity - flying.velocity) >= this.precision * 10);
+      from !== undefined &&
+      start > t &&
+      moving &&
+      (Math.abs(from.value - flying.value) >= this.precision ||
+        Math.abs(from.velocity - flying.velocity) >= this.precision * 10);
     const inFlight: Segment = handOff
       ? {
           kind: "spring",
           start: t,
           from: from.value,
-          to: pendingPrevious.kind === "static" ? pendingPrevious.value : pendingPrevious.to,
+          to:
+            pendingPrevious.kind === "static"
+              ? pendingPrevious.value
+              : pendingPrevious.to,
           v0: from.velocity,
           // The motion in flight's own spring; from rest or a tween, the leg's (a tween's as a spring of its length).
           spring:
@@ -213,17 +276,34 @@ export class AnimatedValue {
               ? pendingPrevious.spring
               : transition.kind === "spring"
                 ? transition.spring
-                : { response: Math.max(transition.duration, 1e-3), dampingFraction: 1 },
+                : {
+                    response: Math.max(transition.duration, 1e-3),
+                    dampingFraction: 1,
+                  },
           previous: null,
           issued: t,
         }
       : pendingPrevious;
-    const now = handOff ? sample(inFlight, start) : (from ?? sample(inFlight, start));
-    if (to === this.target && Math.abs(now.value - to) < this.precision && Math.abs(now.velocity) < this.precision) {
+    const now = handOff
+      ? sample(inFlight, start)
+      : (from ?? sample(inFlight, start));
+    if (
+      to === this.target &&
+      Math.abs(now.value - to) < this.precision &&
+      Math.abs(now.velocity) < this.precision
+    ) {
       return;
     }
     if (transition.kind === "tween") {
-      this.segment = { kind: "tween", start, from: now.value, to, duration: transition.duration, previous: inFlight, issued: t };
+      this.segment = {
+        kind: "tween",
+        start,
+        from: now.value,
+        to,
+        duration: transition.duration,
+        previous: inFlight,
+        issued: t,
+      };
       return;
     }
     this.segment = {
@@ -237,7 +317,12 @@ export class AnimatedValue {
       // starts. So does a leg after one that starts no earlier than this call: a change stamped
       // ahead of the clock (an alert's `lag`) is drawn before its first leg starts, and without
       // that leg's predecessor those frames held the leg's start value (the pill jumped 22 pt).
-      previous: inFlight.kind === "static" ? null : queued || inFlight.start >= t ? inFlight : stripPrevious(inFlight),
+      previous:
+        inFlight.kind === "static"
+          ? null
+          : queued || inFlight.start >= t
+            ? inFlight
+            : stripPrevious(inFlight),
       issued: t,
     };
   }
@@ -247,7 +332,9 @@ export class AnimatedValue {
     if (this.segment.kind === "static") return true;
     if (t < settledAfter(this.segment)) return false;
     const { value, velocity } = sample(this.segment, t);
-    const rest = Math.abs(value - this.segment.to) < this.precision && Math.abs(velocity) < this.precision * 10;
+    const rest =
+      Math.abs(value - this.segment.to) < this.precision &&
+      Math.abs(velocity) < this.precision * 10;
     if (rest) this.segment = { kind: "static", value: this.segment.to };
     return rest;
   }

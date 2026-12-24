@@ -32,7 +32,8 @@ export default function ProjectsPage() {
           </h1>
           <p className="text-muted-foreground mt-1 text-sm">
             {projects.length} shipped projects, SaaS platforms, and full-stack
-            builds — filter by stack or click any project for case study details.
+            builds — filter by stack or click any project for case study
+            details.
           </p>
         </div>
 

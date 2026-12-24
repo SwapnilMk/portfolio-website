@@ -3,6 +3,7 @@ import { SiteSticker } from "@/components/shared/site-sticker";
 import { Button } from "@/components/ui/button";
 import { trazoColophonConfig } from "@/config/site-client";
 import { cn } from "@/lib/utils";
+import Link from "next/link";
 
 const stickerMotion =
   "inline-flex size-5 items-center justify-center motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)]";
@@ -17,10 +18,8 @@ export function TrazoColophon({ className }: { className?: string }) {
         className,
       )}
     >
-      <a
+      <Link
         href={trazoColophonConfig.href}
-        target="_blank"
-        rel="noopener noreferrer"
         aria-label={trazoColophonConfig.label}
       >
         <span
@@ -69,8 +68,7 @@ export function TrazoColophon({ className }: { className?: string }) {
         </span>
         <span>{trazoColophonConfig.ctaLabel}</span>
         <ArrowUpRightCircle className="text-muted-foreground group-hover/trazo:text-foreground size-3.5 shrink-0 transition-colors" />
-        <span className="sr-only"> (opens in a new tab)</span>
-      </a>
+      </Link>
     </Button>
   );
 }

@@ -25,7 +25,8 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "production-ai-agents-with-langchain-and-typescript",
-    title: "Shipping Reliable AI Workflows with LangChain, Claude, and TypeScript",
+    title:
+      "Shipping Reliable AI Workflows with LangChain, Claude, and TypeScript",
     summary:
       "Lessons on structured outputs, prompt versioning, latency budgets, and guardrails when building AI-powered web apps.",
     date: "Nov 2026",
@@ -53,7 +54,8 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "optimizing-nextjs-app-router-performance-and-server-components",
-    title: "Practical Performance Patterns for Next.js App Router & Server Components",
+    title:
+      "Practical Performance Patterns for Next.js App Router & Server Components",
     summary:
       "Reducing client bundle size with Server Components, dynamic imports, Suspense boundaries, and smart caching.",
     date: "Aug 2026",

@@ -3,7 +3,11 @@
 import { createContext, useContext, useSyncExternalStore } from "react";
 
 import type { IslandClock } from "./clock";
-import { type IslandMetrics, type KeylineFadePoint, keylineFade } from "./metrics";
+import {
+  type IslandMetrics,
+  type KeylineFadePoint,
+  keylineFade,
+} from "./metrics";
 import type { IslandMotion } from "./motion";
 import type { FrameRecorder } from "./perf";
 import type { IslandStore } from "./store";
@@ -21,23 +25,31 @@ export interface IslandContextValue {
 
 export const IslandContext = createContext<IslandContextValue | null>(null);
 
-export const useIslandContext = (): IslandContextValue | null => useContext(IslandContext);
+export const useIslandContext = (): IslandContextValue | null =>
+  useContext(IslandContext);
 
 const reducedQuery = "(prefers-reduced-motion: reduce)";
 
 const subscribeReduced = (onChange: () => void) => {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return () => undefined;
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function")
+    return () => undefined;
   const media = window.matchMedia(reducedQuery);
   media.addEventListener("change", onChange);
   return () => media.removeEventListener("change", onChange);
 };
 
 const readReduced = () =>
-  typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(reducedQuery).matches;
+  typeof window !== "undefined" &&
+  typeof window.matchMedia === "function" &&
+  window.matchMedia(reducedQuery).matches;
 
 /** Whether to swap springs for short crossfades. "user" follows the system setting. */
 export const useReducedMotion = (setting: ReducedMotionSetting): boolean => {
-  const system = useSyncExternalStore(subscribeReduced, readReduced, () => false);
+  const system = useSyncExternalStore(
+    subscribeReduced,
+    readReduced,
+    () => false,
+  );
   if (setting === "always") return true;
   if (setting === "never") return false;
   return system;
@@ -49,13 +61,17 @@ export type KeylineSetting = "auto" | "on" | "off";
 const darkQuery = "(prefers-color-scheme: dark)";
 
 const subscribeDark = (onChange: () => void) => {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return () => undefined;
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function")
+    return () => undefined;
   const media = window.matchMedia(darkQuery);
   media.addEventListener("change", onChange);
   return () => media.removeEventListener("change", onChange);
 };
 
-const readDark = () => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(darkQuery).matches;
+const readDark = () =>
+  typeof window !== "undefined" &&
+  typeof window.matchMedia === "function" &&
+  window.matchMedia(darkQuery).matches;
 
 /**
  * Gamma-encoded Rec. 709 luma (0 to 1) of a CSS colour in hex or rgb() form, the scale the
@@ -66,11 +82,17 @@ export const colourLuma = (colour: string): number | null => {
   let rgb: [number, number, number] | null = null;
   const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})([0-9a-f]{2})?$/.exec(value);
   if (hex?.[1]) {
-    const digits = hex[1].length === 3 ? [...hex[1]].map((d) => d + d) : (hex[1].match(/../g) ?? []);
+    const digits =
+      hex[1].length === 3
+        ? [...hex[1]].map((d) => d + d)
+        : (hex[1].match(/../g) ?? []);
     const [r, g, b] = digits.map((d) => Number.parseInt(d, 16));
     if (r !== undefined && g !== undefined && b !== undefined) rgb = [r, g, b];
   }
-  const fn = /^rgba?\(\s*(\d+(?:\.\d+)?)[\s,]+(\d+(?:\.\d+)?)[\s,]+(\d+(?:\.\d+)?)/.exec(value);
+  const fn =
+    /^rgba?\(\s*(\d+(?:\.\d+)?)[\s,]+(\d+(?:\.\d+)?)[\s,]+(\d+(?:\.\d+)?)/.exec(
+      value,
+    );
   if (fn) rgb = [Number(fn[1]), Number(fn[2]), Number(fn[3])];
   if (!rgb) return null;
   return (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
@@ -80,7 +102,10 @@ export const colourLuma = (colour: string): number | null => {
  * Keyline alpha over a page of this luma, from the simulator's table: full up to `fullUntil`, then
  * log-linear between the measured points in `keylineFade`, then straight down to none at `noneFrom`.
  */
-export const keylineAlphaFor = (luma: number, metrics: IslandMetrics): number => {
+export const keylineAlphaFor = (
+  luma: number,
+  metrics: IslandMetrics,
+): number => {
   const k = metrics.keyline;
   // A luma that isn't a number says nothing about the page: draw no band rather than a NaN shadow.
   if (Number.isNaN(luma)) return 0;
@@ -97,14 +122,20 @@ export const keylineAlphaFor = (luma: number, metrics: IslandMetrics): number =>
     from = point;
   }
   // Log space never reaches zero, so the last stretch to `noneFrom` is a straight line.
-  return k.alpha * from.share * (1 - (luma - from.luma) / (k.noneFrom - from.luma));
+  return (
+    k.alpha * from.share * (1 - (luma - from.luma) / (k.noneFrom - from.luma))
+  );
 };
 
 /**
  * Resolved keyline alpha. With a `backdrop` colour the strength follows the page's luma; without
  * one, "auto" assumes a near-black page in dark mode and draws nothing in light mode.
  */
-export const useKeyline = (setting: KeylineSetting, backdrop: string | undefined, metrics: IslandMetrics): number => {
+export const useKeyline = (
+  setting: KeylineSetting,
+  backdrop: string | undefined,
+  metrics: IslandMetrics,
+): number => {
   const dark = useSyncExternalStore(subscribeDark, readDark, () => false);
   if (setting === "off") return 0;
   const luma = backdrop === undefined ? null : colourLuma(backdrop);

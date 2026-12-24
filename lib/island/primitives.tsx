@@ -64,7 +64,8 @@ const ramp = (t: number, [from, to]: readonly [number, number]) => {
   return u * u * (3 - 2 * u);
 };
 
-const linear = (t: number, [from, to]: readonly [number, number]) => Math.min(1, Math.max(0, (t - from) / Math.max(to - from, 1e-4)));
+const linear = (t: number, [from, to]: readonly [number, number]) =>
+  Math.min(1, Math.max(0, (t - from) / Math.max(to - from, 1e-4)));
 
 const useClock = (): { clock: IslandClock; reduced: boolean } => {
   const context = useIslandContext();
@@ -99,7 +100,9 @@ interface Fading extends Glyph {
  * How a place's turn runs: the full turnover out of `from`, or a quick crossfade out of a turn it
  * interrupted, every glyph that turn still drew (`from`, bottom first) fading from how it was caught.
  */
-type TurnMotion = { kind: "roll"; from: string } | { kind: "retarget"; from: readonly Fading[] };
+type TurnMotion =
+  | { kind: "roll"; from: string }
+  | { kind: "retarget"; from: readonly Fading[] };
 
 interface Turn {
   /** Clock ms when the turn started. */
@@ -117,7 +120,12 @@ const maxRetained = 4;
 
 /** Seconds a full turn lasts: the incoming digit is sharp and in, and the outgoing one gone. */
 const rollEnd = Math.max(
-  numberMotion.inDelay + Math.max(numberMotion.inSharpen[1], numberMotion.inFade[1], numberMotion.inGrow[1]),
+  numberMotion.inDelay +
+    Math.max(
+      numberMotion.inSharpen[1],
+      numberMotion.inFade[1],
+      numberMotion.inGrow[1],
+    ),
   numberMotion.outFade[1],
   numberMotion.outShrink[1],
 );
@@ -163,10 +171,17 @@ const rollIn = (t: number, reduced: boolean): DigitPose => {
 };
 
 /** A place `t` seconds into its turn: the incoming digit's pose, and each outgoing glyph, bottom first. */
-const posesAt = (motion: TurnMotion, t: number, reduced: boolean): { incoming: DigitPose; outgoing: Glyph[] } => {
+const posesAt = (
+  motion: TurnMotion,
+  t: number,
+  reduced: boolean,
+): { incoming: DigitPose; outgoing: Glyph[] } => {
   switch (motion.kind) {
     case "roll":
-      return { incoming: rollIn(t, reduced), outgoing: [{ char: motion.from, pose: rollOut(t, reduced) }] };
+      return {
+        incoming: rollIn(t, reduced),
+        outgoing: [{ char: motion.from, pose: rollOut(t, reduced) }],
+      };
     case "retarget": {
       const window = [0, numberMotion.retarget] as const;
       return {
@@ -174,7 +189,14 @@ const posesAt = (motion: TurnMotion, t: number, reduced: boolean): { incoming: D
         // Each keeps the blur and size it was caught at while it fades, and drops the blur once gone.
         outgoing: motion.from.map(({ char, pose, since }) => {
           const fade = linear(t + since, window);
-          return { char, pose: { ...pose, opacity: pose.opacity * (1 - fade), blur: fade >= 1 ? 0 : pose.blur } };
+          return {
+            char,
+            pose: {
+              ...pose,
+              opacity: pose.opacity * (1 - fade),
+              blur: fade >= 1 ? 0 : pose.blur,
+            },
+          };
         }),
       };
     }
@@ -206,21 +228,49 @@ interface Change {
  * fades (keeping only the more visible of two dropped the other at once: 1 to 2, then 3 after
  * 0.24 s, and the outgoing 1 vanished from 0.198).
  */
-const startTurn = ({ previous, from, now, reduced, pace }: { previous: Turn | undefined; from: string; now: number; reduced: boolean; pace: number }): Turn => {
-  if (previous === undefined) return { at: now, motion: { kind: "roll", from } };
+const startTurn = ({
+  previous,
+  from,
+  now,
+  reduced,
+  pace,
+}: {
+  previous: Turn | undefined;
+  from: string;
+  now: number;
+  reduced: boolean;
+  pace: number;
+}): Turn => {
+  if (previous === undefined)
+    return { at: now, motion: { kind: "roll", from } };
   const t = ((now - previous.at) / 1000) * pace;
-  if (t >= turnLength(previous.motion)) return { at: now, motion: { kind: "roll", from } };
+  if (t >= turnLength(previous.motion))
+    return { at: now, motion: { kind: "roll", from } };
   const { incoming, outgoing } = posesAt(previous.motion, t, reduced);
   // What the place draws now, bottom first as its cell stacks it (the incoming digit under the
   // outgoing ones). A glyph a retarget was already fading keeps its fade; the rest start theirs.
   const caught: Fading[] =
     previous.motion.kind === "retarget"
-      ? previous.motion.from.map((glyph) => ({ ...glyph, since: glyph.since + t }))
+      ? previous.motion.from.map((glyph) => ({
+          ...glyph,
+          since: glyph.since + t,
+        }))
       : outgoing.map((glyph) => ({ ...glyph, since: 0 }));
-  const opacityOf = (glyph: Fading) => glyph.pose.opacity * (1 - linear(glyph.since, [0, numberMotion.retarget]));
-  const shown = [{ char: from, pose: incoming, since: 0 }, ...caught].filter((glyph) => opacityOf(glyph) > 0);
-  const faintest = [...shown].sort((a, b) => opacityOf(a) - opacityOf(b)).slice(0, Math.max(0, shown.length - maxRetained));
-  return { at: now, motion: { kind: "retarget", from: shown.filter((glyph) => !faintest.includes(glyph)) } };
+  const opacityOf = (glyph: Fading) =>
+    glyph.pose.opacity * (1 - linear(glyph.since, [0, numberMotion.retarget]));
+  const shown = [{ char: from, pose: incoming, since: 0 }, ...caught].filter(
+    (glyph) => opacityOf(glyph) > 0,
+  );
+  const faintest = [...shown]
+    .sort((a, b) => opacityOf(a) - opacityOf(b))
+    .slice(0, Math.max(0, shown.length - maxRetained));
+  return {
+    at: now,
+    motion: {
+      kind: "retarget",
+      from: shown.filter((glyph) => !faintest.includes(glyph)),
+    },
+  };
 };
 
 /** The glyphs a turn draws leaving, for its cell's spans. */
@@ -259,7 +309,12 @@ export interface IslandNumberProps {
  * both places. A value that changes again mid-turn crossfades quickly from where the turn is, so
  * a fast feed never keeps a digit blurred.
  */
-export const IslandNumber = ({ value, className, style, turn }: IslandNumberProps) => {
+export const IslandNumber = ({
+  value,
+  className,
+  style,
+  turn,
+}: IslandNumberProps) => {
   const text = String(value);
   const { clock, reduced } = useClock();
   // How much faster than the measured turn this one runs; 1 leaves the measured turn exactly as it is.
@@ -278,17 +333,33 @@ export const IslandNumber = ({ value, className, style, turn }: IslandNumberProp
     if (sameLength) {
       // Earlier turns still in flight carry on; ended ones are dropped, so their cells rest.
       for (const [index, turn] of change.turns) {
-        if (((now - turn.at) / 1000) * pace < turnLength(turn.motion)) turns.set(index, turn);
+        if (((now - turn.at) / 1000) * pace < turnLength(turn.motion))
+          turns.set(index, turn);
       }
     }
-    const turning = [...text].flatMap((char, index) => (from[index] === char ? [] : [index]));
+    const turning = [...text].flatMap((char, index) =>
+      from[index] === char ? [] : [index],
+    );
     for (const index of turning) {
       // `from` is what the place shows now: what it was turning to, if it was turning.
-      turns.set(index, startTurn({ previous: turns.get(index), from: from[index] ?? "", now, reduced, pace }));
+      turns.set(
+        index,
+        startTurn({
+          previous: turns.get(index),
+          from: from[index] ?? "",
+          now,
+          reduced,
+          pace,
+        }),
+      );
     }
     const kept = sameLength ? change.cells : new Set<number>();
     setShown(text);
-    setChange({ id: (change?.id ?? 0) + 1, turns, cells: new Set([...kept, ...turning]) });
+    setChange({
+      id: (change?.id ?? 0) + 1,
+      turns,
+      cells: new Set([...kept, ...turning]),
+    });
   }
   // Outgoing spans by `<place>:<k>`, bottom first: a retarget may keep up to `maxRetained` of them.
   const outgoing = useRef(new Map<string, HTMLSpanElement>());
@@ -297,7 +368,9 @@ export const IslandNumber = ({ value, className, style, turn }: IslandNumberProp
 
   useLayoutEffect(() => {
     if (!change) return;
-    const em = fontSize.current ? Number.parseFloat(getComputedStyle(fontSize.current).fontSize) || 16 : 16;
+    const em = fontSize.current
+      ? Number.parseFloat(getComputedStyle(fontSize.current).fontSize) || 16
+      : 16;
     const blurMax = reduced ? 0 : numberMotion.blurPerEm * em;
     const roll = reduced ? 0 : numberMotion.roll * em;
     const paint = (element: HTMLSpanElement, pose: DigitPose) => {
@@ -359,7 +432,13 @@ export const IslandNumber = ({ value, className, style, turn }: IslandNumberProp
   // plain text: the split capsule shows "4…", not "4:5" clipped mid-digit. A turning cell is one
   // atomic box, so the ellipsis replaces it whole.
   return (
-    <span ref={fontSize} className={className} style={{ display: "inline", whiteSpace: "pre", ...style }} aria-label={text} role="text">
+    <span
+      ref={fontSize}
+      className={className}
+      style={{ display: "inline", whiteSpace: "pre", ...style }}
+      aria-label={text}
+      role="text"
+    >
       {chars.map((char, index) => {
         const turn = change?.turns.get(index);
         if (!change?.cells.has(index)) {
@@ -374,13 +453,21 @@ export const IslandNumber = ({ value, className, style, turn }: IslandNumberProp
         // its character: its one outgoing span is empty. A retarget adds a span per glyph it keeps.
         const leaving = leavingOf(turn);
         return (
-          <span key={`cell:${index}`} aria-hidden="true" style={{ display: "inline-grid" }}>
+          <span
+            key={`cell:${index}`}
+            aria-hidden="true"
+            style={{ display: "inline-grid" }}
+          >
             <span
               ref={(element) => {
                 if (element) incoming.current.set(index, element);
                 else incoming.current.delete(index);
               }}
-              style={{ gridArea: "1 / 1", justifySelf: "center", opacity: turn ? 0 : 1 }}
+              style={{
+                gridArea: "1 / 1",
+                justifySelf: "center",
+                opacity: turn ? 0 : 1,
+              }}
             >
               {char}
             </span>
@@ -447,7 +534,11 @@ export const IslandProgress = ({
     const element = fill.current;
     if (!element) return;
     const start = clock.now() / 1000;
-    animated.set(target, start, reduced ? { kind: "tween", duration: 0.2 } : { kind: "spring", spring });
+    animated.set(
+      target,
+      start,
+      reduced ? { kind: "tween", duration: 0.2 } : { kind: "spring", spring },
+    );
     const write = (nowMs: number) => {
       const t = nowMs / 1000;
       element.style.width = `${(animated.valueAt(t) * 100).toFixed(3)}%`;
@@ -474,9 +565,26 @@ export const IslandProgress = ({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(target * 100)}
-      style={{ display: "block", width: "100%", height, borderRadius: r, background: track, overflow: "hidden", ...style }}
+      style={{
+        display: "block",
+        width: "100%",
+        height,
+        borderRadius: r,
+        background: track,
+        overflow: "hidden",
+        ...style,
+      }}
     >
-      <span ref={fill} style={{ display: "block", height: "100%", width: `${target * 100}%`, background: color, borderRadius: r }} />
+      <span
+        ref={fill}
+        style={{
+          display: "block",
+          height: "100%",
+          width: `${target * 100}%`,
+          background: color,
+          borderRadius: r,
+        }}
+      />
     </span>
   );
 };

@@ -2,7 +2,14 @@
 
 import { useMusic } from "@/components/shared/music-provider";
 import { cn } from "@/lib/utils";
-import { Pause, Play, SkipForward } from "lucide-react";
+import {
+  Pause,
+  Play,
+  SkipBack,
+  SkipForward,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect, useRef } from "react";
 
@@ -11,15 +18,26 @@ const WAVEFORM_HEIGHTS = [
   40,
 ];
 
+function formatTime(totalSeconds: number): string {
+  const safe = Math.max(0, Math.floor(totalSeconds));
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `${mins}:${secs.toString().padStart(2, "0")}`;
+}
+
 export function MusicPlayer() {
   const {
     tracks,
     loading,
     track,
     isPlaying,
+    isMuted,
     elapsedSeconds,
+    durationSeconds,
     togglePlay,
+    toggleMute,
     handleNext,
+    handlePrev,
     setIsScrolledPast,
   } = useMusic();
 
@@ -29,18 +47,7 @@ export function MusicPlayer() {
     const node = cardRef.current;
     if (!node || typeof IntersectionObserver === "undefined") return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (!entry) return;
-        setIsScrolledPast(
-          !entry.isIntersecting && entry.boundingClientRect.top < 0,
-        );
-      },
-      { threshold: 0 },
-    );
-
-    observer.observe(node);
+    const observer = createScrollObserver(node, setIsScrolledPast);
     return () => {
       observer.disconnect();
       setIsScrolledPast(false);
@@ -50,15 +57,15 @@ export function MusicPlayer() {
   if (loading) {
     return (
       <div ref={cardRef} className="w-full pt-2">
-        <div className="relative overflow-hidden rounded-[18px] border border-border bg-card/60 p-3 backdrop-blur-md">
+        <div className="border-border bg-card/60 relative overflow-hidden rounded-[18px] border p-3 backdrop-blur-md">
           <div className="flex items-center gap-3">
-            <div className="size-[70px] shrink-0 animate-pulse rounded-full bg-muted" />
+            <div className="bg-muted size-[70px] shrink-0 animate-pulse rounded-full" />
             <div className="flex-1 space-y-2">
-              <div className="h-3 w-16 animate-pulse rounded bg-muted" />
-              <div className="h-4 w-32 animate-pulse rounded bg-muted" />
-              <div className="h-3 w-24 animate-pulse rounded bg-muted" />
+              <div className="bg-muted h-3 w-16 animate-pulse rounded" />
+              <div className="bg-muted h-4 w-32 animate-pulse rounded" />
+              <div className="bg-muted h-3 w-24 animate-pulse rounded" />
             </div>
-            <div className="size-10 shrink-0 animate-pulse rounded-full bg-muted" />
+            <div className="bg-muted size-10 shrink-0 animate-pulse rounded-full" />
           </div>
         </div>
       </div>
@@ -69,9 +76,11 @@ export function MusicPlayer() {
     return null;
   }
 
+  const accent = track.accent || "#22c55e";
+
   return (
-    <div ref={cardRef} className="w-full pt-1.5">
-      <div className="relative overflow-hidden rounded-2xl border border-border bg-card/60 px-3 py-2 backdrop-blur-md">
+    <div ref={cardRef} className="relative w-full pt-1.5">
+      <div className="border-border bg-card/60 relative overflow-hidden rounded-2xl border px-3 py-2 backdrop-blur-md">
         <div className="flex items-center gap-3">
           {/* Album Cover + Peeking Vinyl */}
           <button
@@ -79,14 +88,13 @@ export function MusicPlayer() {
             onClick={togglePlay}
             disabled={!track.src}
             aria-label={isPlaying ? "Pause music" : "Play music"}
-            className="group relative flex h-12 w-16 shrink-0 cursor-pointer items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-70"
+            className="group focus-visible:ring-ring relative flex h-12 w-16 shrink-0 cursor-pointer items-center focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-70"
           >
-            {/* Spinning Vinyl peeking out to the right */}
             <div
               className={cn(
                 "absolute right-0 flex size-11 items-center justify-center rounded-full bg-zinc-950 shadow-sm ring-1 ring-black/20 transition-transform duration-300 dark:ring-white/15",
                 isPlaying
-                  ? "translate-x-1 animate-vinyl-spin"
+                  ? "animate-vinyl-spin translate-x-1"
                   : "group-hover:translate-x-0.5",
               )}
               style={{
@@ -100,8 +108,7 @@ export function MusicPlayer() {
               />
             </div>
 
-            {/* Crisp Album Cover Sleeve */}
-            <div className="relative z-10 size-12 overflow-hidden rounded-lg border border-border/80 bg-muted shadow-sm">
+            <div className="border-border/80 bg-muted relative z-10 size-12 overflow-hidden rounded-lg border shadow-sm">
               {track.coverUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -124,17 +131,29 @@ export function MusicPlayer() {
               href={track.spotifySearchUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="block truncate text-sm font-semibold leading-tight text-foreground hover:underline"
+              className="text-foreground block truncate text-sm leading-tight font-semibold hover:underline"
             >
               {track.title}
             </a>
-            <p className="mt-0.5 truncate text-xs text-muted-foreground">
+            <p className="text-muted-foreground mt-0.5 truncate text-xs">
               {track.artist}
             </p>
           </div>
 
-          {/* Compact Expanding Green Pill Controls */}
-          <div className="flex shrink-0 items-center gap-1.5">
+          {/* Controls */}
+          <div className="flex shrink-0 items-center gap-1">
+            {tracks.length > 1 && (
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous song"
+                title="Previous song"
+                className="border-border bg-background/70 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring hidden size-8 cursor-pointer items-center justify-center rounded-full border transition-colors focus-visible:ring-2 focus-visible:outline-none sm:flex"
+              >
+                <SkipBack className="size-3.5" />
+              </button>
+            )}
+
             <motion.button
               type="button"
               layout
@@ -143,8 +162,9 @@ export function MusicPlayer() {
               aria-label={isPlaying ? "Pause music" : "Play music"}
               aria-pressed={isPlaying}
               transition={{ type: "spring", stiffness: 360, damping: 28 }}
+              style={{ backgroundColor: accent }}
               className={cn(
-                "flex h-9 cursor-pointer items-center justify-center rounded-full bg-[#22c55e] text-white shadow-sm transition-colors hover:bg-[#16a34a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
+                "focus-visible:ring-ring flex h-9 cursor-pointer items-center justify-center rounded-full text-white shadow-sm transition-[filter] hover:brightness-110 focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
                 isPlaying ? "gap-2 px-2.5" : "w-9",
               )}
             >
@@ -158,7 +178,7 @@ export function MusicPlayer() {
                     data-paused={!isPlaying}
                     aria-hidden="true"
                   >
-                    {WAVEFORM_HEIGHTS.slice(0, 12).map((h, i) => (
+                    {WAVEFORM_HEIGHTS.slice(0, 10).map((h, i) => (
                       <span
                         key={i}
                         className="music-waveform-bar block w-[2px] rounded-full bg-white"
@@ -170,7 +190,10 @@ export function MusicPlayer() {
                     ))}
                   </div>
                   <span className="font-mono text-[11px] font-medium tabular-nums">
-                    {elapsedSeconds}s
+                    {formatTime(elapsedSeconds)}
+                    {durationSeconds > 0
+                      ? ` / ${formatTime(durationSeconds)}`
+                      : ""}
                   </span>
                 </>
               ) : (
@@ -183,14 +206,47 @@ export function MusicPlayer() {
                 type="button"
                 onClick={handleNext}
                 aria-label="Next song"
-                className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-border bg-background/70 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                title="Next song"
+                className="border-border bg-background/70 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring flex size-8 cursor-pointer items-center justify-center rounded-full border transition-colors focus-visible:ring-2 focus-visible:outline-none"
               >
                 <SkipForward className="size-3.5" />
               </button>
             )}
+
+            <button
+              type="button"
+              onClick={toggleMute}
+              aria-label={isMuted ? "Unmute audio" : "Mute audio"}
+              title={isMuted ? "Unmute" : "Mute"}
+              className="border-border bg-background/70 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring flex size-8 cursor-pointer items-center justify-center rounded-full border transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            >
+              {isMuted ? (
+                <VolumeX className="size-3.5" />
+              ) : (
+                <Volume2 className="size-3.5" />
+              )}
+            </button>
           </div>
         </div>
       </div>
     </div>
   );
+}
+
+function createScrollObserver(
+  node: HTMLDivElement,
+  setIsScrolledPast: (val: boolean) => void,
+) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const entry = entries[0];
+      if (!entry) return;
+      setIsScrolledPast(
+        !entry.isIntersecting && entry.boundingClientRect.top < 0,
+      );
+    },
+    { threshold: 0 },
+  );
+  observer.observe(node);
+  return observer;
 }

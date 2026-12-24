@@ -12,7 +12,6 @@ import {
   Cancel01Icon,
   Car03Icon,
   CheckmarkCircle02Icon,
-  CloudIcon,
   Coffee02Icon,
   ComputerIcon,
   ComputerTerminal01Icon,
@@ -53,7 +52,12 @@ import {
   Wrench01Icon,
 } from "@hugeicons/core-free-icons";
 import type { IconSvgElement } from "@hugeicons/react";
-import { createElement, type CSSProperties, type ReactNode, useId } from "react";
+import {
+  createElement,
+  type CSSProperties,
+  type ReactNode,
+  useId,
+} from "react";
 
 /**
  * islandcn's glyphs: Hugeicons (free set, MIT) drawn for the island. The free set is outline only,
@@ -145,7 +149,8 @@ const grid = 24;
  * glyphs get a little heavier and large ones a little lighter, as type does across sizes:
  * about 2.5 units at 12 pt and 1.6 at 44 pt.
  */
-const strokeAt = (size: number) => Math.round(2 * Math.pow(22 / size, 0.35) * 100) / 100;
+const strokeAt = (size: number) =>
+  Math.round(2 * Math.pow(22 / size, 0.35) * 100) / 100;
 
 const partAt = (parts: GlyphLayer["parts"], index: number): GlyphPart => {
   if (parts === undefined) return "line";
@@ -166,35 +171,72 @@ const placement = (place: GlyphPlacement | undefined) => {
   const stretch = place?.stretch ?? 1;
   const turn = place?.turn ?? 0;
   const sx = scale * (place?.mirror ? -1 : 1);
-  const plain = x === grid / 2 && y === grid / 2 && sx === 1 && scale * stretch === 1 && turn === 0;
+  const plain =
+    x === grid / 2 &&
+    y === grid / 2 &&
+    sx === 1 &&
+    scale * stretch === 1 &&
+    turn === 0;
   return {
-    transform: plain ? undefined : `translate(${x} ${y}) scale(${sx} ${scale * stretch}) rotate(${turn}) translate(${-grid / 2} ${-grid / 2})`,
+    transform: plain
+      ? undefined
+      : `translate(${x} ${y}) scale(${sx} ${scale * stretch}) rotate(${turn}) translate(${-grid / 2} ${-grid / 2})`,
     scale,
     stretched: stretch !== 1,
   };
 };
 
 /** Some elements of a Hugeicons icon, by index. */
-const pick = (icon: IconSvgElement, ...indexes: readonly number[]): IconSvgElement => indexes.flatMap((index) => icon.slice(index, index + 1));
+const pick = (
+  icon: IconSvgElement,
+  ...indexes: readonly number[]
+): IconSvgElement => indexes.flatMap((index) => icon.slice(index, index + 1));
 
 /** One path as an icon: Hugeicons subpaths joined into a closed outline the free set draws open. */
-const pathIcon = (d: string): IconSvgElement => [["path", { d, stroke: "currentColor", strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: "1.5", key: "0" }]];
+const pathIcon = (d: string): IconSvgElement => [
+  [
+    "path",
+    {
+      d,
+      stroke: "currentColor",
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      strokeWidth: "1.5",
+      key: "0",
+    },
+  ],
+];
 
 /**
  * Turns a Hugeicons icon into an islandcn glyph. Exported so an app can draw any of the free set's
  * 4,000+ icons the way the presets draw theirs:
  * `const CartGlyph = glyphFrom("CartGlyph", ShoppingCart01Icon, { parts: "line" })`.
  */
-export const glyphFrom = (name: string, icon: IconSvgElement, recipe: GlyphRecipe = {}): IslandGlyph => {
+export const glyphFrom = (
+  name: string,
+  icon: IconSvgElement,
+  recipe: GlyphRecipe = {},
+): IslandGlyph => {
   const [vx, vy, vw, vh] = recipe.view ?? [0, 0, grid, grid];
-  const layers = [{ icon, parts: recipe.parts, place: recipe.place }, ...(recipe.layers ?? [])].map((layer) => ({
+  const layers = [
+    { icon, parts: recipe.parts, place: recipe.place },
+    ...(recipe.layers ?? []),
+  ].map((layer) => ({
     icon: layer.icon,
     roles: layer.icon.map((_, index) => partAt(layer.parts, index)),
     ...placement(layer.place),
   }));
-  const hasCut = layers.some((layer) => layer.roles.some((role) => role === "cut" || role === "gap" || role === "inlay"));
+  const hasCut = layers.some((layer) =>
+    layer.roles.some(
+      (role) => role === "cut" || role === "gap" || role === "inlay",
+    ),
+  );
 
-  const Drawn = ({ size = 22, color = "currentColor", style }: GlyphDrawingProps) => {
+  const Drawn = ({
+    size = 22,
+    color = "currentColor",
+    style,
+  }: GlyphDrawingProps) => {
     // useId gives colons; mask references want a plain token.
     const id = `icn${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
     // A tighter window draws the ink larger, so the weight follows the size the ink is drawn at.
@@ -204,29 +246,89 @@ export const glyphFrom = (name: string, icon: IconSvgElement, recipe: GlyphRecip
       layers.map((layer, layerIndex) => {
         // Widths are glyph units; a scaled layer divides them back out, a stretched one draws them in
         // screen pixels, so every outline and gap keeps one weight.
-        const width = (units: number) => (layer.stretched ? (units * size) / vw : units / layer.scale);
+        const width = (units: number) =>
+          layer.stretched ? (units * size) / vw : units / layer.scale;
         const effect = layer.stretched ? "non-scaling-stroke" : undefined;
         const elements = layer.icon.flatMap(([tag, attrs], index) => {
           const role = layer.roles[index];
-          const base = { ...attrs, key: index, vectorEffect: effect, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+          const base = {
+            ...attrs,
+            key: index,
+            vectorEffect: effect,
+            strokeLinecap: "round",
+            strokeLinejoin: "round",
+          } as const;
           switch (pass) {
             case "mask":
               if (role === "cut") {
                 const closed = isClosed(tag, attrs);
-                return [createElement(tag, { ...base, fill: closed ? "#000" : "none", stroke: "#000", strokeWidth: width(closed ? 0.01 : line) })];
+                return [
+                  createElement(tag, {
+                    ...base,
+                    fill: closed ? "#000" : "none",
+                    stroke: "#000",
+                    strokeWidth: width(closed ? 0.01 : line),
+                  }),
+                ];
               }
-              if (role === "gap") return [createElement(tag, { ...base, fill: "none", stroke: "#000", strokeWidth: width(line * 3) })];
-              if (role === "inlay") return [createElement(tag, { ...base, fill: "none", stroke: "#000", strokeWidth: width(line * 2) })];
+              if (role === "gap")
+                return [
+                  createElement(tag, {
+                    ...base,
+                    fill: "none",
+                    stroke: "#000",
+                    strokeWidth: width(line * 3),
+                  }),
+                ];
+              if (role === "inlay")
+                return [
+                  createElement(tag, {
+                    ...base,
+                    fill: "none",
+                    stroke: "#000",
+                    strokeWidth: width(line * 2),
+                  }),
+                ];
               return [];
             case "fill":
-              if (role === "fill") return [createElement(tag, { ...base, fill: "currentColor", stroke: "none" })];
-              if (role === "heavy") return [createElement(tag, { ...base, fill: "currentColor", stroke: "currentColor", strokeWidth: width(line) })];
+              if (role === "fill")
+                return [
+                  createElement(tag, {
+                    ...base,
+                    fill: "currentColor",
+                    stroke: "none",
+                  }),
+                ];
+              if (role === "heavy")
+                return [
+                  createElement(tag, {
+                    ...base,
+                    fill: "currentColor",
+                    stroke: "currentColor",
+                    strokeWidth: width(line),
+                  }),
+                ];
               return [];
             case "line":
-              if (role === "line" || role === "gap") return [createElement(tag, { ...base, fill: "none", stroke: "currentColor", strokeWidth: width(line) })];
+              if (role === "line" || role === "gap")
+                return [
+                  createElement(tag, {
+                    ...base,
+                    fill: "none",
+                    stroke: "currentColor",
+                    strokeWidth: width(line),
+                  }),
+                ];
               return [];
             case "inlay":
-              if (role === "inlay") return [createElement(tag, { ...base, fill: "currentColor", stroke: "none" })];
+              if (role === "inlay")
+                return [
+                  createElement(tag, {
+                    ...base,
+                    fill: "currentColor",
+                    stroke: "none",
+                  }),
+                ];
               return [];
             default: {
               const exhaustive: never = pass;
@@ -249,11 +351,30 @@ export const glyphFrom = (name: string, icon: IconSvgElement, recipe: GlyphRecip
         fill="none"
         strokeLinecap="round"
         strokeLinejoin="round"
-        style={{ display: "block", flex: "none", color, overflow: "visible", ...style }}
+        style={{
+          display: "block",
+          flex: "none",
+          color,
+          overflow: "visible",
+          ...style,
+        }}
       >
         {hasCut ? (
-          <mask id={`${id}-cut`} maskUnits="userSpaceOnUse" x={-grid} y={-grid} width={grid * 3} height={grid * 3}>
-            <rect x={-grid} y={-grid} width={grid * 3} height={grid * 3} fill="#fff" />
+          <mask
+            id={`${id}-cut`}
+            maskUnits="userSpaceOnUse"
+            x={-grid}
+            y={-grid}
+            width={grid * 3}
+            height={grid * 3}
+          >
+            <rect
+              x={-grid}
+              y={-grid}
+              width={grid * 3}
+              height={grid * 3}
+              fill="#fff"
+            />
             {draw("mask")}
           </mask>
         ) : null}
@@ -263,11 +384,18 @@ export const glyphFrom = (name: string, icon: IconSvgElement, recipe: GlyphRecip
       </svg>
     );
   };
-  return Object.assign(Drawn, { islandGlyph: true as const, displayName: name, icon });
+  return Object.assign(Drawn, {
+    islandGlyph: true as const,
+    displayName: name,
+    icon,
+  });
 };
 
 /** A square window centred on the grid that draws `inkUnits` of ink at `share` of the box: the transport row's glyphs are drawn to measured ink sizes. */
-const centredView = (inkUnits: number, share: number): readonly [number, number, number, number] => {
+const centredView = (
+  inkUnits: number,
+  share: number,
+): readonly [number, number, number, number] => {
   const side = Math.round((inkUnits / share) * 100) / 100;
   const start = Math.round((grid / 2 - side / 2) * 100) / 100;
   return [start, start, side, side];
@@ -276,16 +404,25 @@ const centredView = (inkUnits: number, share: number): readonly [number, number,
 // Timing and media
 
 /** A stopwatch, solid, its hand cut out. */
-export const TimerGlyph = glyphFrom("TimerGlyph", StopWatchIcon, { parts: ["heavy", "line", "cut"] });
+export const TimerGlyph = glyphFrom("TimerGlyph", StopWatchIcon, {
+  parts: ["heavy", "line", "cut"],
+});
 
 /**
  * The play triangle: Triangle01's outline turned to point right and scaled to Pause's 16 unit
  * height (its outline spans 19.9 units across), set 1.2 units right of centre so it looks centred
  * beside Pause, as a play button's triangle sits. Hugeicons' own Play is a rounded blob.
  */
-const playPlace = { at: [12.4, 12], scale: 0.8, turn: 90 } as const satisfies GlyphPlacement;
+const playPlace = {
+  at: [12.4, 12],
+  scale: 0.8,
+  turn: 90,
+} as const satisfies GlyphPlacement;
 
-export const PlayGlyph = glyphFrom("PlayGlyph", pick(Triangle01Icon, 0), { parts: "fill", place: playPlace });
+export const PlayGlyph = glyphFrom("PlayGlyph", pick(Triangle01Icon, 0), {
+  parts: "fill",
+  place: playPlace,
+});
 
 export const PauseGlyph = glyphFrom("PauseGlyph", PauseIcon, { parts: "fill" });
 
@@ -294,19 +431,32 @@ export const StopGlyph = glyphFrom("StopGlyph", StopIcon, { parts: "fill" });
 export const CloseGlyph = glyphFrom("CloseGlyph", Cancel01Icon);
 
 /** Skip to the next track: a solid triangle against a bar. ForwardGlyph is for seeking. */
-export const NextTrackGlyph = glyphFrom("NextTrackGlyph", NextIcon, { parts: ["fill", "line"] });
+export const NextTrackGlyph = glyphFrom("NextTrackGlyph", NextIcon, {
+  parts: ["fill", "line"],
+});
 
 /** Back to the previous track: a bar against a solid triangle. BackwardGlyph is for seeking. */
-export const PreviousTrackGlyph = glyphFrom("PreviousTrackGlyph", PreviousIcon, { parts: ["fill", "line"] });
+export const PreviousTrackGlyph = glyphFrom(
+  "PreviousTrackGlyph",
+  PreviousIcon,
+  { parts: ["fill", "line"] },
+);
 
 /** Seek forward: two solid triangles, the first one's tip against the second one's back. */
-export const ForwardGlyph = glyphFrom("ForwardGlyph", FastForwardIcon, { parts: "fill" });
+export const ForwardGlyph = glyphFrom("ForwardGlyph", FastForwardIcon, {
+  parts: "fill",
+});
 
 /** Seek back: `ForwardGlyph` mirrored. The free set's Rewind has rounded lobes that read as blobs. */
-export const BackwardGlyph = glyphFrom("BackwardGlyph", FastForwardIcon, { parts: "fill", place: { mirror: true } });
+export const BackwardGlyph = glyphFrom("BackwardGlyph", FastForwardIcon, {
+  parts: "fill",
+  place: { mirror: true },
+});
 
 /** Two beamed notes: solid heads on outline stems, so the heads stay apart. */
-export const MusicGlyph = glyphFrom("MusicGlyph", MusicNote03Icon, { parts: ["fill", "fill", "line", "line"] });
+export const MusicGlyph = glyphFrom("MusicGlyph", MusicNote03Icon, {
+  parts: ["fill", "fill", "line", "line"],
+});
 
 /*
  * The music player's transport row, drawn for one box size each so the expanded now-playing row
@@ -318,54 +468,83 @@ export const MusicGlyph = glyphFrom("MusicGlyph", MusicNote03Icon, { parts: ["fi
 /** Pause's bars span 4 to 20 units, and the play triangle is scaled to the same height, so they share one window. */
 const playerView = centredView(16, 27.6 / 30);
 
-export const PlayerPauseGlyph = glyphFrom("PlayerPauseGlyph", PauseIcon, { parts: "fill", view: playerView });
+export const PlayerPauseGlyph = glyphFrom("PlayerPauseGlyph", PauseIcon, {
+  parts: "fill",
+  view: playerView,
+});
 
-export const PlayerPlayGlyph = glyphFrom("PlayerPlayGlyph", pick(Triangle01Icon, 0), { parts: "fill", place: playPlace, view: playerView });
+export const PlayerPlayGlyph = glyphFrom(
+  "PlayerPlayGlyph",
+  pick(Triangle01Icon, 0),
+  { parts: "fill", place: playPlace, view: playerView },
+);
 
 /** FastForward spans 3.25 to 20.75 units, centred. */
 const skipView = centredView(17.5, 31.5 / 34);
 
 /** Next track: two solid triangles, the first one's tip against the second one's back. */
-export const PlayerForwardGlyph = glyphFrom("PlayerForwardGlyph", FastForwardIcon, { parts: "fill", view: skipView });
+export const PlayerForwardGlyph = glyphFrom(
+  "PlayerForwardGlyph",
+  FastForwardIcon,
+  { parts: "fill", view: skipView },
+);
 
 /** Previous track: `PlayerForwardGlyph` mirrored. */
-export const PlayerBackGlyph = glyphFrom("PlayerBackGlyph", FastForwardIcon, { parts: "fill", place: { mirror: true }, view: skipView });
+export const PlayerBackGlyph = glyphFrom("PlayerBackGlyph", FastForwardIcon, {
+  parts: "fill",
+  place: { mirror: true },
+  view: skipView,
+});
 
 /**
  * Where the sound plays: a solid speaker with two sound waves, stretched 1.35 times taller about the
  * speaker's middle (to 13.5 units, near the old drawing's measured height) without thickening them.
  * The icon spans 2 to 22 units across.
  */
-export const AudioOutputGlyph = glyphFrom("AudioOutputGlyph", pick(VolumeHighIcon, 0), {
-  parts: "fill",
-  layers: [{ icon: pick(VolumeHighIcon, 1, 2), place: { stretch: 1.35 } }],
-  view: centredView(21, 21 / 27.5),
-});
+export const AudioOutputGlyph = glyphFrom(
+  "AudioOutputGlyph",
+  pick(VolumeHighIcon, 0),
+  {
+    parts: "fill",
+    layers: [{ icon: pick(VolumeHighIcon, 1, 2), place: { stretch: 1.35 } }],
+    view: centredView(21, 21 / 27.5),
+  },
+);
 
 // Calls
 
 /** A handset held to the ear, solid. */
-export const PhoneGlyph = glyphFrom("PhoneGlyph", Call02Icon, { parts: "fill" });
+export const PhoneGlyph = glyphFrom("PhoneGlyph", Call02Icon, {
+  parts: "fill",
+});
 
 /**
  * A handset put down, for ending or declining a call: CallEnd02's handset without its arrow, moved
  * down to the centre. Its grip is an open arc between the pads, so it is "heavy": filled, with the
  * grip drawn at the island weight.
  */
-export const HangUpGlyph = glyphFrom("HangUpGlyph", pick(CallEnd02Icon, 0), { parts: "heavy", place: { at: [12, 16] } });
+export const HangUpGlyph = glyphFrom("HangUpGlyph", pick(CallEnd02Icon, 0), {
+  parts: "heavy",
+  place: { at: [12, 16] },
+});
 
 // Status
 
 export const CheckGlyph = glyphFrom("CheckGlyph", Tick02Icon);
 
-export const CheckCircleGlyph = glyphFrom("CheckCircleGlyph", CheckmarkCircle02Icon);
+export const CheckCircleGlyph = glyphFrom(
+  "CheckCircleGlyph",
+  CheckmarkCircle02Icon,
+);
 
 export const WarningGlyph = glyphFrom("WarningGlyph", Alert02Icon);
 
 export const BellGlyph = glyphFrom("BellGlyph", Notification01Icon);
 
 /** A round speech bubble, solid. */
-export const MessageGlyph = glyphFrom("MessageGlyph", MessageCircleIcon, { parts: "fill" });
+export const MessageGlyph = glyphFrom("MessageGlyph", MessageCircleIcon, {
+  parts: "fill",
+});
 
 // Transfer and files
 
@@ -380,13 +559,22 @@ const cloudContour = pathIcon(
 /** A solid cloud with an arrow up cut out of it: ArrowUp02 at 0.55, low in the cloud. */
 export const UploadGlyph = glyphFrom("UploadGlyph", cloudContour, {
   parts: "fill",
-  layers: [{ icon: ArrowUp02Icon, parts: "cut", place: { at: [12, 13.6], scale: 0.55 } }],
+  layers: [
+    {
+      icon: ArrowUp02Icon,
+      parts: "cut",
+      place: { at: [12, 13.6], scale: 0.55 },
+    },
+  ],
 });
 
 export const ArrowUpGlyph = glyphFrom("ArrowUpGlyph", ArrowUp02Icon);
 
 /** A page with its corner folded and a plus at the foot. */
-export const DocumentPlusGlyph = glyphFrom("DocumentPlusGlyph", FilePlusCornerIcon);
+export const DocumentPlusGlyph = glyphFrom(
+  "DocumentPlusGlyph",
+  FilePlusCornerIcon,
+);
 
 export const PackageGlyph = glyphFrom("PackageGlyph", PackageIcon);
 
@@ -405,28 +593,43 @@ export const SearchGlyph = glyphFrom("SearchGlyph", Search01Icon);
 export const GlobeGlyph = glyphFrom("GlobeGlyph", Globe02Icon);
 
 /** A spanner, solid. */
-export const WrenchGlyph = glyphFrom("WrenchGlyph", Wrench01Icon, { parts: "fill" });
+export const WrenchGlyph = glyphFrom("WrenchGlyph", Wrench01Icon, {
+  parts: "fill",
+});
 
-export const GitMergeRequestGlyph = glyphFrom("GitMergeRequestGlyph", GitPullRequestIcon);
+export const GitMergeRequestGlyph = glyphFrom(
+  "GitMergeRequestGlyph",
+  GitPullRequestIcon,
+);
 
 /** Four-point sparkles, solid. */
-export const SparkleGlyph = glyphFrom("SparkleGlyph", SparklesIcon, { parts: "fill" });
+export const SparkleGlyph = glyphFrom("SparkleGlyph", SparklesIcon, {
+  parts: "fill",
+});
 
 // Recording
 
 /** A solid capsule on an outline stand. */
-export const MicrophoneGlyph = glyphFrom("MicrophoneGlyph", Mic01Icon, { parts: ["fill", "line"] });
+export const MicrophoneGlyph = glyphFrom("MicrophoneGlyph", Mic01Icon, {
+  parts: ["fill", "line"],
+});
 
 /** A screen with a solid recording dot in it: Computer's outline, and Record at 0.3 in the middle of the screen. */
 export const ScreenRecordGlyph = glyphFrom("ScreenRecordGlyph", ComputerIcon, {
-  layers: [{ icon: RecordIcon, parts: "fill", place: { at: [12, 10], scale: 0.3 } }],
+  layers: [
+    { icon: RecordIcon, parts: "fill", place: { at: [12, 10], scale: 0.3 } },
+  ],
 });
 
 /** A solid camera body and lens, the viewfinder mark cut out. */
-export const VideoGlyph = glyphFrom("VideoGlyph", Video02Icon, { parts: ["cut", "fill", "fill"] });
+export const VideoGlyph = glyphFrom("VideoGlyph", Video02Icon, {
+  parts: ["cut", "fill", "fill"],
+});
 
 /** A solid recording dot. */
-export const RecordGlyph = glyphFrom("RecordGlyph", RecordIcon, { parts: "fill" });
+export const RecordGlyph = glyphFrom("RecordGlyph", RecordIcon, {
+  parts: "fill",
+});
 
 export const HeadphonesGlyph = glyphFrom("HeadphonesGlyph", HeadphonesIcon);
 
@@ -445,7 +648,9 @@ const carBody = pathIcon(
  * The two windows as holes: the regions Car03's roof, rear edge, windshield, window line (y 10) and
  * pillar (x 9) enclose, each drawn 1.4 units in from them so the body keeps an even rim.
  */
-const carWindows = pathIcon("M4.4 6.4H7.9V8.6H3.6Z M10.1 6.4H13.3C14.2 6.6 14.9 7.4 15.8 8.6H10.1Z");
+const carWindows = pathIcon(
+  "M4.4 6.4H7.9V8.6H3.6Z M10.1 6.4H13.3C14.2 6.6 14.9 7.4 15.8 8.6H10.1Z",
+);
 
 /** A car in profile, solid: Car03's body filled, its windows cut out, and its wheels set in with a gap. */
 export const CarGlyph = glyphFrom("CarGlyph", carBody, {
@@ -457,18 +662,24 @@ export const CarGlyph = glyphFrom("CarGlyph", carBody, {
 });
 
 /** A map pin, solid, with a round hole. */
-export const PinGlyph = glyphFrom("PinGlyph", Location01Icon, { parts: ["fill", "cut"] });
+export const PinGlyph = glyphFrom("PinGlyph", Location01Icon, {
+  parts: ["fill", "cut"],
+});
 
 /** A house with its door, both outlines. */
 export const HouseGlyph = glyphFrom("HouseGlyph", Home03Icon);
 
 /** A parcel, solid: Package02's box filled, its lid seam, tape and label cut out. */
-export const ParcelGlyph = glyphFrom("ParcelGlyph", Package02Icon, { parts: ["cut", "fill", "cut", "cut", "cut"] });
+export const ParcelGlyph = glyphFrom("ParcelGlyph", Package02Icon, {
+  parts: ["cut", "fill", "cut", "cut", "cut"],
+});
 
 export const BicycleGlyph = glyphFrom("BicycleGlyph", Bicycle01Icon);
 
 /** An airliner, solid. */
-export const AirplaneGlyph = glyphFrom("AirplaneGlyph", Airplane01Icon, { parts: "fill" });
+export const AirplaneGlyph = glyphFrom("AirplaneGlyph", Airplane01Icon, {
+  parts: "fill",
+});
 
 // Food
 
@@ -483,7 +694,9 @@ export const PhoneDeviceGlyph = glyphFrom("PhoneDeviceGlyph", SmartPhone01Icon);
 export const TabletGlyph = glyphFrom("TabletGlyph", Tablet01Icon);
 
 /** A laptop: the screen an outline on a solid base. */
-export const LaptopGlyph = glyphFrom("LaptopGlyph", LaptopIcon, { parts: ["line", "fill"] });
+export const LaptopGlyph = glyphFrom("LaptopGlyph", LaptopIcon, {
+  parts: ["line", "fill"],
+});
 
 export const DesktopGlyph = glyphFrom("DesktopGlyph", ComputerIcon);
 
@@ -491,12 +704,17 @@ export const DesktopGlyph = glyphFrom("DesktopGlyph", ComputerIcon);
 
 export const BoltGlyph = glyphFrom("BoltGlyph", FlashIcon, { parts: "fill" });
 
-export const BatteryChargingGlyph = glyphFrom("BatteryChargingGlyph", BatteryCharging01Icon);
+export const BatteryChargingGlyph = glyphFrom(
+  "BatteryChargingGlyph",
+  BatteryCharging01Icon,
+);
 
 export const AlarmGlyph = glyphFrom("AlarmGlyph", AlarmClockIcon);
 
 /** A heart, solid. */
-export const HeartGlyph = glyphFrom("HeartGlyph", FavouriteIcon, { parts: "fill" });
+export const HeartGlyph = glyphFrom("HeartGlyph", FavouriteIcon, {
+  parts: "fill",
+});
 
 /** A five-point star, solid, as a rating draws it. */
 export const StarGlyph = glyphFrom("StarGlyph", StarIcon, { parts: "fill" });

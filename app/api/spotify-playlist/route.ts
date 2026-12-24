@@ -1,7 +1,7 @@
 import type { MusicTrack } from "@/config/music";
+import { NextResponse } from "next/server";
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
@@ -60,7 +60,10 @@ function resolveLocalMusicPath(title: string): string | null {
   return existsSync(filePath) ? `/music/${slug}.mp3` : null;
 }
 
-function mapTrackNode(t: SpotifyTrackNode | null | undefined, idx: number): MusicTrack | null {
+function mapTrackNode(
+  t: SpotifyTrackNode | null | undefined,
+  idx: number,
+): MusicTrack | null {
   if (!t?.id || !t.name) return null;
   const artist =
     t.artists
@@ -138,7 +141,7 @@ async function fetchFromEmbed(playlistId: string): Promise<MusicTrack[]> {
 
     const entity = json.props?.pageProps?.state?.data?.entity;
     const fallbackCoverUrl = entity?.coverArt?.sources?.[0]?.url;
-    const list = (entity?.trackList ?? []).slice(0, 20);
+    const list = (entity?.trackList ?? []).slice(0, 100);
 
     const resolved = await Promise.all(
       list.map(async (entry, idx): Promise<MusicTrack | null> => {
@@ -193,7 +196,7 @@ export async function GET(request: Request) {
       if (token) {
         for (const endpoint of ["items", "tracks"] as const) {
           const res = await fetch(
-            `https://api.spotify.com/v1/playlists/${encodeURIComponent(playlistId)}/${endpoint}?limit=20`,
+            `https://api.spotify.com/v1/playlists/${encodeURIComponent(playlistId)}/${endpoint}?limit=100`,
             {
               headers: { Authorization: `Bearer ${token}` },
               next: { revalidate: 3600 },
@@ -203,9 +206,7 @@ export async function GET(request: Request) {
           if (res.ok) {
             const payload = (await res.json()) as SpotifyPlaylistItemsResponse;
             const tracks = (payload.items ?? [])
-              .map((entry, idx) =>
-                mapTrackNode(entry.item ?? entry.track, idx),
-              )
+              .map((entry, idx) => mapTrackNode(entry.item ?? entry.track, idx))
               .filter((t): t is MusicTrack => t !== null);
             if (tracks.length > 0) {
               return NextResponse.json(
@@ -237,7 +238,11 @@ export async function GET(request: Request) {
     }
 
     return NextResponse.json(
-      { tracks: [], configured: true, error: "Could not load Spotify playlist" },
+      {
+        tracks: [],
+        configured: true,
+        error: "Could not load Spotify playlist",
+      },
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch {

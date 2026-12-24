@@ -3,7 +3,10 @@ import { PaperFrame } from "@/components/shared/paper-frame";
 import { ArrowUpRight } from "@/components/shared/site-icons";
 import { getEnabledBooks } from "@/config/books";
 import { musicTracks } from "@/config/music";
-import { getFavouriteMedia, type ResolvedFavouriteMedia } from "@/lib/favourites";
+import {
+  getFavouriteMedia,
+  type ResolvedFavouriteMedia,
+} from "@/lib/favourites";
 import { ArrowLeft, Film, Music2 } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -24,7 +27,7 @@ function MediaGrid({ items }: { items: ResolvedFavouriteMedia[] }) {
           href={item.searchUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex flex-col gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          className="group focus-visible:outline-ring flex flex-col gap-2 focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           <PaperFrame className="bg-muted/20 relative aspect-[2/3] w-full overflow-hidden">
             {item.posterUrl ? (
@@ -43,7 +46,7 @@ function MediaGrid({ items }: { items: ResolvedFavouriteMedia[] }) {
               </div>
             )}
           </PaperFrame>
-          <h3 className="text-foreground group-hover:text-primary inline-flex items-center gap-1 text-sm font-medium leading-snug transition-colors">
+          <h3 className="text-foreground group-hover:text-primary inline-flex items-center gap-1 text-sm leading-snug font-medium transition-colors">
             <span className="line-clamp-1">{item.title}</span>
             <ArrowUpRight className="size-3 shrink-0 opacity-0 transition-opacity group-hover:opacity-80" />
           </h3>
@@ -115,7 +118,7 @@ export default async function FavouritesPage() {
                 href={book.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                className="group focus-visible:outline-ring flex flex-col gap-2 focus-visible:outline-2 focus-visible:outline-offset-4"
               >
                 <PaperFrame className="bg-muted/20 aspect-[2/3] w-full overflow-hidden">
                   <Image
@@ -127,7 +130,7 @@ export default async function FavouritesPage() {
                   />
                 </PaperFrame>
                 <div>
-                  <h3 className="text-foreground group-hover:text-primary line-clamp-1 text-sm font-medium leading-snug transition-colors">
+                  <h3 className="text-foreground group-hover:text-primary line-clamp-1 text-sm leading-snug font-medium transition-colors">
                     {book.title}
                   </h3>
                   <p className="text-muted-foreground font-mono text-xs">
@@ -151,7 +154,7 @@ export default async function FavouritesPage() {
                 rel="noopener noreferrer"
                 className="group border-border bg-card/50 hover:bg-muted/30 flex items-center gap-3 rounded-xl border p-2.5 transition-colors"
               >
-                <div className="relative size-12 shrink-0 overflow-hidden rounded-lg border bg-muted">
+                <div className="bg-muted relative size-12 shrink-0 overflow-hidden rounded-lg border">
                   {song.coverUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img

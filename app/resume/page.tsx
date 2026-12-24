@@ -18,8 +18,8 @@ import Link from "next/link";
 import { FaLinkedin } from "react-icons/fa6";
 
 export const metadata: Metadata = {
-  title: "CV",
-  description: "CV of Swapnil Mahadik — Full-Stack Developer.",
+  title: "Resume",
+  description: "Resume of Swapnil Mahadik — Full-Stack Developer.",
 };
 
 const SKILLS = [
@@ -119,7 +119,7 @@ export default function ResumePage() {
               </Link>
               <a
                 href="/resume.pdf"
-                download="Swapnil-Mahadik-CV.pdf"
+                download="Swapnil-Mahadik-Resume.pdf"
                 className="bg-foreground text-background inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 font-mono text-xs font-medium transition-opacity hover:opacity-90"
               >
                 <Download className="size-3.5" />
@@ -239,7 +239,9 @@ export default function ResumePage() {
                 <div>
                   <div className="flex flex-col justify-between gap-0.5 sm:flex-row sm:items-baseline">
                     <p>
-                      <strong className="font-bold">Web Developer Intern</strong>
+                      <strong className="font-bold">
+                        Web Developer Intern
+                      </strong>
                       , Zencommerce India{" "}
                       <a
                         href="https://zencommerce.in"
@@ -396,9 +398,9 @@ export default function ResumePage() {
                     <strong className="font-bold">
                       referral system, wallet &amp; donation management
                     </strong>
-                    , and AWS services (S3, SES, SNS). Implemented Redis caching,
-                    background job processing (Bull Queue), and CI/CD with
-                    GitHub Actions.
+                    , and AWS services (S3, SES, SNS). Implemented Redis
+                    caching, background job processing (Bull Queue), and CI/CD
+                    with GitHub Actions.
                   </p>
                 </div>
               </div>
@@ -419,7 +421,8 @@ export default function ResumePage() {
                     , Pillai HOC college Rasayani
                   </p>
                   <p className="text-[12px]">
-                    2017 – 2020 | <span className="italic">Rasayani, India</span>
+                    2017 – 2020 |{" "}
+                    <span className="italic">Rasayani, India</span>
                   </p>
                 </div>
                 <div className="flex flex-col justify-between gap-0.5 sm:flex-row sm:items-baseline">

@@ -4,7 +4,6 @@ import type {
   Activity,
   ActivityContent,
   ActivityHandle,
-  ActivityOptions,
   ActivityUpdate,
   ExpandReason,
   IslandApi,
@@ -51,26 +50,46 @@ export interface IslandScene {
   detached: Activity | null;
 }
 
-const byPriority = (a: Activity, b: Activity) => b.priority - a.priority || a.order - b.order;
+const byPriority = (a: Activity, b: Activity) =>
+  b.priority - a.priority || a.order - b.order;
 
 /** Content identity of an activity: a crossfade update bumps its revision, so its layer is replaced. */
-const keyOf = (activity: Activity) => (activity.revision > 0 ? `${activity.id}#${activity.revision}` : activity.id);
+const keyOf = (activity: Activity) =>
+  activity.revision > 0 ? `${activity.id}#${activity.revision}` : activity.id;
 
 /** The activity of `group` on show: the one brought forward, else the first started. */
-const shownOf = (snapshot: Pick<IslandSnapshot, "activities" | "front">, group: string) => {
+const shownOf = (
+  snapshot: Pick<IslandSnapshot, "activities" | "front">,
+  group: string,
+) => {
   const members = snapshot.activities.filter((a) => a.group === group);
   const forward = snapshot.front[group];
-  if (forward !== undefined && members.some((a) => a.id === forward)) return forward;
-  return members.reduce<Activity | null>((first, a) => (first === null || a.order < first.order ? a : first), null)?.id ?? null;
+  if (forward !== undefined && members.some((a) => a.id === forward))
+    return forward;
+  return (
+    members.reduce<Activity | null>(
+      (first, a) => (first === null || a.order < first.order ? a : first),
+      null,
+    )?.id ?? null
+  );
 };
 
 /** Whether an activity shows: ungrouped ones always, grouped ones in turn and never mid-handoff. */
-export const isShown = (snapshot: Pick<IslandSnapshot, "activities" | "front" | "handoff">, activity: Activity) =>
-  activity.group === null || (snapshot.handoff !== activity.group && shownOf(snapshot, activity.group) === activity.id);
+export const isShown = (
+  snapshot: Pick<IslandSnapshot, "activities" | "front" | "handoff">,
+  activity: Activity,
+) =>
+  activity.group === null ||
+  (snapshot.handoff !== activity.group &&
+    shownOf(snapshot, activity.group) === activity.id);
 
 export const deriveScene = (snapshot: IslandSnapshot): IslandScene => {
-  const [first, second] = snapshot.activities.filter((a) => isShown(snapshot, a));
-  const expanded = snapshot.expanded ? snapshot.activities.find((a) => a.id === snapshot.expanded?.id) : undefined;
+  const [first, second] = snapshot.activities.filter((a) =>
+    isShown(snapshot, a),
+  );
+  const expanded = snapshot.expanded
+    ? snapshot.activities.find((a) => a.id === snapshot.expanded?.id)
+    : undefined;
   if (expanded) {
     return {
       presentation: { kind: "expanded", ...expanded.content.expanded },
@@ -81,7 +100,13 @@ export const deriveScene = (snapshot: IslandSnapshot): IslandScene => {
     };
   }
   if (!first) {
-    return { presentation: { kind: "idle" }, contentKey: "idle", label: "", primary: null, detached: null };
+    return {
+      presentation: { kind: "idle" },
+      contentKey: "idle",
+      label: "",
+      primary: null,
+      detached: null,
+    };
   }
   if (!second) {
     return {
@@ -99,7 +124,10 @@ export const deriveScene = (snapshot: IslandSnapshot): IslandScene => {
       kind: "minimal",
       attached: minimalOf(first.content),
       detached: minimalOf(second.content),
-      split: { attached: first.content.compact ?? {}, detached: second.content.compact ?? {} },
+      split: {
+        attached: first.content.compact ?? {},
+        detached: second.content.compact ?? {},
+      },
     },
     contentKey: `minimal:${keyOf(first)}:${keyOf(second)}`,
     label: `${first.label}, ${second.label}`,
@@ -108,12 +136,20 @@ export const deriveScene = (snapshot: IslandSnapshot): IslandScene => {
   };
 };
 
-const minimalOf = (content: ActivityContent) => content.minimal ?? content.compact?.leading ?? null;
+const minimalOf = (content: ActivityContent) =>
+  content.minimal ?? content.compact?.leading ?? null;
 
-const mergeContent = (content: ActivityContent, update: ActivityUpdate): ActivityContent => ({
-  compact: update.compact ? { ...content.compact, ...update.compact } : content.compact,
+const mergeContent = (
+  content: ActivityContent,
+  update: ActivityUpdate,
+): ActivityContent => ({
+  compact: update.compact
+    ? { ...content.compact, ...update.compact }
+    : content.compact,
   minimal: "minimal" in update ? update.minimal : content.minimal,
-  expanded: update.expanded ? { ...content.expanded, ...update.expanded } : content.expanded,
+  expanded: update.expanded
+    ? { ...content.expanded, ...update.expanded }
+    : content.expanded,
 });
 
 export interface IslandStore {
@@ -133,7 +169,10 @@ export interface IslandStore {
   release(options?: { cancel?: boolean }): void;
 }
 
-export const createIslandStore = (options: { clock: IslandClock; motion: () => IslandMotion }): IslandStore => {
+export const createIslandStore = (options: {
+  clock: IslandClock;
+  motion: () => IslandMotion;
+}): IslandStore => {
   const { clock } = options;
   let snapshot: IslandSnapshot = {
     activities: [],
@@ -149,7 +188,12 @@ export const createIslandStore = (options: { clock: IslandClock; motion: () => I
   /** Timers of the press in progress (decide, expand, spring back). */
   let pressTimers: (() => void)[] = [];
   /** The press in progress: what is held, when it went down, and whether it became a long-press. */
-  let holding: { target: PressTarget; at: number; long: boolean; activityId: string | null } | null = null;
+  let holding: {
+    target: PressTarget;
+    at: number;
+    long: boolean;
+    activityId: string | null;
+  } | null = null;
   const cancelHold = () => {
     for (const cancel of pressTimers) cancel();
     pressTimers = [];
@@ -167,12 +211,23 @@ export const createIslandStore = (options: { clock: IslandClock; motion: () => I
   const listeners = new Set<() => void>();
 
   // `at` lets timers stamp the exact time they were due, so stepped captures stay exact.
-  const commit = (next: Omit<IslandSnapshot, "changeId" | "changedAt" | "instant">, at = clock.now()) => {
+  const commit = (
+    next: Omit<IslandSnapshot, "changeId" | "changedAt" | "instant">,
+    at = clock.now(),
+  ) => {
     const before = deriveScene(snapshot);
-    const draft: IslandSnapshot = { ...next, changeId: snapshot.changeId, changedAt: snapshot.changedAt, instant: snapshot.instant };
+    const draft: IslandSnapshot = {
+      ...next,
+      changeId: snapshot.changeId,
+      changedAt: snapshot.changedAt,
+      instant: snapshot.instant,
+    };
     const after = deriveScene(draft);
     const shown = before.contentKey !== after.contentKey;
-    snapshot = shown || instant ? { ...draft, changeId: snapshot.changeId + 1, changedAt: at, instant } : draft;
+    snapshot =
+      shown || instant
+        ? { ...draft, changeId: snapshot.changeId + 1, changedAt: at, instant }
+        : draft;
     for (const listener of [...listeners]) listener();
   };
 
@@ -186,7 +241,10 @@ export const createIslandStore = (options: { clock: IslandClock; motion: () => I
   const returnAt = (id: string, at: number) => {
     alertTimers.push(
       clock.at(at, (due) => {
-        if (snapshot.expanded?.id === id && snapshot.expanded.reason === "alert") {
+        if (
+          snapshot.expanded?.id === id &&
+          snapshot.expanded.reason === "alert"
+        ) {
           commit({ ...snapshot, expanded: null }, due);
         }
       }),
@@ -213,12 +271,24 @@ export const createIslandStore = (options: { clock: IslandClock; motion: () => I
     // Held-out swap-t2: the shown activity leaves to idle (the dismiss motion), the island stays
     // empty, then the alerting one expands from idle; the alert window counts from the departure,
     // and the one that left does not come back.
-    commit({ ...snapshot, expanded: null, handoff: group, front: { ...snapshot.front, [group]: id } });
+    commit({
+      ...snapshot,
+      expanded: null,
+      handoff: group,
+      front: { ...snapshot.front, [group]: id },
+    });
     const expandAt = now + m.group.handoff * 1000;
     alertTimers.push(
       clock.at(expandAt, (due) => {
-        if (snapshot.handoff !== group || !snapshot.activities.some((a) => a.id === id)) return;
-        commit({ ...snapshot, handoff: null, expanded: { id, reason: "alert" } }, due);
+        if (
+          snapshot.handoff !== group ||
+          !snapshot.activities.some((a) => a.id === id)
+        )
+          return;
+        commit(
+          { ...snapshot, handoff: null, expanded: { id, reason: "alert" } },
+          due,
+        );
       }),
     );
     returnAt(id, now + m.group.window * 1000);
@@ -243,13 +313,20 @@ export const createIslandStore = (options: { clock: IslandClock; motion: () => I
         label: start.label ?? start.id,
         priority: start.priority ?? 0,
         order: nextOrder++,
-        content: { compact: start.compact, minimal: start.minimal, expanded: start.expanded },
+        content: {
+          compact: start.compact,
+          minimal: start.minimal,
+          expanded: start.expanded,
+        },
         onPress: start.onPress ?? null,
         revision: 0,
         group: start.group ?? null,
       };
       const idle = snapshot.activities.length === 0;
-      commit({ ...snapshot, activities: [...snapshot.activities, activity].sort(byPriority) });
+      commit({
+        ...snapshot,
+        activities: [...snapshot.activities, activity].sort(byPriority),
+      });
       if (start.alert) alert(start.id, idle);
       return handle(start.id);
     },
@@ -263,15 +340,32 @@ export const createIslandStore = (options: { clock: IslandClock; motion: () => I
         priority: update.priority ?? found.priority,
         onPress: "onPress" in update ? (update.onPress ?? null) : found.onPress,
         content: mergeContent(found.content, update),
-        revision: update.transition === "crossfade" ? found.revision + 1 : found.revision,
+        revision:
+          update.transition === "crossfade"
+            ? found.revision + 1
+            : found.revision,
       };
       const replace = (activity: Activity) =>
-        commit({ ...snapshot, activities: snapshot.activities.map((a) => (a.id === id ? activity : a)).sort(byPriority) });
-      const changesContent = update.compact !== undefined || update.expanded !== undefined || "minimal" in update;
+        commit({
+          ...snapshot,
+          activities: snapshot.activities
+            .map((a) => (a.id === id ? activity : a))
+            .sort(byPriority),
+        });
+      const changesContent =
+        update.compact !== undefined ||
+        update.expanded !== undefined ||
+        "minimal" in update;
       const delay = options.motion().alertContentDelay;
       // Only an activity on show has content to keep: one waiting hidden in its group expands with
       // the update already applied (held-out swap-t2: B comes in showing "8" and its bar at 0.8).
-      if (update.alert && changesContent && delay > 0 && snapshot.expanded?.id !== id && isShown(snapshot, found)) {
+      if (
+        update.alert &&
+        changesContent &&
+        delay > 0 &&
+        snapshot.expanded?.id !== id &&
+        isShown(snapshot, found)
+      ) {
         // iOS expands with the content it had, then changes it in place (alert-t1: "42" turns into
         // "43" and the bar moves once the expanded view is in).
         replace({ ...next, content: found.content, revision: found.revision });
@@ -281,13 +375,35 @@ export const createIslandStore = (options: { clock: IslandClock; motion: () => I
           const current = snapshot.activities.find((a) => a.id === id);
           if (!current) return;
           const content = mergeContent(current.content, update);
-          commit({ ...snapshot, activities: snapshot.activities.map((a) => (a.id === id ? { ...current, content, revision: next.revision } : a)) }, due);
+          commit(
+            {
+              ...snapshot,
+              activities: snapshot.activities.map((a) =>
+                a.id === id
+                  ? { ...current, content, revision: next.revision }
+                  : a,
+              ),
+            },
+            due,
+          );
         });
         pendingContent.set(id, () => {
           cancel();
           pendingContent.delete(id);
           const current = snapshot.activities.find((a) => a.id === id);
-          if (current) commit({ ...snapshot, activities: snapshot.activities.map((a) => (a.id === id ? { ...current, content: mergeContent(current.content, update), revision: next.revision } : a)) });
+          if (current)
+            commit({
+              ...snapshot,
+              activities: snapshot.activities.map((a) =>
+                a.id === id
+                  ? {
+                      ...current,
+                      content: mergeContent(current.content, update),
+                      revision: next.revision,
+                    }
+                  : a,
+              ),
+            });
         });
         return;
       }
@@ -301,24 +417,45 @@ export const createIslandStore = (options: { clock: IslandClock; motion: () => I
       const wasExpanded = snapshot.expanded?.id === id;
       const expanded = wasExpanded ? null : snapshot.expanded;
       // An activity handed to mid-handoff that ends calls the handoff off.
-      const handingTo = ending !== undefined && ending.group !== null && snapshot.handoff === ending.group && snapshot.front[ending.group] === id;
+      const handingTo =
+        ending !== undefined &&
+        ending.group !== null &&
+        snapshot.handoff === ending.group &&
+        snapshot.front[ending.group] === id;
       // Only clear another group's pending alert/handoff timers when this end is what they were
       // waiting on. `expanded` is null (nothing shown expanded) during every handoff window too, so
       // testing it instead of `wasExpanded` cancelled an unrelated group's alert whenever any other
       // activity happened to end while that handoff was still pending.
       if (wasExpanded || handingTo) clearAlert();
-      const front = Object.fromEntries(Object.entries(snapshot.front).filter(([, forward]) => forward !== id));
-      commit({ ...snapshot, activities: snapshot.activities.filter((a) => a.id !== id), expanded, front, handoff: handingTo ? null : snapshot.handoff });
+      const front = Object.fromEntries(
+        Object.entries(snapshot.front).filter(([, forward]) => forward !== id),
+      );
+      commit({
+        ...snapshot,
+        activities: snapshot.activities.filter((a) => a.id !== id),
+        expanded,
+        front,
+        handoff: handingTo ? null : snapshot.handoff,
+      });
     },
     expand(id) {
       // Default: the primary activity among those on show.
-      const target = id ?? snapshot.activities.find((a) => isShown(snapshot, a))?.id;
+      const target =
+        id ?? snapshot.activities.find((a) => isShown(snapshot, a))?.id;
       const activity = snapshot.activities.find((a) => a.id === target);
       if (!target || !activity) return;
       clearAlert();
       // Expanding a hidden activity of a group brings it forward.
-      const front = activity.group === null ? snapshot.front : { ...snapshot.front, [activity.group]: activity.id };
-      commit({ ...snapshot, expanded: { id: target, reason: "user" }, front, handoff: null });
+      const front =
+        activity.group === null
+          ? snapshot.front
+          : { ...snapshot.front, [activity.group]: activity.id };
+      commit({
+        ...snapshot,
+        expanded: { id: target, reason: "user" },
+        front,
+        handoff: null,
+      });
     },
     collapse() {
       if (!snapshot.expanded) return;
@@ -372,14 +509,16 @@ export const createIslandStore = (options: { clock: IslandClock; motion: () => I
         return;
       }
       // The bubble joins the pill before it opens, on its own time (`longPressBubble`).
-      const longPress = target === "bubble" ? (m.longPressBubble ?? m.longPress) : m.longPress;
+      const longPress =
+        target === "bubble" ? (m.longPressBubble ?? m.longPress) : m.longPress;
       pressTimers.push(
         clock.at(at + m.press.decide * 1000, () => {
           // Still down: a long-press. It expands even if released before the expansion shows.
           if (holding?.target !== target || holding.at !== at) return;
           holding.long = true;
           // A held bubble's join is now certain, so its content can go ahead of it (split-expand-b-t1).
-          if (target === "bubble") commit({ ...snapshot, joining: at + longPress * 1000 });
+          if (target === "bubble")
+            commit({ ...snapshot, joining: at + longPress * 1000 });
         }),
       );
       pressTimers.push(
@@ -388,7 +527,15 @@ export const createIslandStore = (options: { clock: IslandClock; motion: () => I
           holding = null;
           pressTimers = [];
           clearAlert();
-          commit({ ...snapshot, pressed: null, joining: null, expanded: { id: activity.id, reason: "user" } }, due);
+          commit(
+            {
+              ...snapshot,
+              pressed: null,
+              joining: null,
+              expanded: { id: activity.id, reason: "user" },
+            },
+            due,
+          );
         }),
       );
     },
@@ -407,12 +554,16 @@ export const createIslandStore = (options: { clock: IslandClock; motion: () => I
       // activity it waits at least `releaseReturn` after the release, growing (hold200).
       if (snapshot.pressed) {
         const back = press.activityId
-          ? Math.max(press.at + m.press.tapReturn * 1000, now + (m.press.releaseReturn ?? 0) * 1000)
+          ? Math.max(
+              press.at + m.press.tapReturn * 1000,
+              now + (m.press.releaseReturn ?? 0) * 1000,
+            )
           : press.at + (m.press.idleTapReturn ?? m.press.tapReturn) * 1000;
         if (back > now) {
           pressTimers.push(
             clock.at(back, (due) => {
-              if (snapshot.pressed && !holding) commit({ ...snapshot, pressed: null }, due);
+              if (snapshot.pressed && !holding)
+                commit({ ...snapshot, pressed: null }, due);
             }),
           );
         } else {
@@ -420,7 +571,9 @@ export const createIslandStore = (options: { clock: IslandClock; motion: () => I
         }
       }
       if (release?.cancel || !press.activityId) return;
-      const activity = snapshot.activities.find((a) => a.id === press.activityId);
+      const activity = snapshot.activities.find(
+        (a) => a.id === press.activityId,
+      );
       activity?.onPress?.();
     },
     reset() {
@@ -431,7 +584,14 @@ export const createIslandStore = (options: { clock: IslandClock; motion: () => I
         holding = null;
         for (const apply of [...pendingContent.values()]) apply();
         pendingContent.clear();
-        commit({ activities: [], expanded: null, pressed: null, joining: null, front: {}, handoff: null });
+        commit({
+          activities: [],
+          expanded: null,
+          pressed: null,
+          joining: null,
+          front: {},
+          handoff: null,
+        });
       } finally {
         instant = false;
       }

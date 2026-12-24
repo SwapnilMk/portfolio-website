@@ -80,7 +80,18 @@ export const LevelMeter = ({
   // Filling, the bars wrap onto lines below the first, which the meter's own height hides, so the
   // last bar shown is never cut in half.
   const box: CSSProperties = fill
-    ? { display: "flex", flexWrap: "wrap", alignItems: "center", alignContent: "flex-start", columnGap: gap, rowGap: height, height, flex: "1 1 0", minWidth: 0, overflow: "hidden" }
+    ? {
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        alignContent: "flex-start",
+        columnGap: gap,
+        rowGap: height,
+        height,
+        flex: "1 1 0",
+        minWidth: 0,
+        overflow: "hidden",
+      }
     : { display: "flex", alignItems: "center", gap, height, flex: "none" };
   return (
     <span aria-hidden style={box}>
@@ -88,8 +99,14 @@ export const LevelMeter = ({
       {Array.from({ length: bars }, (_, index) => {
         const live = levels?.[index];
         const peak = envelope?.[index];
-        const hi = peak === undefined ? 0.55 + hash(index + 17) * 0.45 : Math.max(0.12, Math.min(1, peak));
-        const lo = peak === undefined ? 0.22 + hash(index) * 0.12 : Math.max(0.1, hi * (0.4 + hash(index) * 0.1));
+        const hi =
+          peak === undefined
+            ? 0.55 + hash(index + 17) * 0.45
+            : Math.max(0.12, Math.min(1, peak));
+        const lo =
+          peak === undefined
+            ? 0.22 + hash(index) * 0.12
+            : Math.max(0.1, hi * (0.4 + hash(index) * 0.1));
         const style = {
           display: "block",
           position: "relative",
@@ -103,11 +120,31 @@ export const LevelMeter = ({
           "--icn-hi": hi,
           "--icn-dur": `${(0.42 + hash(index + 5) * 0.5).toFixed(2)}s`,
           "--icn-delay": `${(-hash(index + 9) * 0.8).toFixed(2)}s`,
-        } as const satisfies CSSProperties & Record<`--icn-${string}`, string | number>;
+        } as const satisfies CSSProperties &
+          Record<`--icn-${string}`, string | number>;
         return (
-          <span key={index} className="icn-level-bar" data-active={active && live === undefined && !reduced ? "" : undefined} style={style}>
+          <span
+            key={index}
+            className="icn-level-bar"
+            data-active={
+              active && live === undefined && !reduced ? "" : undefined
+            }
+            style={style}
+          >
             {/* Inside the bar, so the bar's own scale moves it too and it never outgrows the bar. */}
-            {core === undefined ? null : <span style={{ position: "absolute", left: 0, right: 0, top: "27.5%", bottom: "27.5%", borderRadius: barWidth, background: core }} />}
+            {core === undefined ? null : (
+              <span
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  right: 0,
+                  top: "27.5%",
+                  bottom: "27.5%",
+                  borderRadius: barWidth,
+                  background: core,
+                }}
+              />
+            )}
           </span>
         );
       })}

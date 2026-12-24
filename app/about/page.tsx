@@ -71,12 +71,12 @@ export default function AboutPage() {
 
   return (
     <>
-      <main id="main-content" className="min-h-dvh bg-background pt-16">
+      <main id="main-content" className="bg-background min-h-dvh pt-16">
         {/* Top Intro */}
         <section className="space-y-5 px-6 pb-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 font-mono text-xs transition-colors"
           >
             <ArrowLeft className="size-3.5" />
             Back home
@@ -86,10 +86,10 @@ export default function AboutPage() {
             Always curious. Always building. Always learning.
           </h1>
 
-          <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
+          <div className="text-muted-foreground space-y-3 text-sm leading-relaxed">
             <p>
               I&apos;m{" "}
-              <span className="font-medium text-foreground">
+              <span className="text-foreground font-medium">
                 {personalClientConfig.fullName}
               </span>{" "}
               — a full-stack developer and software engineer from{" "}
@@ -109,7 +109,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <blockquote className="border-l-2 border-primary/50 pl-4 font-serif text-base italic text-foreground/90">
+          <blockquote className="border-primary/50 text-foreground/90 border-l-2 pl-4 font-serif text-base italic">
             &ldquo;We are what we repeatedly do. Excellence, then, is not an
             act, but a habit.&rdquo;
           </blockquote>
@@ -118,7 +118,7 @@ export default function AboutPage() {
             {TAGS.map((tag) => (
               <span
                 key={tag}
-                className="rounded-lg border border-dashed px-3 py-1 font-mono text-xs text-muted-foreground"
+                className="text-muted-foreground rounded-lg border border-dashed px-3 py-1 font-mono text-xs"
               >
                 {tag}
               </span>
@@ -129,31 +129,31 @@ export default function AboutPage() {
         {/* Status Strip */}
         <section className="grid grid-cols-1 border-t border-dashed sm:grid-cols-3">
           <div className="border-b border-dashed p-5 sm:border-r sm:border-b-0">
-            <p className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-              <MapPin className="size-3.5 text-primary" />
+            <p className="text-muted-foreground flex items-center gap-1.5 font-mono text-[11px] tracking-wider uppercase">
+              <MapPin className="text-primary size-3.5" />
               Location
             </p>
-            <p className="mt-1.5 text-sm font-medium text-foreground">
+            <p className="text-foreground mt-1.5 text-sm font-medium">
               {personalClientConfig.location.label}
             </p>
           </div>
 
           <div className="border-b border-dashed p-5 sm:border-r sm:border-b-0">
-            <p className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-              <Briefcase className="size-3.5 text-primary" />
+            <p className="text-muted-foreground flex items-center gap-1.5 font-mono text-[11px] tracking-wider uppercase">
+              <Briefcase className="text-primary size-3.5" />
               Status
             </p>
-            <p className="mt-1.5 text-sm font-medium text-foreground">
+            <p className="text-foreground mt-1.5 text-sm font-medium">
               Available for Work or Freelance
             </p>
           </div>
 
           <div className="p-5">
-            <p className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-              <Compass className="size-3.5 text-primary" />
+            <p className="text-muted-foreground flex items-center gap-1.5 font-mono text-[11px] tracking-wider uppercase">
+              <Compass className="text-primary size-3.5" />
               Focus
             </p>
-            <p className="mt-1.5 text-sm font-medium text-foreground">
+            <p className="text-foreground mt-1.5 text-sm font-medium">
               Full Stack · Cloud · AI
             </p>
           </div>
@@ -162,14 +162,14 @@ export default function AboutPage() {
         {/* About Me */}
         <section className="border-t border-dashed pt-6">
           <h2 className="section-heading">About me</h2>
-          <div className="space-y-3 px-6 py-4 text-sm leading-relaxed text-muted-foreground">
+          <div className="text-muted-foreground space-y-3 px-6 py-4 text-sm leading-relaxed">
             <p>
               I&apos;m a Full Stack Developer with over {experienceYears} years
-              of experience
-              designing and building scalable, maintainable web applications.
-              Over time, I&apos;ve gravitated toward owning features end to end —
-              from intuitive React and Next.js interfaces down to database
-              schemas, REST/GraphQL APIs, and AWS infrastructure.
+              of experience designing and building scalable, maintainable web
+              applications. Over time, I&apos;ve gravitated toward owning
+              features end to end — from intuitive React and Next.js interfaces
+              down to database schemas, REST/GraphQL APIs, and AWS
+              infrastructure.
             </p>
             <p>
               I started out building responsive e-commerce storefronts and
@@ -202,13 +202,13 @@ export default function AboutPage() {
           <div className="divide-y border-t">
             {PRINCIPLES.map((item) => (
               <div key={item.num} className="px-6 py-4">
-                <h3 className="text-sm font-semibold text-foreground">
-                  <span className="mr-2 font-mono text-xs text-primary">
+                <h3 className="text-foreground text-sm font-semibold">
+                  <span className="text-primary mr-2 font-mono text-xs">
                     {item.num}
                   </span>
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                <p className="text-muted-foreground mt-1.5 text-xs leading-relaxed sm:text-sm">
                   {item.body}
                 </p>
               </div>
@@ -219,11 +219,11 @@ export default function AboutPage() {
         {/* Off the clock */}
         <section className="border-t border-dashed pt-6">
           <h2 className="section-heading">Off the clock</h2>
-          <div className="space-y-3 px-6 py-4 text-sm leading-relaxed text-muted-foreground">
+          <div className="text-muted-foreground space-y-3 px-6 py-4 text-sm leading-relaxed">
             <p>
               Life isn&apos;t all about code. Away from the keyboard, I enjoy
-              exploring new developer tools, reading engineering blogs and books,
-              and sharing practical lessons with the developer community.
+              exploring new developer tools, reading engineering blogs and
+              books, and sharing practical lessons with the developer community.
             </p>
             <p>
               Music and a good cup of coffee are always great company while
@@ -240,24 +240,24 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 border-t sm:grid-cols-3">
             <Link
               href="/books"
-              className="group flex items-center justify-between border-b p-4 text-sm transition-colors hover:bg-muted/20 sm:border-r sm:border-b-0"
+              className="group hover:bg-muted/20 flex items-center justify-between border-b p-4 text-sm transition-colors sm:border-r sm:border-b-0"
             >
               <span>Books on my shelf</span>
-              <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
+              <ArrowUpRight className="text-muted-foreground group-hover:text-foreground size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
             <Link
               href="/#bookmarks"
-              className="group flex items-center justify-between border-b p-4 text-sm transition-colors hover:bg-muted/20 sm:border-r sm:border-b-0"
+              className="group hover:bg-muted/20 flex items-center justify-between border-b p-4 text-sm transition-colors sm:border-r sm:border-b-0"
             >
               <span>Saved bookmarks</span>
-              <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
+              <ArrowUpRight className="text-muted-foreground group-hover:text-foreground size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
             <Link
               href="/favourites"
-              className="group flex items-center justify-between p-4 text-sm transition-colors hover:bg-muted/20"
+              className="group hover:bg-muted/20 flex items-center justify-between p-4 text-sm transition-colors"
             >
               <span>Movies, series &amp; songs</span>
-              <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
+              <ArrowUpRight className="text-muted-foreground group-hover:text-foreground size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
         </section>
@@ -266,7 +266,7 @@ export default function AboutPage() {
         <section className="border-t border-dashed pt-6 pb-8">
           <h2 className="section-heading">Let&apos;s connect</h2>
           <div className="space-y-4 px-6 py-4">
-            <p className="text-sm leading-relaxed text-muted-foreground">
+            <p className="text-muted-foreground text-sm leading-relaxed">
               Have an interesting idea, something to build together, a potential
               opportunity, or just want to talk? I&apos;m always up for a good
               conversation. Feel free to reach out!
@@ -274,13 +274,13 @@ export default function AboutPage() {
             <div className="flex flex-wrap gap-2.5">
               <Link
                 href="/#contact"
-                className="inline-flex h-8 items-center gap-1.5 rounded-full bg-foreground px-4 text-xs font-medium text-background transition-opacity hover:opacity-90"
+                className="bg-foreground text-background inline-flex h-8 items-center gap-1.5 rounded-full px-4 text-xs font-medium transition-opacity hover:opacity-90"
               >
                 Send a message
               </Link>
               <Link
                 href={emailHref}
-                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-background px-4 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+                className="border-border bg-background text-foreground hover:bg-muted inline-flex h-8 items-center gap-1.5 rounded-full border px-4 text-xs font-medium transition-colors"
               >
                 <Mail className="size-3.5" />
                 Email me
@@ -297,7 +297,7 @@ export default function AboutPage() {
                   }
                   aria-label={social.platform}
                   title={`${social.platform} (${social.handle})`}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  className="border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground inline-flex h-8 items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors"
                 >
                   {SOCIAL_ICON_MAP[social.icon]}
                   <span>{social.platform}</span>

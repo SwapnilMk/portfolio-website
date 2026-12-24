@@ -1,8 +1,18 @@
 "use client";
 
-import { type DependencyList, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import {
+  type DependencyList,
+  useEffect,
+  useMemo,
+  useRef,
+  useSyncExternalStore,
+} from "react";
 
-import { type ActivityOptions, type ActivityUpdate, useIslandActions } from "@/lib/island";
+import {
+  type ActivityOptions,
+  type ActivityUpdate,
+  useIslandActions,
+} from "@/lib/island";
 
 /** What `useActivity` hands back: ways to poke the activity it owns. */
 export interface ActivityControls {
@@ -22,7 +32,12 @@ const subscribeNever = () => () => undefined;
  * first render of a component mounted later). The server and the hydrating client therefore render
  * the same thing, so nothing that reads `useActivity`'s return can mismatch.
  */
-const useHydrated = () => useSyncExternalStore(subscribeNever, () => true, () => false);
+const useHydrated = () =>
+  useSyncExternalStore(
+    subscribeNever,
+    () => true,
+    () => false,
+  );
 
 /**
  * Binds one activity to a component's lifetime: starts it on mount, updates it when `deps`
@@ -35,7 +50,10 @@ const useHydrated = () => useSyncExternalStore(subscribeNever, () => true, () =>
  * browser after hydration, so it may read the clock (`until: Date.now() + ms`). Until then the
  * returned `id` is "" on the server and in the hydrating render alike, then the activity's id.
  */
-export const useActivity = (build: () => ActivityOptions, deps: DependencyList): ActivityControls => {
+export const useActivity = (
+  build: () => ActivityOptions,
+  deps: DependencyList,
+): ActivityControls => {
   const island = useIslandActions();
   const latest = useRef(build);
   latest.current = build;
@@ -44,7 +62,10 @@ export const useActivity = (build: () => ActivityOptions, deps: DependencyList):
   // prerender (Next.js with `cacheComponents`) rejects the `Date.now()` a countdown's content
   // naturally reads, and building during hydration would give the client an `id` the server lacked.
   const hydrated = useHydrated();
-  const options = useMemo(() => (hydrated ? latest.current() : undefined), [hydrated, ...deps]);
+  const options = useMemo(
+    () => (hydrated ? latest.current() : undefined),
+    [hydrated, ...deps],
+  );
   const id = options?.id ?? "";
 
   useEffect(() => {
@@ -73,7 +94,7 @@ export const useActivity = (build: () => ActivityOptions, deps: DependencyList):
 };
 
 /** A ref that always holds the latest value, for callbacks inside island content. */
-export const useLatest = <T,>(value: T) => {
+export const useLatest = <T>(value: T) => {
   const ref = useRef(value);
   ref.current = value;
   return ref;

@@ -1,6 +1,10 @@
 import "server-only";
 
-import type { InsightPoint, InsightReport, InsightSummary } from "@/config/types";
+import type {
+  InsightPoint,
+  InsightReport,
+  InsightSummary,
+} from "@/config/types";
 import crypto from "node:crypto";
 
 const OAUTH_TOKEN_URL = "https://oauth2.googleapis.com/token";
