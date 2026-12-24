@@ -3,10 +3,14 @@
 import { RotatingGlobe } from "@/components/landing/rotating-globe";
 import { WritingUnderline } from "@/components/landing/writing-underline";
 import { MusicPlayer } from "@/components/landing/music-player";
-import { SiteSticker } from "@/components/shared/site-sticker";
+import {
+  SiteSticker,
+  type SiteStickerName,
+} from "@/components/shared/site-sticker";
 import { heroConfig } from "@/config/hero";
 import { personalClientConfig } from "@/config/site-client";
 import { socialsConfig } from "@/config/socials";
+import { playCopySound } from "@/lib/copy-sound";
 import Peerlist from "@/public/peerlist";
 import {
   ArrowRight,
@@ -32,6 +36,16 @@ const SiteCommandPalette = dynamic(
     ),
   { ssr: false },
 );
+
+const HERO_STICKERS: readonly SiteStickerName[] = [
+  "crt-monitor",
+  "pink-dino",
+  "coffee",
+  "earth",
+  "lightning-bolt",
+  "starfish",
+  "sun-burst",
+];
 
 const ROLES = [
   "Full Stack Developer",
@@ -101,6 +115,7 @@ export function Hero() {
   const [revealed, setRevealed] = useState(false);
   const [globeHovered, setGlobeHovered] = useState(false);
   const [roleIndex, setRoleIndex] = useState(0);
+  const [stickerIndex, setStickerIndex] = useState(0);
   const locationTime = useSyncExternalStore(
     subscribeToLocationTime,
     getLocationTimeSnapshot,
@@ -339,12 +354,24 @@ export function Hero() {
         >
           <span className="sm:whitespace-nowrap">
             {heroConfig.headlineBefore}{" "}
-            <SiteSticker
-              name="crt-monitor"
-              size="1.2em"
-              loading="eager"
-              className={`${styles.headlineSticker} no-js-visible`}
-            />{" "}
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.86, rotate: -12 }}
+              onClick={() => {
+                playCopySound();
+                setStickerIndex((i) => (i + 1) % HERO_STICKERS.length);
+              }}
+              aria-label="Cycle hero sticker"
+              title="Click to cycle sticker"
+              className="inline-flex cursor-pointer items-center align-baseline focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              <SiteSticker
+                name={HERO_STICKERS[stickerIndex]}
+                size="1.2em"
+                loading="eager"
+                className={`${styles.headlineSticker} no-js-visible`}
+              />
+            </motion.button>{" "}
             {heroConfig.highlightedPhrases[0]}
             {!heroConfig.highlightedPhrases[1] && isHeadlineAfterPunctuation
               ? headlineAfter

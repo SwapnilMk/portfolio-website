@@ -24,10 +24,16 @@ function collectFiles(dir: string, exts: string[]): string[] {
 function collectUsedSiteStickers(sourceTexts: string[]): Set<string> {
   const used = new Set<string>();
   const siteStickerRegex = /<SiteSticker\b[^>]*\bname=["']([^"']+)["']/g;
+  const heroArrayRegex = /(?:HERO_STICKERS|PARTY_STICKERS)\b[^=]*=\s*\[([^\]]+)\]/g;
 
   for (const text of sourceTexts) {
     for (const match of text.matchAll(siteStickerRegex)) {
       used.add(match[1]);
+    }
+    for (const arrMatch of text.matchAll(heroArrayRegex)) {
+      for (const lit of arrMatch[1].matchAll(/["']([a-z0-9-]+)["']/g)) {
+        used.add(lit[1]);
+      }
     }
     if (text.includes("<PeaceHandSticker") || text.includes("PeaceHandSticker")) {
       // PeaceHandSticker renders SiteSticker name="peace-hand"

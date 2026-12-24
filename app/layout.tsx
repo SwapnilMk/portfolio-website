@@ -2,6 +2,7 @@ import { BottomNav } from "@/components/landing/bottom-nav";
 import { BackToTop } from "@/components/shared/back-to-top";
 import { FrameGutters } from "@/components/shared/frame-gutters";
 import { MusicProvider } from "@/components/shared/music-provider";
+import { KonamiStickers } from "@/components/shared/konami-stickers";
 import { OnekoCat } from "@/components/shared/oneko";
 import { SiteHeader } from "@/components/shared/site-header";
 import { SmoothScroll } from "@/components/shared/smooth-scroll";
@@ -244,6 +245,7 @@ export default function RootLayout({
                 </div>
               </div>
               <OnekoCat />
+              <KonamiStickers />
             </MusicProvider>
           </TooltipProvider>
         </ThemeProvider>

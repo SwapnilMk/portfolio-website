@@ -51,10 +51,16 @@ const SPRITE_SETS: Record<string, SpriteCoord[]> = {
   ],
 };
 
+const PET_STORAGE_KEY = "swapnil:oneko-pets";
+const PET_MESSAGES = ["purr!", "ship it!", "meow~", "npm run dev", "zZz..."] as const;
+
 export function OnekoCat() {
   const nekoRef = useRef<HTMLDivElement>(null);
   const [sleeping, setSleeping] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const [petCount, setPetCount] = useState(0);
+  const [bubble, setBubble] = useState<string | null>(null);
+  const bubbleTimerRef = useRef<number | null>(null);
   const stateRef = useRef({
     nekoPosX: 48,
     nekoPosY: 180,
@@ -179,20 +185,48 @@ export function OnekoCat() {
     return () => {
       window.removeEventListener("mousemove", onMouseMove);
       window.cancelAnimationFrame(rafId);
+      if (bubbleTimerRef.current) window.clearTimeout(bubbleTimerRef.current);
     };
+  }, []);
+
+  useEffect(() => {
+    try {
+      const saved = Number(localStorage.getItem(PET_STORAGE_KEY) || "0");
+      if (Number.isFinite(saved) && saved > 0) {
+        queueMicrotask(() => setPetCount(saved));
+      }
+    } catch {
+      // ignore storage errors
+    }
   }, []);
 
   const handleClick = () => {
     const s = stateRef.current;
-    if (sleeping || s.forceSleep) {
+    const nextSleeping = !(sleeping || s.forceSleep);
+    if (nextSleeping) {
+      s.forceSleep = true;
+      setSleeping(true);
+    } else {
       s.forceSleep = false;
       s.idleTime = 0;
       s.idleAnimation = null;
       setSleeping(false);
-    } else {
-      s.forceSleep = true;
-      setSleeping(true);
     }
+
+    const nextPets = petCount + 1;
+    setPetCount(nextPets);
+    try {
+      localStorage.setItem(PET_STORAGE_KEY, String(nextPets));
+    } catch {
+      // ignore storage errors
+    }
+
+    const msg = nextSleeping
+      ? "nap time"
+      : PET_MESSAGES[nextPets % PET_MESSAGES.length];
+    setBubble(`${msg} ×${nextPets}`);
+    if (bubbleTimerRef.current) window.clearTimeout(bubbleTimerRef.current);
+    bubbleTimerRef.current = window.setTimeout(() => setBubble(null), 1600);
   };
 
   return (
@@ -224,10 +258,16 @@ export function OnekoCat() {
           zzz
         </span>
       )}
-      {hovered && (
+      {bubble ? (
         <span className="bg-popover text-popover-foreground pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 rounded-md border px-1.5 py-0.5 font-mono text-[10px] whitespace-nowrap shadow-sm">
-          {sleeping ? "Wake up!" : "Sleep"}
+          {bubble}
         </span>
+      ) : (
+        hovered && (
+          <span className="bg-popover text-popover-foreground pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 rounded-md border px-1.5 py-0.5 font-mono text-[10px] whitespace-nowrap shadow-sm">
+            {sleeping ? "Wake up!" : petCount > 0 ? `Pet (${petCount})` : "Sleep"}
+          </span>
+        )
       )}
     </div>
   );

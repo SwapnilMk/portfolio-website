@@ -245,6 +245,27 @@ export function SiteCommandPalette({
             },
           },
           {
+            id: "surprise-project",
+            label: "Surprise me (random project)",
+            icon: <Sparkles className="size-4" />,
+            keywords: ["random", "surprise", "shuffle", "project", "lucky"],
+            onSelect: () => {
+              const enabled = projectsConfig.filter((p) => p.enabled !== false);
+              if (enabled.length === 0) return;
+              const pick = enabled[Math.floor(Math.random() * enabled.length)];
+              router.push(`/project/${pick.id}`);
+            },
+          },
+          {
+            id: "sticker-party",
+            label: "Trigger sticker party",
+            icon: <PortfolioSticker name="sparkles" size={18} />,
+            keywords: ["konami", "sticker", "party", "confetti", "fun"],
+            onSelect: () => {
+              window.dispatchEvent(new CustomEvent("swapnil:sticker-party"));
+            },
+          },
+          {
             id: "change-theme",
             label: "Change theme…",
             icon: <PortfolioSticker name="command" size={18} />,
