@@ -2,6 +2,7 @@ import { BottomNav } from "@/components/landing/bottom-nav";
 import { BackToTop } from "@/components/shared/back-to-top";
 import { FrameGutters } from "@/components/shared/frame-gutters";
 import { MusicProvider } from "@/components/shared/music-provider";
+import { FunArcadeModal } from "@/components/shared/fun-arcade-modal";
 import { KonamiStickers } from "@/components/shared/konami-stickers";
 import { OnekoCat } from "@/components/shared/oneko";
 import { SiteHeader } from "@/components/shared/site-header";
@@ -246,6 +247,7 @@ export default function RootLayout({
               </div>
               <OnekoCat />
               <KonamiStickers />
+              <FunArcadeModal />
             </MusicProvider>
           </TooltipProvider>
         </ThemeProvider>

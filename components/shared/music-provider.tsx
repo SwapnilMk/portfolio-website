@@ -51,8 +51,10 @@ interface MusicContextValue {
   hasStarted: boolean;
   elapsedSeconds: number;
   durationSeconds: number;
+  playbackRate: 0.85 | 1 | 1.25;
   togglePlay: () => void;
   toggleMute: () => void;
+  cyclePlaybackRate: () => void;
   handleNext: () => void;
   handlePrev: () => void;
   playTrackAt: (index: number) => void;
@@ -333,6 +335,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   const [tracks, setTracks] = useState<MusicTrack[]>(musicTracks);
   const [loading, setLoading] = useState(musicTracks.length === 0);
   const [trackIndex, setTrackIndex] = useState(0);
+  const [playbackRate, setPlaybackRate] = useState<0.85 | 1 | 1.25>(1);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
@@ -515,6 +518,16 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     [isMuted, tracks],
   );
 
+  const cyclePlaybackRate = useCallback(() => {
+    setPlaybackRate((prev) => {
+      const next = prev === 1 ? 1.25 : prev === 1.25 ? 0.85 : 1;
+      if (audioRef.current) {
+        audioRef.current.playbackRate = next;
+      }
+      return next;
+    });
+  }, []);
+
   const showFloatingIsland =
     (isPlaying || hasStarted) && (pathname !== "/" || isScrolledPast);
 
@@ -530,8 +543,10 @@ export function MusicProvider({ children }: { children: ReactNode }) {
         hasStarted,
         elapsedSeconds,
         durationSeconds,
+        playbackRate,
         togglePlay,
         toggleMute,
+        cyclePlaybackRate,
         handleNext,
         handlePrev,
         playTrackAt,
@@ -544,8 +559,11 @@ export function MusicProvider({ children }: { children: ReactNode }) {
         muted={isMuted}
         preload="none"
         onLoadedMetadata={() => {
-          if (audioRef.current && Number.isFinite(audioRef.current.duration)) {
-            setDurationSeconds(Math.floor(audioRef.current.duration));
+          if (audioRef.current) {
+            audioRef.current.playbackRate = playbackRate;
+            if (Number.isFinite(audioRef.current.duration)) {
+              setDurationSeconds(Math.floor(audioRef.current.duration));
+            }
           }
         }}
         onDurationChange={() => {

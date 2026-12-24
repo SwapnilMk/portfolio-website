@@ -35,8 +35,10 @@ export function MusicPlayer() {
     isMuted,
     elapsedSeconds,
     durationSeconds,
+    playbackRate,
     togglePlay,
     toggleMute,
+    cyclePlaybackRate,
     handleNext,
     handlePrev,
     setIsScrolledPast,
@@ -222,6 +224,16 @@ export function MusicPlayer() {
             </div>
 
             <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={cyclePlaybackRate}
+                aria-label={`Playback speed ${playbackRate}x`}
+                title="Cycle playback speed (0.85x / 1x / 1.25x)"
+                className="border-border bg-background/70 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring flex h-8 cursor-pointer items-center justify-center rounded-full border px-2 font-mono text-[10px] font-medium tabular-nums transition-colors focus-visible:ring-2 focus-visible:outline-none"
+              >
+                {playbackRate}×
+              </button>
+
               <button
                 type="button"
                 onClick={toggleMute}

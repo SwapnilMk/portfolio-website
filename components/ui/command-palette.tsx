@@ -507,7 +507,7 @@ export function CommandPalette({
                 onPointerDown={(event) => {
                   if (event.target === event.currentTarget) setOpen(false);
                 }}
-                className="pointer-events-none fixed inset-0 z-50 grid place-items-center p-4 max-sm:place-items-end max-sm:p-0"
+                className="pointer-events-none fixed inset-0 z-50 grid place-items-center p-4"
               >
                 <motion.div
                   initial={{ opacity: 0, scale: 0.98, y: 4 }}
@@ -519,7 +519,6 @@ export function CommandPalette({
                   }}
                   className={cn(
                     "bg-muted text-foreground ring-border pointer-events-auto flex max-h-[min(56vh,432px)] w-full max-w-[27.5rem] flex-col overflow-hidden rounded-xl shadow-xl ring-1 ring-inset",
-                    "max-sm:rounded-t-xl max-sm:rounded-b-none",
                     className,
                   )}
                 >

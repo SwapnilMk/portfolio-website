@@ -43,6 +43,7 @@ export function FooterScene({ children }: { children: ReactNode }) {
   const [stackVisible, setStackVisible] = useState(false);
   const [earthVisible, setEarthVisible] = useState(false);
   const [earthMounted, setEarthMounted] = useState(false);
+  const [earthPinged, setEarthPinged] = useState(false);
 
   useEffect(() => {
     const stackNode = stackRef.current;
@@ -230,8 +231,19 @@ export function FooterScene({ children }: { children: ReactNode }) {
         }}
         onPointerLeave={resetEarth}
         onPointerCancel={resetEarth}
-        className={`${styles.earthStage} relative mt-2 h-48 overflow-hidden select-none sm:h-52`}
+        onClick={() => setEarthPinged((prev) => !prev)}
+        title="Click Earth to ping Mumbai"
+        className={`${styles.earthStage} relative mt-2 h-48 cursor-pointer overflow-hidden select-none sm:h-52`}
       >
+        {earthPinged && (
+          <div className="bg-popover/90 text-popover-foreground pointer-events-none absolute top-3 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] shadow-sm backdrop-blur-sm">
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+              <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+            </span>
+            <span>Hello from Mumbai, India</span>
+          </div>
+        )}
         <div className="relative left-1/2 h-full w-[calc(100%+24px)] min-w-180 -translate-x-1/2">
           <div
             ref={earthParallaxRef}

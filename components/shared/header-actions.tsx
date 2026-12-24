@@ -11,6 +11,7 @@ import {
 import { navigationConfig } from "@/config/navigation";
 import { bannerClientConfig } from "@/config/site-client";
 import { trackEvent } from "@/lib/analytics";
+import { isUiSoundMuted } from "@/lib/copy-sound";
 import { useTheme } from "next-themes";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -177,6 +178,7 @@ export function HeaderActions() {
   const [paletteMounted, setPaletteMounted] = useState(false);
 
   const playThemeAudio = () => {
+    if (isUiSoundMuted()) return;
     if (themeAudioRef.current) {
       themeAudioRef.current.currentTime = 0;
       themeAudioRef.current.play().catch(() => {});

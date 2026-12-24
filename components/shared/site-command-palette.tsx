@@ -30,7 +30,11 @@ import projectFavicons from "@/config/project-favicons.generated.json";
 import { projectsConfig } from "@/config/projects";
 import { bannerClientConfig, siteUrl } from "@/config/site-client";
 import type { Project } from "@/config/types";
-import { playCopySound } from "@/lib/copy-sound";
+import {
+  isUiSoundMuted,
+  playCopySound,
+  setUiSoundMuted,
+} from "@/lib/copy-sound";
 import { cn } from "@/lib/utils";
 
 const faviconByProject = new Map(Object.entries(projectFavicons));
@@ -77,7 +81,9 @@ export function SiteCommandPalette({
 }) {
   const router = useRouter();
   const { setTheme } = useTheme();
-  const { isPlaying, togglePlay, track } = useMusic();
+  const { isPlaying, togglePlay, track, playbackRate, cyclePlaybackRate } =
+    useMusic();
+  const [uiMuted, setUiMuted] = useState(() => isUiSoundMuted());
 
   const groups = useMemo<CommandPaletteGroup[]>(() => {
     const go = (href: string) => () => router.push(href);
@@ -266,6 +272,52 @@ export function SiteCommandPalette({
             },
           },
           {
+            id: "cycle-speed",
+            label: `Music speed: ${playbackRate}× (cycle)`,
+            icon: <Music className="size-4" />,
+            keywords: ["speed", "lofi", "rate", "music", "tempo"],
+            onSelect: () => cyclePlaybackRate(),
+          },
+          {
+            id: "play-snake",
+            label: "Play Mini Snake",
+            icon: <PortfolioSticker name="snake" size={18} />,
+            keywords: ["snake", "game", "arcade", "play", "fun"],
+            onSelect: () => {
+              onOpenChange(false);
+              window.dispatchEvent(
+                new CustomEvent("swapnil:open-arcade", {
+                  detail: { mode: "snake" },
+                }),
+              );
+            },
+          },
+          {
+            id: "open-terminal",
+            label: "Open Mini Terminal (~)",
+            icon: <PortfolioSticker name="terminal" size={18} />,
+            keywords: ["terminal", "cli", "shell", "whoami", "neofetch"],
+            onSelect: () => {
+              onOpenChange(false);
+              window.dispatchEvent(
+                new CustomEvent("swapnil:open-arcade", {
+                  detail: { mode: "terminal" },
+                }),
+              );
+            },
+          },
+          {
+            id: "toggle-ui-sound",
+            label: uiMuted ? "Unmute UI sounds" : "Mute UI sounds",
+            icon: <Sparkles className="size-4" />,
+            keywords: ["sound", "audio", "mute", "unmute", "sfx"],
+            onSelect: () => {
+              const next = !uiMuted;
+              setUiSoundMuted(next);
+              setUiMuted(next);
+            },
+          },
+          {
             id: "change-theme",
             label: "Change theme…",
             icon: <PortfolioSticker name="command" size={18} />,
@@ -275,7 +327,16 @@ export function SiteCommandPalette({
         ],
       },
     ];
-  }, [router, isPlaying, togglePlay, track?.src]);
+  }, [
+    router,
+    isPlaying,
+    togglePlay,
+    track?.src,
+    playbackRate,
+    cyclePlaybackRate,
+    uiMuted,
+    onOpenChange,
+  ]);
 
   const pages = useMemo<CommandPalettePage[]>(
     () => [
