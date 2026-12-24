@@ -1,13 +1,14 @@
 "use client";
 
+import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
 import { ArrowUpRight } from "@/components/shared/site-icons";
+import { SiteSticker } from "@/components/shared/site-sticker";
 import { personalClientConfig } from "@/config/site-client";
 import {
   Calendar,
   CheckCircle2,
   Loader2,
   Mail,
-  MapPin,
   Send,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -134,7 +135,7 @@ export function LetsTalk() {
           </div>
 
           <p className="text-muted-foreground flex items-center gap-1.5 font-mono text-[11px]">
-            <MapPin className="text-primary size-3" />
+            <SiteSticker name="earth" size={18} />
             {personalClientConfig.location.label} · Remote friendly
           </p>
         </div>
@@ -192,8 +193,9 @@ export function LetsTalk() {
                 transition={{ duration: 0.2 }}
                 className="space-y-3"
               >
-                <h3 className="text-foreground text-sm font-semibold">
-                  Send a message
+                <h3 className="text-foreground flex items-center gap-2 text-sm font-semibold">
+                  <PortfolioSticker name="prompt" size={20} />
+                  <span>Send a message</span>
                 </h3>
                 <input
                   type="text"
@@ -245,6 +247,7 @@ export function LetsTalk() {
                     <>
                       <Send className="size-3.5" />
                       Send Message
+                      <PortfolioSticker name="press-button" size={18} />
                     </>
                   )}
                 </button>

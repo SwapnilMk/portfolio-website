@@ -152,7 +152,7 @@ export function Hero() {
   return (
     <section className="relative z-20 space-y-4 px-6 pt-0 pb-2">
       {/* Avatar overlapping banner + Live clock */}
-      <div className="relative -mt-11 flex items-end justify-between">
+      <div className="relative -mt-9 flex flex-col items-start gap-3 sm:-mt-11 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex items-end gap-2.5">
           <div className="relative">
             <motion.span
@@ -175,7 +175,7 @@ export function Hero() {
                 revealed ? "Show illustrated avatar" : "Reveal profile photo"
               }
               style={{ perspective: "600px" }}
-              className="border-background bg-muted focus-visible:ring-ring relative size-20 shrink-0 cursor-pointer overflow-hidden rounded-full border-4 shadow-sm focus-visible:ring-2 focus-visible:outline-none"
+              className="border-background bg-muted focus-visible:ring-ring relative size-16 shrink-0 cursor-pointer overflow-hidden rounded-full border-4 shadow-sm focus-visible:ring-2 focus-visible:outline-none sm:size-20"
             >
               <motion.div
                 initial={false}
@@ -248,7 +248,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="text-muted-foreground mb-2 flex flex-wrap items-center justify-end gap-2 font-mono text-xs">
+        <div className="text-muted-foreground flex flex-wrap items-center justify-start gap-x-2 gap-y-1 font-mono text-[11px] sm:mb-2 sm:justify-end sm:text-xs">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-sans text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
             <span className="relative flex size-1.5">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-75" />
@@ -335,9 +335,9 @@ export function Hero() {
       {/* Headline + Description matching adityaojha-main design */}
       <div className="space-y-1.5 pt-1">
         <h2
-          className={`${styles.headline} no-js-visible text-lg leading-[1.05] font-semibold tracking-tight text-balance`}
+          className={`${styles.headline} no-js-visible text-lg leading-[1.15] font-semibold tracking-tight text-balance sm:leading-[1.05]`}
         >
-          <span className="whitespace-nowrap">
+          <span className="sm:whitespace-nowrap">
             {heroConfig.headlineBefore}{" "}
             <SiteSticker
               name="crt-monitor"
@@ -353,7 +353,7 @@ export function Hero() {
           {heroConfig.highlightedPhrases[1] ? (
             <>
               {" "}
-              <span className="whitespace-nowrap">
+              <span className="sm:whitespace-nowrap">
                 in{" "}
                 <WritingUnderline delay={0.35}>
                   {heroConfig.highlightedPhrases[1]}
@@ -392,7 +392,7 @@ export function Hero() {
       </div>
 
       {/* Bottom icon row */}
-      <div className="flex items-center gap-3 pt-1">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5 pt-1">
         {heroSocials.map((social) => (
           <Link
             key={social.id}

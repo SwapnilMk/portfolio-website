@@ -1,5 +1,6 @@
 "use client";
 
+import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
 import { ArrowUpRight } from "@/components/shared/site-icons";
 import { CopyStatusIcon } from "@/components/showcase/copy-status-icon";
 import { Kbd } from "@/components/ui/kbd";
@@ -144,20 +145,26 @@ const Social = () => {
 
   return (
     <section className="cv-auto no-js-visible border-t border-dashed pt-6">
-      <h2 className="section-heading">{socialSectionConfig.title}</h2>
+      <div className="flex items-center justify-between pr-6">
+        <h2 className="section-heading">{socialSectionConfig.title}</h2>
+        <span className="text-muted-foreground inline-flex items-center gap-1.5 font-mono text-xs">
+          <PortfolioSticker name="channels" size={18} />
+          <span>Direct channels</span>
+        </span>
+      </div>
 
-      <div className="-mb-px grid grid-cols-2 overflow-hidden max-sm:grid-cols-1">
+      <div className="-mb-px grid grid-cols-2 overflow-hidden">
         {sortedSocials.map((social) => {
           const isCopyAction = social.action === "copy";
 
           const cellContent = (
-            <div className="micro-transition no-js-visible group-hover:bg-muted/10 group-focus-visible:bg-muted/10 relative flex items-center gap-3 overflow-hidden p-4 max-sm:border-r-0">
+            <div className="micro-transition no-js-visible group-hover:bg-muted/10 group-focus-visible:bg-muted/10 relative flex items-center gap-2 overflow-hidden p-3 sm:gap-3 sm:p-4">
               <div className="blueprint-bg micro-transition pointer-events-none absolute inset-0 opacity-45 group-hover:opacity-100 group-focus-visible:opacity-100" />
 
               <div className="ring-muted-foreground/5 micro-transition group-hover:ring-muted-foreground/10 group-focus-visible:ring-muted-foreground/10 pointer-events-none absolute inset-0 ring-1 ring-inset" />
 
-              <div className="relative z-10 flex w-full items-center gap-3">
-                <div className="micro-transition bg-background text-muted-foreground group-hover:text-foreground group-focus-visible:text-foreground relative flex h-9 w-9 shrink-0 items-center justify-center rounded-sm group-hover:-translate-y-0.5 group-focus-visible:-translate-y-0.5">
+              <div className="relative z-10 flex w-full min-w-0 items-center gap-2 sm:gap-3">
+                <div className="micro-transition bg-background text-muted-foreground group-hover:text-foreground group-focus-visible:text-foreground relative flex h-8 w-8 shrink-0 items-center justify-center rounded-sm group-hover:-translate-y-0.5 group-focus-visible:-translate-y-0.5 sm:h-9 sm:w-9">
                   <SocialIconNode icon={social.icon} size={18} />
                   <div className="ring-muted-foreground/5 pointer-events-none absolute inset-0 rounded-sm ring-1 ring-inset" />
                 </div>

@@ -1,8 +1,8 @@
 "use client";
 
 import { useMusic } from "@/components/shared/music-provider";
+import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
 import {
-  Contrast,
   FolderOpen,
   Home,
   Layers,
@@ -247,7 +247,7 @@ export function SiteCommandPalette({
           {
             id: "change-theme",
             label: "Change theme…",
-            icon: <Contrast className="size-4" />,
+            icon: <PortfolioSticker name="command" size={18} />,
             keywords: ["dark", "light", "system", "appearance", "mode"],
             page: "theme",
           },

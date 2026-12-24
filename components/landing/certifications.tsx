@@ -2,6 +2,7 @@ import {
   ExpandableGrid,
   type ExpandableCardItem,
 } from "@/components/landing/expandable-grid";
+import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
 import { ArrowUpRight } from "@/components/shared/site-icons";
 import { siteConfig } from "@/config/site";
 import type { Certification } from "@/config/types";
@@ -56,8 +57,9 @@ export function Certifications({ showAll = false }: { showAll?: boolean }) {
           <h2 className="no-js-visible section-heading">{title}</h2>
           <Link
             href="/certifications"
-            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 font-mono text-xs transition-colors"
+            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 font-mono text-xs transition-colors"
           >
+            <PortfolioSticker name="carousel" size={18} />
             View all
             <ArrowUpRight className="size-3.5" />
           </Link>

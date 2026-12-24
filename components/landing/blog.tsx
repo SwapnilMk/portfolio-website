@@ -1,3 +1,4 @@
+import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
 import { ArrowUpRight } from "@/components/shared/site-icons";
 import { blogPosts } from "@/config/blog";
 import Link from "next/link";
@@ -12,8 +13,9 @@ export function Blog({ limit = 3 }: { limit?: number }) {
         {limit > 0 && (
           <Link
             href="/blog"
-            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 font-mono text-xs transition-colors"
+            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 font-mono text-xs transition-colors"
           >
+            <PortfolioSticker name="rail" size={18} />
             View all
             <ArrowUpRight className="size-3.5" />
           </Link>

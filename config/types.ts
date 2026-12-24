@@ -189,7 +189,22 @@ export type SkillIcon =
   | "vercel"
   | "figma"
   | "linux"
-  | "jest";
+  | "jest"
+  | "motion"
+  | "gsap"
+  | "zustand"
+  | "zod"
+  | "react-hook-form"
+  | "rest-api"
+  | "supabase"
+  | "github-actions"
+  | "playwright"
+  | "vitest"
+  | "cloudflare"
+  | "postman"
+  | "nginx"
+  | "bullmq"
+  | "pnpm";
 
 export interface SocialLink {
   id: string;

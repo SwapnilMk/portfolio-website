@@ -581,7 +581,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
               placement="viewport"
               label="Now playing"
               keyline="on"
-              style={{ top: 72, zIndex: 60 }}
+              style={{ top: 45, zIndex: 60 }}
             />
             <MusicDynamicIslandActivity
               track={track}

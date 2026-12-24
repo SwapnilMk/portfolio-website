@@ -1,6 +1,7 @@
 "use client";
 
 import { PaperFrame } from "@/components/shared/paper-frame";
+import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
 import { ArrowUpRight } from "@/components/shared/site-icons";
 import type { Project } from "@/config/types";
 import { cn } from "@/lib/utils";
@@ -52,6 +53,7 @@ export function ProjectsFilterList({ projects }: { projects: Project[] }) {
   return (
     <>
       <div className="flex flex-wrap items-center gap-2 px-6 pb-5">
+        <PortfolioSticker name="pills" size={18} className="mr-0.5 shrink-0" />
         {FILTER_PILLS.map((pill) => {
           const active = selected === pill;
           return (

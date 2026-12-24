@@ -1,5 +1,6 @@
 "use client";
 
+import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
 import { PaperCutIcon } from "@/components/showcase/component-icons";
 import { AccordionSection } from "@/components/ui/accordion-section";
 import { siteConfig } from "@/config/site";
@@ -71,7 +72,11 @@ export function HowIWork() {
             </li>
           ))}
         </ul>
-        <div className="flex justify-end pr-4">
+        <div className="flex items-center justify-between pr-4">
+          <span className="text-muted-foreground inline-flex items-center gap-1.5 font-mono text-xs">
+            <PortfolioSticker name="todo" size={20} />
+            <span>Async-first &amp; transparent milestones</span>
+          </span>
           <Signature
             className="text-foreground/80 max-sm:hidden"
             viewport={{ amount: 0.1 }}

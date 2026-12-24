@@ -2,8 +2,9 @@
 
 import { DiscordStatus } from "@/components/landing/discord-status";
 import { TrazoColophon } from "@/components/landing/trazo-colophon";
+import { SiteSticker } from "@/components/shared/site-sticker";
 import { footerClientConfig as footerConfig } from "@/config/site-client";
-import { Coffee, Heart, Music } from "lucide-react";
+import { Heart, Music } from "lucide-react";
 import dynamic from "next/dynamic";
 import {
   Fragment,
@@ -179,9 +180,10 @@ export function FooterScene({ children }: { children: ReactNode }) {
               className="size-3.5 transition-all duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-125 group-hover:rotate-12 group-hover:text-emerald-500"
             />
             <span>&amp; coffee</span>
-            <Coffee
-              aria-hidden="true"
-              className="size-3.5 transition-all duration-300 ease-out group-hover:scale-125 group-hover:rotate-6 group-hover:text-amber-500"
+            <SiteSticker
+              name="coffee"
+              size={18}
+              className="transition-transform duration-300 ease-out group-hover:scale-125 group-hover:rotate-6"
             />
           </p>
         </div>

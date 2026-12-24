@@ -1,5 +1,6 @@
 "use client";
 
+import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
 import { ArrowUpRightCircle } from "@/components/shared/site-icons";
 import {
   getAllTestimonials,
@@ -234,6 +235,7 @@ export function Testimonials() {
           href="/testimonials"
           className="text-muted-foreground hover:text-foreground flex items-center gap-2 font-sans text-xs transition-colors"
         >
+          <PortfolioSticker name="testimonial" size={18} />
           {`${testimonialsSectionConfig.seeMoreLabel} ${allTestimonialsCount} testimonials`}
           <ArrowUpRightCircle className="size-3.5" />
         </Link>

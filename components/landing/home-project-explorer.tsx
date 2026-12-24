@@ -19,7 +19,8 @@ function WorkYearSticker({
   return (
     <PortfolioSticker
       name={open ? "work-open" : "work-closed"}
-      className={cn("-my-1 size-10 shrink-0", className)}
+      size={28}
+      className={cn("size-7 shrink-0", className)}
     />
   );
 }

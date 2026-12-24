@@ -1,5 +1,6 @@
 "use client";
 
+import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
 import { experienceConfig, experienceSectionConfig } from "@/config/experience";
 import { motion } from "motion/react";
 import Image from "next/image";
@@ -39,7 +40,14 @@ export function Experience() {
                 </div>
               )}
               <div className="min-w-0 flex-1">
-                <h3 className="text-base font-semibold">{item.role}</h3>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-base font-semibold">{item.role}</h3>
+                  <PortfolioSticker
+                    name={idx === 0 ? "status" : "rolodex"}
+                    size={18}
+                    className="shrink-0"
+                  />
+                </div>
                 <p className="text-muted-foreground text-sm">
                   {item.company} ·{" "}
                   <span className="font-mono text-xs">{item.period}</span>

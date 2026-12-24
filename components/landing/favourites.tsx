@@ -1,4 +1,5 @@
 import { PaperFrame } from "@/components/shared/paper-frame";
+import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
 import { ArrowUpRight } from "@/components/shared/site-icons";
 import { getFavouriteMedia } from "@/lib/favourites";
 import { Film } from "lucide-react";
@@ -51,8 +52,9 @@ export function Favourites() {
         <h2 className="section-heading">Favourites</h2>
         <Link
           href="/favourites"
-          className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 font-mono text-xs transition-colors"
+          className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 font-mono text-xs transition-colors"
         >
+          <PortfolioSticker name="sparkles" size={18} />
           View all
           <ArrowUpRight className="size-3.5" />
         </Link>

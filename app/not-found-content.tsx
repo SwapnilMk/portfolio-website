@@ -1,5 +1,6 @@
 "use client";
 
+import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
 import { Button } from "@/components/ui/button";
 import { notFoundConfig } from "@/config/not-found";
 import {
@@ -71,11 +72,14 @@ export function NotFoundContent({
       <motion.p
         data-reveal=""
         variants={children}
-        className={`${styles.label} no-js-visible`}
+        className={`${styles.label} no-js-visible inline-flex items-center gap-1.5`}
       >
-        {notFoundConfig.code}
-        <span aria-hidden="true"> · </span>
-        {notFoundConfig.label}
+        <PortfolioSticker name="snake" size={18} />
+        <span>
+          {notFoundConfig.code}
+          <span aria-hidden="true"> · </span>
+          {notFoundConfig.label}
+        </span>
       </motion.p>
       <motion.h1
         variants={headingVariants}

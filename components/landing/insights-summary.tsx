@@ -1,3 +1,4 @@
+import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
 import { TrendingDown, TrendingUp } from "@/components/shared/site-icons";
 import { insightsConfig } from "@/config/insights";
 import type { InsightSummary } from "@/config/types";
@@ -90,7 +91,15 @@ function MetricCard({
         className="blueprint-bg pointer-events-none absolute inset-0 opacity-50 transition-opacity group-hover:opacity-100"
       />
       <div className="relative z-10">
-        <p className="text-muted-foreground text-xs">{metric.label}</p>
+        <p className="text-muted-foreground flex items-center justify-between gap-2 text-xs">
+          <span>{metric.label}</span>
+          {metric.key === "visitors" && (
+            <PortfolioSticker name="bars" size={18} />
+          )}
+          {metric.key === "pageviews" && (
+            <PortfolioSticker name="usage" size={18} />
+          )}
+        </p>
         <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2">
           <span
             className={cn(

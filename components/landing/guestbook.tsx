@@ -1,5 +1,6 @@
 "use client";
 
+import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
 import { ArrowUpRight } from "@/components/shared/site-icons";
 import {
   initialGuestbookEntries,
@@ -92,6 +93,7 @@ export function Guestbook({ limit = 4 }: { limit?: number }) {
       <div className="flex flex-wrap items-baseline justify-between gap-2 pr-6">
         <h2 className="section-heading">Guestbook</h2>
         <div className="flex items-center gap-3">
+          <PortfolioSticker name="reactions" size={18} />
           <button
             type="button"
             onClick={() => setShowForm((s) => !s)}

@@ -1,3 +1,5 @@
+"use client";
+
 import { skillsConfig, skillsSectionConfig } from "@/config/skills";
 import type { SkillIcon, SkillItem } from "@/config/types";
 import { cn } from "@/lib/utils";
@@ -12,31 +14,44 @@ import ShadcnIcon from "@/public/stacks/shadcn";
 import TailwindIcon from "@/public/stacks/tailwind";
 import TrpcIcon from "@/public/stacks/trcp";
 import TSIcon from "@/public/stacks/ts";
-import type { ComponentType } from "react";
+import { Boxes, Theater, Workflow } from "lucide-react";
+import { useState, type ComponentType, type CSSProperties } from "react";
 import { BsClaude } from "react-icons/bs";
 import { FaAws } from "react-icons/fa6";
 import {
+  SiCloudflare,
   SiDocker,
   SiExpress,
   SiFigma,
+  SiFramer,
   SiGit,
   SiGithub,
+  SiGithubactions,
   SiGraphql,
+  SiGreensock,
   SiJest,
   SiKubernetes,
   SiLinux,
   SiMongodb,
   SiMui,
   SiMysql,
+  SiNginx,
   SiNodedotjs,
+  SiOpenapiinitiative,
+  SiPnpm,
   SiPostgresql,
+  SiPostman,
+  SiReacthookform,
   SiReactquery,
   SiRedis,
   SiRedux,
   SiSocketdotio,
+  SiSupabase,
   SiVercel,
   SiVite,
+  SiVitest,
   SiVuedotjs,
+  SiZod,
 } from "react-icons/si";
 
 const skillIconMap: Record<SkillIcon, ComponentType<{ size: string }>> = {
@@ -74,29 +89,120 @@ const skillIconMap: Record<SkillIcon, ComponentType<{ size: string }>> = {
   figma: SiFigma,
   linux: SiLinux,
   jest: SiJest,
+  motion: SiFramer,
+  gsap: SiGreensock,
+  zustand: Boxes,
+  zod: SiZod,
+  "react-hook-form": SiReacthookform,
+  "rest-api": SiOpenapiinitiative,
+  supabase: SiSupabase,
+  "github-actions": SiGithubactions,
+  playwright: Theater,
+  vitest: SiVitest,
+  cloudflare: SiCloudflare,
+  postman: SiPostman,
+  nginx: SiNginx,
+  bullmq: Workflow,
+  pnpm: SiPnpm,
+};
+
+const skillBrandColorMap: Record<SkillIcon, string> = {
+  nextjs: "var(--foreground)",
+  react: "#0ea5e9",
+  typescript: "#3178c6",
+  javascript: "#ca8a04",
+  tailwind: "#06b6d4",
+  shadcn: "var(--foreground)",
+  "better-auth": "var(--foreground)",
+  "ai-sdk": "var(--foreground)",
+  claude: "#d97757",
+  tanstack: "#ff4154",
+  prisma: "#0c344b",
+  trpc: "#2596be",
+  cursor: "var(--foreground)",
+  nodejs: "#339933",
+  express: "var(--foreground)",
+  mongodb: "#47a248",
+  postgresql: "#4169e1",
+  mysql: "#4479a1",
+  redis: "#dc382d",
+  redux: "#764abc",
+  graphql: "#e10098",
+  socketio: "var(--foreground)",
+  mui: "#007fff",
+  vue: "#42b883",
+  vite: "#646cff",
+  aws: "#ff9900",
+  docker: "#2496ed",
+  kubernetes: "#326ce5",
+  git: "#f05032",
+  github: "var(--foreground)",
+  vercel: "var(--foreground)",
+  figma: "#f24e1e",
+  linux: "#d97706",
+  jest: "#c21325",
+  motion: "#0055ff",
+  gsap: "#16a34a",
+  zustand: "#b45309",
+  zod: "#3e67b1",
+  "react-hook-form": "#ec5990",
+  "rest-api": "#6ba539",
+  supabase: "#3ecf8e",
+  "github-actions": "#2088ff",
+  playwright: "#2ead33",
+  vitest: "#6e9f18",
+  cloudflare: "#f38020",
+  postman: "#ff6c37",
+  nginx: "#009639",
+  bullmq: "#e11d48",
+  pnpm: "#f69220",
 };
 
 const enabledSkills = skillsConfig
   .filter((skill) => skill.enabled !== false)
   .sort((a, b) => a.order - b.order);
 
-function SkillChip({ skill }: { skill: SkillItem }) {
+function SkillChip({
+  skill,
+  active,
+  onToggle,
+}: {
+  skill: SkillItem;
+  active: boolean;
+  onToggle: () => void;
+}) {
   const Icon = skillIconMap[skill.icon];
-
-  const chipClasses =
-    "no-js-visible inline-flex items-center gap-1.5 rounded-lg border border-dashed px-3 py-1 text-sm text-muted-foreground";
+  const color = skillBrandColorMap[skill.icon];
 
   return (
-    <div className={chipClasses} aria-label={skill.name}>
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-pressed={active}
+      aria-label={skill.name}
+      style={{ "--skill-color": color } as CSSProperties}
+      className={cn(
+        "no-js-visible inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-dashed px-3 py-1 text-sm transition-colors duration-200 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--skill-color)]",
+        "hover:border-[var(--skill-color)]/60 hover:bg-[var(--skill-color)]/10 hover:text-[var(--skill-color)]",
+        active
+          ? "border-solid border-[var(--skill-color)]/70 bg-[var(--skill-color)]/12 text-[var(--skill-color)]"
+          : "text-muted-foreground",
+      )}
+    >
       <Icon size="18" />
       <span className="font-medium">{skill.name}</span>
-    </div>
+    </button>
   );
 }
 
 export function Skills() {
   const skills = enabledSkills;
   const categories = skillsSectionConfig.categories;
+  const [selectedIds, setSelectedIds] = useState<Record<string, boolean>>({});
+
+  const toggleSkill = (id: string) => {
+    setSelectedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   return (
     <section className="cv-auto border-t border-dashed pt-6">
@@ -124,7 +230,12 @@ export function Skills() {
 
             <div className="flex flex-1 flex-wrap gap-2">
               {categorySkills.map((skill) => (
-                <SkillChip key={skill.id} skill={skill} />
+                <SkillChip
+                  key={skill.id}
+                  skill={skill}
+                  active={Boolean(selectedIds[skill.id])}
+                  onToggle={() => toggleSkill(skill.id)}
+                />
               ))}
             </div>
           </div>

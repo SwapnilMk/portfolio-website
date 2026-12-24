@@ -1,4 +1,5 @@
 import { Footer } from "@/components/landing/footer";
+import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -123,8 +124,17 @@ export default function UsesPage() {
             <div className="divide-y border-t">
               {section.items.map((item) => (
                 <div key={item.name} className="px-6 py-4">
-                  <h3 className="text-foreground text-sm font-semibold">
-                    {item.name}
+                  <h3 className="text-foreground flex items-center gap-2 text-sm font-semibold">
+                    {item.name === "VS Code & Cursor" && (
+                      <PortfolioSticker name="models" size={18} />
+                    )}
+                    {item.name === "Typography & Theme" && (
+                      <PortfolioSticker name="theme" size={18} />
+                    )}
+                    {item.name === "Tailwind CSS & shadcn/ui" && (
+                      <PortfolioSticker name="blur" size={18} />
+                    )}
+                    <span>{item.name}</span>
                   </h3>
                   <p className="text-muted-foreground mt-1 text-xs leading-relaxed sm:text-sm">
                     {item.detail}

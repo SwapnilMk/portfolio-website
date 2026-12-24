@@ -1,61 +1,57 @@
-# hey, i'm aditya
+# Swapnil Mahadik — Portfolio
 
-this is my portfolio and a record of how i think about shipping products.
+Personal portfolio and engineering showcase built with Next.js, TypeScript, Tailwind CSS, and Motion, live at [iamswapnil.com](https://iamswapnil.com).
 
-i help early-stage founders launch scoped saas mvps. my sweet spot is auth, billing, dashboards, admin tools, and the first core workflow that needs to get into users' hands quickly.
+## Stack
 
-the site is open source because i want the work to be inspectable, reusable, and easy to learn from.
+- **Framework:** Next.js 16 (App Router) & React 19
+- **Language:** TypeScript
+- **Styling & UI:** Tailwind CSS v4, shadcn/ui, Radix UI, Lucide & Simple Icons
+- **Animations:** Motion & custom CSS / SVG scenes
+- **Tooling:** ESLint, Prettier, Knip, Node test runner
 
-## the stack
+## Run Locally
 
-built with the tools i use for actual product work
-
-- **next.js 16** (app router)
-- **tailwind css v4** + **shadcn ui**
-- **typescript**
-- **motion** for animations
-
-## run it locally
-
-clone the repo and install dependencies
+Clone the repository, install dependencies, and start the dev server:
 
 ```bash
-git clone https://github.com/AdityaKodez/adityaojha.git
-cd adityaojha
+git clone https://github.com/SwapnilMk/portfolio-website.git
+cd portfolio-website
 npm install
+cp .env.example .env
 npm run dev
 ```
 
-go to [http://localhost:3000](http://localhost:3000) and check it out.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## the component registry
+## Environment Variables
 
-every component under `/components` is published as a [shadcn](https://ui.shadcn.com) registry, so you can install it into your own project instead of copying files.
+All integrations in [`.env.example`](.env.example) are optional — the site falls back gracefully when they are omitted:
 
-```bash
-npx shadcn@latest add @akoder/dotted-world-map
-```
+- `GITHUB_TOKEN`: Fetches live GitHub contribution data for `@SwapnilMk`
+- `DISCORD_USER_ID`: Enables live Discord presence via Lanyard
+- `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_PLAYLIST_ID`: Populates the music player from a Spotify playlist
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_GOOGLE_MEASUREMENT_ID`: Search Console & GA4 tracking
+- `GA4_PROPERTY_ID`, `GA4_CLIENT_EMAIL`, `GA4_PRIVATE_KEY`: Powers the 7-day Insights chart
+- `GOOGLE_FORM_LINK`, `GOOGLE_FORM_FIELD_ID_*`: Handles `/api/contact` submissions
 
-the `@akoder` namespace is published in the official shadcn directory, so the cli resolves it with no setup. replace `dotted-world-map` with any item from `registry.json`.
+## Scripts
 
-`registry.json` at the repo root is the source of truth. after editing a component or adding a new one, rebuild the served json files
+| Command                                   | Description                                    |
+| ----------------------------------------- | ---------------------------------------------- |
+| `npm run dev`                             | Start the Next.js development server           |
+| `npm run build`                           | Build the production bundle                    |
+| `npm run start`                           | Serve the production build                     |
+| `npm test`                                | Run unit tests (`tests/*.test.ts`)             |
+| `npm run lint`                            | Run ESLint                                     |
+| `npm run format` / `npm run format:check` | Format or check formatting with Prettier       |
+| `npm run knip`                            | Detect unused files, dependencies, and exports |
+| `npm run projects:icons`                  | Sync project favicons                          |
 
-```bash
-npm run registry:build
-```
+## Contact
 
-this writes `public/r/registry.json` (the index) and one file per item. commit the output — it is served statically.
-
-## contact
-
-if you have a product idea, a clear user, and a realistic deadline, reach out.
-dm me on [twitter](https://x.com/AdiKodez) or [email me](mailto:adityakodez@gmail.com).
-
-if you found this useful maybe [buy me a coffee](https://buymeacoffee.com/adiKodez)
-
-cheers
-aditya
-
-## license
-
-this project is licensed under the [MIT License](./LICENSE).
+- Website: [iamswapnil.com](https://iamswapnil.com)
+- Email: [info@iamswapnil.com](mailto:info@iamswapnil.com)
+- X / Twitter: [@Swapy_mk](https://x.com/Swapy_mk)
+- LinkedIn: [linkedin.com/in/swapnilmk](https://www.linkedin.com/in/swapnilmk/)
+- Support: [Buy me a coffee](https://www.buymeacoffee.com/mswapnilmk)

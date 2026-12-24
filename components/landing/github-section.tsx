@@ -1,4 +1,5 @@
 import { GitHubActivity } from "@/components/landing/github-activity";
+import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
 import { ArrowUpRight } from "@/components/shared/site-icons";
 import { githubSectionConfig } from "@/config/github";
 import { siteConfig } from "@/config/site";
@@ -41,8 +42,9 @@ export async function GitHubSection() {
       {/* 1. Summary Stats Strip */}
       <div className="grid grid-cols-2 divide-x divide-y border-b sm:grid-cols-4 sm:divide-y-0">
         <div className="px-4 py-3 sm:px-6">
-          <p className="text-muted-foreground font-mono text-[11px]">
-            Contributions
+          <p className="text-muted-foreground flex items-center gap-1.5 font-mono text-[11px]">
+            <PortfolioSticker name="git" size={18} />
+            <span>Contributions</span>
           </p>
           <p className="text-foreground mt-0.5 font-mono text-lg font-semibold tabular-nums">
             {totalContributions.toLocaleString("en-US")}
