@@ -150,6 +150,7 @@ function MusicDynamicIslandActivity({
 
   const seed = `${track.id}-${track.title}`;
   const accent = track.accent || artworkColors(seed).accent;
+  const compactLabel = isPlaying ? "Listening" : "Paused";
   const statusLabel = isPlaying ? "listen while you read" : "paused";
 
   useActivity(
@@ -174,7 +175,7 @@ function MusicDynamicIslandActivity({
                 letterSpacing: "-0.01em",
               }}
             >
-              {statusLabel}
+              {compactLabel}
             </CompactText>
           </span>
         ),
@@ -259,6 +260,7 @@ function MusicDynamicIslandActivity({
       track.coverUrl,
       accent,
       isPlaying,
+      compactLabel,
       statusLabel,
       hasMultipleTracks,
     ],

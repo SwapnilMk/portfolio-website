@@ -15,6 +15,7 @@ import { playCopySound } from "@/lib/copy-sound";
 import Peerlist from "@/public/peerlist";
 import Gmail from "@/public/stacks/gmail";
 import X from "@/public/x-icon";
+import { Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -25,6 +26,7 @@ import {
   FaLinkedin,
   FaReddit,
 } from "react-icons/fa";
+import { SiBuymeacoffee, SiHackerrank, SiLeetcode } from "react-icons/si";
 
 const sortedSocials = socialsConfig
   .filter((item) => item.enabled !== false)
@@ -63,6 +65,18 @@ function SocialIconNode({
     case "facebook":
       return (
         <FaFacebook size={size} className="fill-blue-600 dark:fill-blue-400" />
+      );
+    case "mail":
+      return <Mail size={size} className="text-foreground" />;
+    case "leetcode":
+      return <SiLeetcode size={size} className="fill-[#FFA116]" />;
+    case "hackerrank":
+      return <SiHackerrank size={size} className="fill-[#2EC866]" />;
+    case "buymeacoffee":
+      return (
+        <span className="inline-flex items-center justify-center rounded bg-[#FFDD00] p-0.5 text-neutral-950">
+          <SiBuymeacoffee size={Math.max(12, size - 4)} />
+        </span>
       );
     default:
       return null;

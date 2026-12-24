@@ -4,6 +4,7 @@ import { DiscordStatus } from "@/components/landing/discord-status";
 import { TrazoColophon } from "@/components/landing/trazo-colophon";
 import { footerClientConfig as footerConfig } from "@/config/site-client";
 import { Coffee, Heart, Music } from "lucide-react";
+import { SiBuymeacoffee } from "react-icons/si";
 import dynamic from "next/dynamic";
 import {
   Fragment,
@@ -187,10 +188,19 @@ export function FooterScene({ children }: { children: ReactNode }) {
 
         <div
           data-reveal=""
-          className={`${styles.item} mt-4`}
+          className={`${styles.item} mt-4 flex flex-wrap items-center justify-center gap-2.5`}
           style={{ "--item-delay": "480ms" } as CSSProperties}
         >
           <TrazoColophon />
+          <a
+            href="https://www.buymeacoffee.com/mswapnilmk"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#FFDD00]/50 bg-[#FFDD00] px-3.5 font-mono text-[11px] font-semibold text-neutral-950 shadow-xs transition-transform hover:scale-[1.03] active:scale-[0.98]"
+          >
+            <SiBuymeacoffee className="size-3.5" aria-hidden="true" />
+            <span>Buy me a coffee</span>
+          </a>
         </div>
       </div>
 

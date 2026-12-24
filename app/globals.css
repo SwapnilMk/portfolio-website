@@ -301,7 +301,7 @@ html.lenis body {
   overscroll-behavior: contain;
 }
 
-.lenis.lenis-smooth iframe {
+.lenis.lenis-scrolling iframe {
   pointer-events: none;
 }
 

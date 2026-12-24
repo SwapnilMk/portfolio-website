@@ -215,10 +215,14 @@ export type SocialIcon =
   | "peerlist"
   | "discord"
   | "gmail"
+  | "mail"
   | "reddit"
   | "linkedin"
   | "instagram"
-  | "facebook";
+  | "facebook"
+  | "leetcode"
+  | "hackerrank"
+  | "buymeacoffee";
 
 export interface Testimonial {
   id: string;

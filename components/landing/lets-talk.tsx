@@ -2,7 +2,14 @@
 
 import { ArrowUpRight } from "@/components/shared/site-icons";
 import { personalClientConfig } from "@/config/site-client";
-import { CheckCircle2, Loader2, Mail, MapPin, Send } from "lucide-react";
+import {
+  Calendar,
+  CheckCircle2,
+  Loader2,
+  Mail,
+  MapPin,
+  Send,
+} from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
@@ -68,6 +75,18 @@ export function LetsTalk() {
           </div>
 
           <div className="my-5 divide-y border-y text-xs">
+            <Link
+              href="https://cal.com/swapnilmk/15min"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between py-2.5 text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <span className="flex items-center gap-2 font-mono">
+                <Calendar className="size-3.5" />
+                cal.com/swapnilmk/15min
+              </span>
+              <ArrowUpRight className="size-3.5" />
+            </Link>
             <Link
               href="mailto:mswapnil218@gmail.com"
               className="flex items-center justify-between py-2.5 text-muted-foreground transition-colors hover:text-foreground"
