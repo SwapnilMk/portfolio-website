@@ -16,11 +16,11 @@ export const experienceConfig: ExperienceItem[] = [
     period: "Dec 2025 - Present",
     logo: "/experience/myteklogo.png",
     summary:
-      "Developing and maintaining responsive, high-performance web applications using React, Next.js, and Node.js.",
+      "Maintaining production web applications, shipping new features end-to-end, and improving performance and code quality.",
     highlights: [
-      "Designing and optimizing database schemas, building scalable RESTful APIs, and implementing secure integrations.",
-      "Collaborating with cross-functional teams to translate user requirements into robust technical solutions.",
-      "Improving code quality and deployment efficiency, adhering to best practices in modern web development.",
+      "Building and shipping new product features across React and Node.js while maintaining existing production workflows.",
+      "Profiling and optimizing slow queries, API responses, and frontend rendering paths for faster load times.",
+      "Refactoring legacy modules, removing dead code, and enforcing cleaner patterns to improve maintainability and code quality.",
     ],
     order: 1,
     enabled: true,

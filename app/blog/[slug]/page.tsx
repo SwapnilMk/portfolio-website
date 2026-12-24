@@ -1,9 +1,11 @@
 import { Footer } from "@/components/landing/footer";
+import { PaperFrame } from "@/components/shared/paper-frame";
 import { ReadingProgress } from "@/components/shared/reading-progress";
 import { ShareActions } from "@/components/shared/share-actions";
 import { blogPosts } from "@/config/blog";
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -46,7 +48,7 @@ export default async function BlogPostPage({
           All posts
         </Link>
 
-        <article className="mt-6 space-y-6">
+        <article className="mt-6 space-y-8">
           <header className="space-y-3 border-b border-dashed pb-6">
             <div className="text-muted-foreground flex items-center gap-2 font-mono text-xs">
               <span>{post.date}</span>
@@ -71,18 +73,52 @@ export default async function BlogPostPage({
             </div>
           </header>
 
-          <div className="space-y-4">
-            {post.content.map((para, idx) => (
-              <p
-                key={idx}
-                className="text-foreground text-sm leading-relaxed sm:text-base"
-              >
-                {para}
-              </p>
+          <figure className="space-y-2">
+            <PaperFrame className="aspect-[1200/630] w-full overflow-hidden">
+              <Image
+                src={post.coverImage.src}
+                alt={post.coverImage.alt}
+                width={1200}
+                height={630}
+                priority
+                unoptimized
+                className="size-full object-cover"
+              />
+            </PaperFrame>
+            <figcaption className="text-muted-foreground text-center font-mono text-[11px]">
+              {post.coverImage.caption}
+            </figcaption>
+          </figure>
+
+          <div className="space-y-8">
+            {post.sections.map((section) => (
+              <section key={section.heading} className="space-y-3.5">
+                <h2 className="text-foreground font-serif text-xl font-medium sm:text-2xl">
+                  {section.heading}
+                </h2>
+                {section.paragraphs.map((para, idx) => (
+                  <p
+                    key={idx}
+                    className="text-muted-foreground text-sm leading-relaxed sm:text-base"
+                  >
+                    {para}
+                  </p>
+                ))}
+                {section.code && (
+                  <div className="bg-muted/30 overflow-hidden rounded-lg border">
+                    <div className="text-muted-foreground border-b px-3.5 py-1.5 font-mono text-[11px]">
+                      {section.code.title}
+                    </div>
+                    <pre className="overflow-x-auto p-3.5 font-mono text-xs leading-relaxed">
+                      <code>{section.code.snippet}</code>
+                    </pre>
+                  </div>
+                )}
+              </section>
             ))}
           </div>
 
-          <div className="pt-4">
+          <div className="border-t border-dashed pt-6">
             <ShareActions title={post.title} path={`/blog/${post.slug}`} />
           </div>
         </article>

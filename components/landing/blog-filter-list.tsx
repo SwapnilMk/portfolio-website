@@ -1,8 +1,10 @@
 "use client";
 
+import { PaperFrame } from "@/components/shared/paper-frame";
 import { ArrowUpRight } from "@/components/shared/site-icons";
 import type { BlogPost } from "@/config/blog";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
@@ -65,19 +67,31 @@ export function BlogFilterList({ posts }: { posts: BlogPost[] }) {
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="group hover:bg-muted/20 focus-visible:bg-muted/20 relative block px-6 py-4 transition-colors focus-visible:outline-none"
+                className="group hover:bg-muted/20 focus-visible:bg-muted/20 relative flex items-start gap-4 px-6 py-4 transition-colors focus-visible:outline-none"
               >
-                <div className="flex items-baseline justify-between gap-4">
-                  <h2 className="text-foreground group-hover:text-primary text-sm font-semibold transition-colors">
-                    {post.title}
-                  </h2>
-                  <span className="text-muted-foreground shrink-0 font-mono text-[11px]">
-                    {post.date}
-                  </span>
-                </div>
-                <p className="text-muted-foreground mt-1 line-clamp-2 text-xs leading-relaxed">
-                  {post.summary}
-                </p>
+                <PaperFrame className="hidden aspect-[16/10] w-28 shrink-0 overflow-hidden sm:block">
+                  <Image
+                    src={post.coverImage.src}
+                    alt={post.coverImage.alt}
+                    width={240}
+                    height={150}
+                    unoptimized
+                    className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </PaperFrame>
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h2 className="text-foreground group-hover:text-primary text-sm font-semibold transition-colors">
+                      {post.title}
+                    </h2>
+                    <span className="text-muted-foreground shrink-0 font-mono text-[11px]">
+                      {post.date}
+                    </span>
+                  </div>
+                  <p className="text-muted-foreground mt-1 line-clamp-2 text-xs leading-relaxed">
+                    {post.summary}
+                  </p>
                 <div className="text-muted-foreground mt-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span>{post.readingTime}</span>
@@ -93,6 +107,7 @@ export function BlogFilterList({ posts }: { posts: BlogPost[] }) {
                   <span className="text-foreground/80 group-hover:text-primary inline-flex items-center gap-1">
                     Read more <ArrowUpRight className="size-3" />
                   </span>
+                </div>
                 </div>
               </Link>
             ))}

@@ -139,7 +139,13 @@ export interface AboutItem {
   body: string;
 }
 
-export type SkillCategory = "language" | "frontend" | "backend" | "workflow-ai";
+export type SkillCategory =
+  | "language"
+  | "frontend"
+  | "backend"
+  | "ai"
+  | "cloud-devops"
+  | "workflow-ai";
 
 export interface SkillCategoryConfig {
   id: SkillCategory;
@@ -204,7 +210,21 @@ export type SkillIcon =
   | "postman"
   | "nginx"
   | "bullmq"
-  | "pnpm";
+  | "pnpm"
+  | "react-router"
+  | "tanstack-table"
+  | "radix-ui"
+  | "recharts"
+  | "apollo-client"
+  | "i18next"
+  | "webpack"
+  | "jenkins"
+  | "langchain"
+  | "openai"
+  | "langgraph"
+  | "eslint"
+  | "prettier"
+  | "swagger";
 
 export interface SocialLink {
   id: string;

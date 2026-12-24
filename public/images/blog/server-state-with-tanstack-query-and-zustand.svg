@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#27272a" stroke-width="1" opacity="0.45" />
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="20%" r="70%">
+      <stop offset="0%" stop-color="#ff4154" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#09090b" />
+  <rect width="1200" height="630" fill="url(#grid)" />
+  <rect width="1200" height="630" fill="url(#glow)" />
+
+  <rect x="64" y="64" width="260" height="30" rx="15" fill="#ff4154" fill-opacity="0.14" stroke="#ff4154" stroke-opacity="0.45" />
+  <text x="82" y="84" fill="#ff4154" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.2">STATE ARCHITECTURE</text>
+
+  <text x="64" y="152" fill="#fafafa" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="700" letter-spacing="-0.8">Server Cache vs Ephemeral UI Store</text>
+  <text x="64" y="190" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">iamswapnil.com · Engineering Notes</text>
+
+  
+        <g>
+          <rect x="64" y="260" width="236" height="144" rx="14" fill="#141417" stroke="#27272a" stroke-width="1.5" />
+          <rect x="64" y="260" width="236" height="5" rx="2.5" fill="#ff4154" opacity="0.9" />
+          <text x="82" y="302" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">01</text>
+          <text x="82" y="336" fill="#fafafa" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">REST / GraphQL API</text>
+          <text x="82" y="366" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Typed fetchers &amp; Zod parse</text>
+        </g>
+        <path d="M 300 332 L 336 332" stroke="#ff4154" stroke-width="2.5" stroke-dasharray="5 4" />
+             <polygon points="336,332 326,326 326,338" fill="#ff4154" />
+      
+
+        <g>
+          <rect x="340" y="260" width="236" height="144" rx="14" fill="#141417" stroke="#27272a" stroke-width="1.5" />
+          <rect x="340" y="260" width="236" height="5" rx="2.5" fill="#ff4154" opacity="0.9" />
+          <text x="358" y="302" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">02</text>
+          <text x="358" y="336" fill="#fafafa" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">TanStack Query</text>
+          <text x="358" y="366" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Stale time, retries, invalidation</text>
+        </g>
+        <path d="M 576 332 L 612 332" stroke="#ff4154" stroke-width="2.5" stroke-dasharray="5 4" />
+             <polygon points="612,332 602,326 602,338" fill="#ff4154" />
+      
+
+        <g>
+          <rect x="616" y="260" width="236" height="144" rx="14" fill="#141417" stroke="#27272a" stroke-width="1.5" />
+          <rect x="616" y="260" width="236" height="5" rx="2.5" fill="#ff4154" opacity="0.9" />
+          <text x="634" y="302" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">03</text>
+          <text x="634" y="336" fill="#fafafa" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">Zustand Store</text>
+          <text x="634" y="366" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Modals, filters, local UI flags</text>
+        </g>
+        <path d="M 852 332 L 888 332" stroke="#ff4154" stroke-width="2.5" stroke-dasharray="5 4" />
+             <polygon points="888,332 878,326 878,338" fill="#ff4154" />
+      
+
+        <g>
+          <rect x="892" y="260" width="236" height="144" rx="14" fill="#141417" stroke="#27272a" stroke-width="1.5" />
+          <rect x="892" y="260" width="236" height="5" rx="2.5" fill="#ff4154" opacity="0.9" />
+          <text x="910" y="302" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">04</text>
+          <text x="910" y="336" fill="#fafafa" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">TanStack Table</text>
+          <text x="910" y="366" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Fast sorting &amp; pagination</text>
+        </g>
+        
+      
+
+  <line x1="64" y1="530" x2="1136" y2="530" stroke="#27272a" stroke-dasharray="6 6" />
+  <text x="64" y="568" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">Swapnil Mahadik · Full Stack Developer</text>
+  <text x="1136" y="568" text-anchor="end" fill="#ff4154" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">server-state-with-tanstack-query-and-z</text>
+</svg>

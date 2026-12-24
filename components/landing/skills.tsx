@@ -14,13 +14,15 @@ import ShadcnIcon from "@/public/stacks/shadcn";
 import TailwindIcon from "@/public/stacks/tailwind";
 import TrpcIcon from "@/public/stacks/trcp";
 import TSIcon from "@/public/stacks/ts";
-import { Boxes, Theater, Workflow } from "lucide-react";
+import { BarChart3, Boxes, Network, Table2, Theater, Workflow } from "lucide-react";
 import { useState, type ComponentType, type CSSProperties } from "react";
 import { BsClaude } from "react-icons/bs";
 import { FaAws } from "react-icons/fa6";
 import {
+  SiApollographql,
   SiCloudflare,
   SiDocker,
+  SiEslint,
   SiExpress,
   SiFigma,
   SiFramer,
@@ -29,28 +31,37 @@ import {
   SiGithubactions,
   SiGraphql,
   SiGreensock,
+  SiI18Next,
+  SiJenkins,
   SiJest,
   SiKubernetes,
+  SiLangchain,
   SiLinux,
   SiMongodb,
   SiMui,
   SiMysql,
   SiNginx,
   SiNodedotjs,
+  SiOpenai,
   SiOpenapiinitiative,
   SiPnpm,
   SiPostgresql,
   SiPostman,
+  SiPrettier,
+  SiRadixui,
   SiReacthookform,
   SiReactquery,
+  SiReactrouter,
   SiRedis,
   SiRedux,
   SiSocketdotio,
   SiSupabase,
+  SiSwagger,
   SiVercel,
   SiVite,
   SiVitest,
   SiVuedotjs,
+  SiWebpack,
   SiZod,
 } from "react-icons/si";
 
@@ -104,6 +115,20 @@ const skillIconMap: Record<SkillIcon, ComponentType<{ size: string }>> = {
   nginx: SiNginx,
   bullmq: Workflow,
   pnpm: SiPnpm,
+  "react-router": SiReactrouter,
+  "tanstack-table": Table2,
+  "radix-ui": SiRadixui,
+  recharts: BarChart3,
+  "apollo-client": SiApollographql,
+  i18next: SiI18Next,
+  webpack: SiWebpack,
+  jenkins: SiJenkins,
+  langchain: SiLangchain,
+  openai: SiOpenai,
+  langgraph: Network,
+  eslint: SiEslint,
+  prettier: SiPrettier,
+  swagger: SiSwagger,
 };
 
 const skillBrandColorMap: Record<SkillIcon, string> = {
@@ -156,6 +181,20 @@ const skillBrandColorMap: Record<SkillIcon, string> = {
   nginx: "#009639",
   bullmq: "#e11d48",
   pnpm: "#f69220",
+  "react-router": "#ca4245",
+  "tanstack-table": "#ff4154",
+  "radix-ui": "var(--foreground)",
+  recharts: "#22b5bf",
+  "apollo-client": "#311c87",
+  i18next: "#26a69a",
+  webpack: "#8dd6f9",
+  jenkins: "#d24939",
+  langchain: "#1c3c3c",
+  openai: "var(--foreground)",
+  langgraph: "#10b981",
+  eslint: "#4b32c3",
+  prettier: "#f7b93e",
+  swagger: "#85ea2d",
 };
 
 const enabledSkills = skillsConfig
