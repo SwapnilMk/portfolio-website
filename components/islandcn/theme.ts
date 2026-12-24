@@ -27,19 +27,19 @@ export const islandAccent = {
 
 export type IslandAccentName = keyof typeof islandAccent;
 
-/** Neutral ink on the black island. */
+/** Neutral ink on the island, adapting to light and dark mode. */
 export const islandInk = {
-  primary: "#ffffff",
+  primary: "var(--island-ink-primary, #ffffff)",
   /** Subtitles and units. */
-  secondary: "rgba(235, 235, 245, 0.62)",
+  secondary: "var(--island-ink-secondary, rgba(235, 235, 245, 0.62))",
   /** Hints and disabled text. */
-  tertiary: "rgba(235, 235, 245, 0.36)",
+  tertiary: "var(--island-ink-tertiary, rgba(235, 235, 245, 0.36))",
   /** Unfilled part of rings and bars. */
-  track: "rgba(255, 255, 255, 0.16)",
+  track: "var(--island-ink-track, rgba(255, 255, 255, 0.16))",
   /** Background of neutral buttons. */
-  fill: "rgba(255, 255, 255, 0.14)",
+  fill: "var(--island-ink-fill, rgba(255, 255, 255, 0.14))",
   /** Background of neutral buttons while pressed. */
-  fillPressed: "rgba(255, 255, 255, 0.24)",
+  fillPressed: "var(--island-ink-fill-pressed, rgba(255, 255, 255, 0.24))",
 } as const satisfies Record<string, string>;
 
 export const islandSize = {

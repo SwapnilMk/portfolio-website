@@ -91,5 +91,3 @@ export function Logo({ size = 20, className, ...props }: LogoProps) {
     </svg>
   );
 }
-
-export default Logo;

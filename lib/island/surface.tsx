@@ -3275,10 +3275,10 @@ export const IslandSurface = (props: IslandSurfaceProps) => {
               )}
             </filter>
           </defs>
-          {/* Keyline strokes under the fills: only their outer half shows, outside the black edge. */}
+          {/* Keyline strokes under the fills: only their outer half shows, outside the pill edge. */}
           <g
             fill="none"
-            stroke="#fff"
+            stroke="var(--island-keyline, #fff)"
             strokeWidth={metrics.keyline.width * 2}
             strokeOpacity={0}
             strokeLinejoin="round"
@@ -3287,9 +3287,21 @@ export const IslandSurface = (props: IslandSurfaceProps) => {
             <path ref={kBridge} d={initialPaths.bridge} />
             <path ref={kBubble} d={initialPaths.bubble} />
           </g>
-          <path ref={svgPill} d={initialPaths.pill} fill="#000" />
-          <path ref={svgBridge} d={initialPaths.bridge} fill="#000" />
-          <path ref={svgBubble} d={initialPaths.bubble} fill="#000" />
+          <path
+            ref={svgPill}
+            d={initialPaths.pill}
+            fill="var(--island-surface, #000)"
+          />
+          <path
+            ref={svgBridge}
+            d={initialPaths.bridge}
+            fill="var(--island-surface, #000)"
+          />
+          <path
+            ref={svgBubble}
+            d={initialPaths.bubble}
+            fill="var(--island-surface, #000)"
+          />
         </svg>
         {interaction ? (
           <button
@@ -3330,7 +3342,7 @@ export const IslandSurface = (props: IslandSurfaceProps) => {
             position: "absolute",
             inset: 0,
             pointerEvents: "none",
-            color: "#fff",
+            color: "var(--island-ink-primary, #fff)",
             fontFamily:
               '-apple-system, BlinkMacSystemFont, "Inter", "Geist", system-ui, sans-serif',
             WebkitFontSmoothing: "antialiased",
@@ -3380,7 +3392,7 @@ export const IslandSurface = (props: IslandSurfaceProps) => {
                 metrics.idle.height / 2 - sensorInset,
                 metrics.corner.smoothing,
               )}
-              fill="#000"
+              fill="var(--island-surface, #000)"
             />
           </svg>
         ) : null}

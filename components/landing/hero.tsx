@@ -1,5 +1,7 @@
 "use client";
 
+import { RotatingGlobe } from "@/components/landing/rotating-globe";
+import { WritingUnderline } from "@/components/landing/writing-underline";
 import { MusicPlayer } from "@/components/landing/music-player";
 import { SiteSticker } from "@/components/shared/site-sticker";
 import { heroConfig } from "@/config/hero";
@@ -12,7 +14,6 @@ import {
   Calendar,
   FileText,
   Mail,
-  MapPin,
   MessageCircle,
   Terminal,
 } from "lucide-react";
@@ -98,6 +99,7 @@ function getLocationTimeSnapshot() {
 
 export function Hero() {
   const [revealed, setRevealed] = useState(false);
+  const [globeHovered, setGlobeHovered] = useState(false);
   const [roleIndex, setRoleIndex] = useState(0);
   const locationTime = useSyncExternalStore(
     subscribeToLocationTime,
@@ -257,8 +259,15 @@ export function Hero() {
           <span aria-hidden="true" className="text-muted-foreground/50">
             ·
           </span>
-          <span className="inline-flex items-center gap-1">
-            <MapPin className="size-3.5 shrink-0" />
+          <span
+            onMouseEnter={() => setGlobeHovered(true)}
+            onMouseLeave={() => setGlobeHovered(false)}
+            className="inline-flex cursor-default items-center gap-1"
+          >
+            <RotatingGlobe
+              isHovered={globeHovered}
+              className="size-3.5 shrink-0"
+            />
             <span>{personalClientConfig.location.label}</span>
           </span>
           <span aria-hidden="true" className="text-muted-foreground/50">
@@ -345,7 +354,10 @@ export function Hero() {
             <>
               {" "}
               <span className="whitespace-nowrap">
-                in {heroConfig.highlightedPhrases[1]}
+                in{" "}
+                <WritingUnderline delay={0.35}>
+                  {heroConfig.highlightedPhrases[1]}
+                </WritingUnderline>
                 {isHeadlineAfterPunctuation ? headlineAfter : null}
               </span>
             </>

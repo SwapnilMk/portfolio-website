@@ -177,7 +177,7 @@ function MusicDynamicIslandActivity({
               alignItems: "center",
               gap: 6,
               minWidth: 0,
-              maxWidth: 145,
+              maxWidth: 230,
             }}
           >
             <Artwork seed={seed} src={track.coverUrl} size={22} />
@@ -566,9 +566,11 @@ export function MusicProvider({ children }: { children: ReactNode }) {
 
       <IslandProvider
         metrics={{
+          sensor: { opacity: 0 },
           compact: {
-            maxSlotWidth: 145,
-            maxWidth: 360,
+            sensorWidth: 16,
+            maxSlotWidth: 230,
+            maxWidth: 380,
           },
         }}
       >
@@ -578,6 +580,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
             <Island
               placement="viewport"
               label="Now playing"
+              keyline="on"
               style={{ top: 72, zIndex: 60 }}
             />
             <MusicDynamicIslandActivity

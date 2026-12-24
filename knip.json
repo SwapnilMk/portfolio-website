@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignore": [
+    "components/islandcn/**",
+    "lib/island/**",
+    "dithered-isometric-scenes/**",
+    "scripts/**",
+    "components/ui/**",
+    "components/shared/site-icons.tsx",
+    "components/showcase/component-icons.tsx"
+  ],
+  "ignoreDependencies": ["server-only"],
+  "ignoreExportsUsedInFile": true
+}

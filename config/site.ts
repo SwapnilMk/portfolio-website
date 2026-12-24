@@ -2,18 +2,14 @@ import { BookmarkCheckIcon } from "@/components/shared/site-icons";
 import { getTotalExperienceYears } from "@/config/experience";
 import {
   bannerClientConfig,
-  footerClientConfig,
   personalClientConfig,
   siteUrl,
-  trazoColophonConfig as trazoColophon,
 } from "@/config/site-client";
 import { socialsConfig } from "@/config/socials";
 import type {
   AboutGreetings,
   AboutItem,
-  FooterConfig,
   PortfolioConfig,
-  TrazoColophonConfig,
 } from "@/config/types";
 import X from "@/public/x-icon";
 import { FaYoutube } from "react-icons/fa";
@@ -50,10 +46,6 @@ export const aboutItems: AboutItem[] = [
     body: "write technical articles, mentor developers, and share practical patterns for building production-ready web apps.",
   },
 ];
-
-export const footerConfig: FooterConfig = footerClientConfig;
-
-export const trazoColophonConfig: TrazoColophonConfig = trazoColophon;
 
 export const siteConfig: PortfolioConfig = {
   meta: {

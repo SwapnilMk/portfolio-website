@@ -54,10 +54,6 @@ export function getPrimaryActivity(data: LanyardData): DiscordActivity | null {
   );
 }
 
-export function getPrimaryActivityName(data: LanyardData): string | null {
-  return getPrimaryActivity(data)?.name ?? null;
-}
-
 /**
  * Resolve a Discord activity asset image to a usable URL.
  * Lanyard returns assets in two formats:

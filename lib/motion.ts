@@ -92,22 +92,6 @@ export function reveal({
 }
 
 /**
- * Same reveal, driven by mount instead of scroll. For content that appears in
- * response to an interaction, such as rows inside a section that just expanded.
- */
-export function revealOnMount({
-  y = 8,
-  delay = 0,
-}: Omit<RevealOptions, "margin" | "amount"> = {}): RevealProps {
-  return {
-    "data-reveal": "",
-    initial: hiddenState(y),
-    animate: resolvedState(),
-    transition: revealTransition(delay),
-  };
-}
-
-/**
  * Variant pair for parent-driven staggers, where the container owns the
  * sequencing via `staggerChildren`.
  */

@@ -64,5 +64,3 @@ export function DiscordStatus() {
     </div>
   );
 }
-
-export default DiscordStatus;

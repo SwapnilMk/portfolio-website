@@ -23,10 +23,6 @@ export type SectionId =
   | "guestbook"
   | "education";
 
-export interface SectionFlags {
-  [key: string]: boolean;
-}
-
 export interface InsightPoint {
   date: string;
   visitors: number;
@@ -368,82 +364,6 @@ export interface Certification {
   icon?: LinkCardIcon;
 }
 
-export interface Sponsor {
-  id: string;
-  name: string;
-  /** Optional date the supporter joined. */
-  date?: string;
-  url?: string;
-  /** Square logo image, shown in the supporter list. Falls back to a generated avatar. */
-  logo?: string;
-  /** 0-based paid supporter seat index. Omitted for hand-edited supporters. */
-  seat?: number;
-  order: number;
-  enabled?: boolean;
-  /** Dodo payment id, present on sponsors added through the payment webhook. */
-  paymentId?: string;
-  /** False until the sponsor has submitted the claim form with url and logo. */
-  claimed?: boolean;
-}
-
-export interface SponsorTier {
-  id: string;
-  name: string;
-  /** One-time price in USD. */
-  price: number;
-  /** How long the seat stays up. Shown verbatim next to the price. */
-  duration: string;
-  description: string;
-  /** Bullet-free short list of what the tier includes. */
-  perks: string[];
-  /** Marks the tier as the recommended one in the UI. */
-  featured?: boolean;
-  order: number;
-  enabled?: boolean;
-}
-
-export interface SponsorsSectionConfig {
-  label: string;
-  heading: string;
-  description: string;
-  thanks: string;
-  supportLabel: string;
-  supportNote: string;
-  tiers: SponsorTier[];
-}
-
-/** A tile in the second sponsors row, linking to a place visitors can support or reach out. */
-export interface SponsorSupportLink {
-  id: string;
-  /** Accessible name, and the text shown beside the custom cursor on hover. */
-  label: string;
-  href: string;
-  icon: "coffee" | "x";
-  order: number;
-  enabled?: boolean;
-}
-
-/** One numbered point on the /sponsor page, used for the why and steps lists. */
-export interface SponsorPagePoint {
-  label: string;
-  description: string;
-}
-
-export interface SponsorPageConfig {
-  title: string;
-  tagline: string;
-  description: string;
-  /** Serif italic caption under the hero mascot. */
-  mascotCaption: string;
-  whyHeading: string;
-  why: SponsorPagePoint[];
-  tierHeading: string;
-  stepsHeading: string;
-  steps: SponsorPagePoint[];
-  ctaHeading: string;
-  ctaDescription: string;
-}
-
 export type ComponentIcon =
   | "code-block"
   | "press-button"
@@ -473,93 +393,6 @@ export type ComponentIcon =
   | "status"
   | "snake"
   | "rolodex";
-
-export interface ComponentDoc {
-  id: string;
-  title: string;
-  description: string;
-  /** Short copy for catalog cards and the home page teaser. */
-  summary?: string;
-  icon: ComponentIcon;
-  /** Path (relative to project root) of the tsx file used as the live preview. */
-  demoPath: string;
-  /** Path (relative to project root) of the markdown docs rendered below the preview. */
-  docPath: string;
-  order: number;
-  enabled?: boolean;
-  /** Display a new component indicator dot on cards and teasers. */
-  new?: boolean;
-}
-
-/** A named colour ramp offered by the preview props panel. */
-export interface PlaygroundPalette {
-  id: string;
-  label: string;
-  /** Low to high. Drives both the swatch chip and the resolved prop values. */
-  colors: string[];
-}
-
-/**
- * One control in the props panel. V1 covers four kinds: a fixed palette picker,
- * a slider, a toggle, and a small segmented switch for enum props.
- */
-export type PlaygroundControl =
-  | {
-      kind: "palette";
-      key: string;
-      label?: string;
-      /** Palette id selected on first paint. */
-      default: string;
-    }
-  | {
-      kind: "slider";
-      key: string;
-      label: string;
-      min: number;
-      max: number;
-      step: number;
-      default: number;
-      /** Readout formatter. Defaults to two decimals. */
-      format?: (value: number) => string;
-    }
-  | {
-      kind: "toggle";
-      key: string;
-      label: string;
-      /** Second line under the label, e.g. what the toggle does. */
-      description?: string;
-      default: boolean;
-    }
-  | {
-      kind: "segmented";
-      key: string;
-      label: string;
-      options: Array<{ value: string; label: string }>;
-      default: string;
-    };
-
-/** Live control values, keyed by control key. */
-export type PlaygroundValues = Record<string, string | number | boolean>;
-
-/**
- * Per-component description of the props panel. The panel only ever feeds the
- * live preview; the static props table in the markdown docs is untouched.
- *
- * V1 allows a single palette control per component, so `resolve` receives the
- * selected ramp directly.
- */
-export interface PlaygroundSchema {
-  /** Export name used when copying the current values as a JSX snippet. */
-  componentName: string;
-  controls: PlaygroundControl[];
-  /** Resolved keys to leave out of the copied snippet. */
-  omitFromSnippet?: string[];
-  /** Maps control values onto the props the component actually takes. */
-  resolve: (
-    values: PlaygroundValues,
-    palette: PlaygroundPalette,
-  ) => Record<string, unknown>;
-}
 
 export interface SiteNavigationItem {
   id: string;

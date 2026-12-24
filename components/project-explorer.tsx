@@ -750,5 +750,3 @@ export function ProjectExplorer({
     </section>
   );
 }
-
-export default ProjectExplorer;
