@@ -12,7 +12,7 @@ import {
   calculateCurrentStreak,
   fetchGithubProfileInsights,
 } from "@/lib/github/github-profile";
-import { GitCommitHorizontal, GitFork, Star } from "lucide-react";
+import { GitCommitHorizontal, GitFork, GitPullRequest, Star } from "lucide-react";
 
 export async function GitHubSection() {
   const username = siteConfig.personal.githubUsername;
@@ -226,6 +226,56 @@ export async function GitHubSection() {
                 </div>
                 <span className="text-muted-foreground shrink-0 font-mono text-[10px]">
                   {event.relativeTime}
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* 5b. Open Source Contributions (External PRs) */}
+      {profile.externalPrs.length > 0 && (
+        <div className="border-t border-dashed px-4 py-4 sm:px-6">
+          <div className="mb-2.5 flex items-center justify-between">
+            <span className="text-foreground font-mono text-xs font-medium">
+              Open Source Contributions
+            </span>
+            <a
+              href={`https://github.com/pulls?q=is%3Apr+author%3A${username}+-user%3A${username}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 font-mono text-xs transition-colors"
+            >
+              All PRs
+              <ArrowUpRight className="size-3.5" />
+            </a>
+          </div>
+          <div className="divide-y rounded-lg border">
+            {profile.externalPrs.map((pr) => (
+              <a
+                key={pr.id}
+                href={pr.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:bg-muted/20 flex items-center justify-between gap-3 px-3 py-2 text-xs transition-colors"
+              >
+                <div className="flex min-w-0 items-center gap-2">
+                  <GitPullRequest
+                    className={
+                      pr.state === "MERGED"
+                        ? "size-3.5 shrink-0 text-purple-500"
+                        : "size-3.5 shrink-0 text-emerald-500"
+                    }
+                  />
+                  <span className="text-foreground shrink-0 font-mono text-[11px] font-medium">
+                    {pr.repo}#{pr.number}
+                  </span>
+                  <span className="text-muted-foreground truncate text-[11px]">
+                    {pr.title}
+                  </span>
+                </div>
+                <span className="text-muted-foreground shrink-0 font-mono text-[10px]">
+                  {pr.state === "MERGED" ? "Merged" : "Open"}
                 </span>
               </a>
             ))}

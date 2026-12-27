@@ -1,6 +1,11 @@
 import "server-only";
 
 import type { Contribution } from "@/lib/github/github";
+import {
+  mapExternalPrNodes,
+  type GithubExternalPr,
+  type RawGraphQLExternalPrNode,
+} from "@/lib/github/external-prs";
 
 export interface GithubRepoItem {
   name: string;
@@ -45,10 +50,14 @@ export interface GithubProfileInsights {
   topLanguages: GithubLanguageStat[];
   recentActivity: GithubRecentEvent[];
   achievements: GithubAchievement[];
+  externalPrs: GithubExternalPr[];
 }
 
 interface GraphQLResponse {
   data?: {
+    search?: {
+      nodes?: Array<RawGraphQLExternalPrNode | null>;
+    };
     user?: {
       followers?: { totalCount?: number };
       repositories?: {
@@ -182,7 +191,7 @@ async function fetchRecentPublicEvents(
   try {
     const res = await fetch(
       `https://api.github.com/users/${encodeURIComponent(username)}/events/public?per_page=20`,
-      { headers, next: { revalidate: 1800 } },
+      { headers, next: { revalidate: 900 } },
     );
     if (!res.ok) return [];
 
@@ -192,8 +201,14 @@ async function fetchRecentPublicEvents(
       created_at: string;
       repo: { name: string };
       payload?: {
+        action?: string;
         commits?: Array<{ message?: string }>;
-        pull_request?: { title?: string };
+        issue?: { number?: number; title?: string };
+        pull_request?: {
+          number?: number;
+          title?: string;
+          head?: { ref?: string };
+        };
         ref_type?: string;
         release?: { tag_name?: string };
       };
@@ -201,7 +216,7 @@ async function fetchRecentPublicEvents(
 
     const items: GithubRecentEvent[] = [];
     for (const ev of events) {
-      if (items.length >= 4) break;
+      if (items.length >= 6) break;
       const repoShort = ev.repo.name.replace(`${username}/`, "");
       const repoUrl = `https://github.com/${ev.repo.name}`;
       const relativeTime = formatRelativeTime(ev.created_at);
@@ -218,15 +233,18 @@ async function fetchRecentPublicEvents(
           type: "commit",
           relativeTime,
         });
-      } else if (
-        ev.type === "PullRequestEvent" &&
-        ev.payload?.pull_request?.title
-      ) {
+      } else if (ev.type === "PullRequestEvent" && ev.payload?.pull_request) {
+        const pr = ev.payload.pull_request;
+        const prLabel =
+          pr.title ||
+          (pr.number ? `PR #${pr.number}` : "Opened pull request");
         items.push({
           id: ev.id,
           repo: repoShort,
-          repoUrl,
-          title: `PR: ${ev.payload.pull_request.title}`,
+          repoUrl: pr.number
+            ? `${repoUrl}/pull/${pr.number}`
+            : repoUrl,
+          title: pr.title ? `PR: ${pr.title}` : prLabel,
           type: "pr",
           relativeTime,
         });
@@ -249,6 +267,35 @@ async function fetchRecentPublicEvents(
           repoUrl,
           title: "Created repository",
           type: "repo",
+          relativeTime,
+        });
+      } else if (ev.type === "ForkEvent") {
+        items.push({
+          id: ev.id,
+          repo: repoShort,
+          repoUrl,
+          title: "Forked repository",
+          type: "repo",
+          relativeTime,
+        });
+      } else if (ev.type === "IssueCommentEvent" && ev.payload?.issue?.number) {
+        items.push({
+          id: ev.id,
+          repo: repoShort,
+          repoUrl: `${repoUrl}/issues/${ev.payload.issue.number}`,
+          title: `Commented on #${ev.payload.issue.number}`,
+          type: "pr",
+          relativeTime,
+        });
+      } else if (ev.type === "IssuesEvent" && ev.payload?.issue?.number) {
+        items.push({
+          id: ev.id,
+          repo: repoShort,
+          repoUrl: `${repoUrl}/issues/${ev.payload.issue.number}`,
+          title: ev.payload.issue.title
+            ? `Issue: ${ev.payload.issue.title}`
+            : `Issue #${ev.payload.issue.number}`,
+          type: "pr",
           relativeTime,
         });
       }
@@ -282,7 +329,21 @@ export async function fetchGithubProfileInsights(
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            query: `query($login: String!) {
+            query: `query($login: String!, $prQuery: String!) {
+              search(query: $prQuery, type: ISSUE, first: 10) {
+                nodes {
+                  ... on PullRequest {
+                    number
+                    title
+                    url
+                    state
+                    repository {
+                      nameWithOwner
+                      stargazerCount
+                    }
+                  }
+                }
+              }
               user(login: $login) {
                 followers { totalCount }
                 pinnedItems(first: 4, types: REPOSITORY) {
@@ -317,7 +378,10 @@ export async function fetchGithubProfileInsights(
                 }
               }
             }`,
-            variables: { login: username },
+            variables: {
+              login: username,
+              prQuery: `is:pr author:${username} -user:${username} sort:updated-desc`,
+            },
           }),
           next: { revalidate: 3600 },
         });
@@ -396,6 +460,12 @@ export async function fetchGithubProfileInsights(
           }))
       : [];
 
+  const externalPrs = mapExternalPrNodes(
+    graphqlData?.data?.search?.nodes ?? [],
+    username,
+    6,
+  );
+
   return {
     publicRepos,
     totalStars,
@@ -404,5 +474,6 @@ export async function fetchGithubProfileInsights(
     topLanguages,
     recentActivity,
     achievements,
+    externalPrs,
   };
 }
