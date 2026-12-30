@@ -11,6 +11,7 @@ import {
   type TransferPulse,
 } from "@/components/evidence-lens-gl";
 import { PaperFrame } from "@/components/shared/paper-frame";
+import { useMusic } from "@/components/shared/music-provider";
 import { ShareActions } from "@/components/shared/share-actions";
 import { playSound } from "@/components/ui-sounds";
 import type { BlogPost } from "@/config/blog";
@@ -146,6 +147,35 @@ export function BlogReader({ post }: { post: BlogPost }) {
   const [rate, setRate] = React.useState<number>(1);
   const [voices, setVoices] = React.useState<SpeechSynthesisVoice[]>([]);
   const [selectedVoiceURI, setSelectedVoiceURI] = React.useState<string>("");
+
+  const { isPlaying: isMusicPlaying, togglePlay: toggleMusicPlay } = useMusic();
+  const isMusicPlayingRef = React.useRef(isMusicPlaying);
+  const toggleMusicPlayRef = React.useRef(toggleMusicPlay);
+  const pausedMusicForReadingRef = React.useRef(false);
+
+  React.useEffect(() => {
+    isMusicPlayingRef.current = isMusicPlaying;
+  }, [isMusicPlaying]);
+
+  React.useEffect(() => {
+    toggleMusicPlayRef.current = toggleMusicPlay;
+  }, [toggleMusicPlay]);
+
+  const pauseMusicForReading = React.useCallback(() => {
+    if (isMusicPlayingRef.current && !pausedMusicForReadingRef.current) {
+      pausedMusicForReadingRef.current = true;
+      toggleMusicPlayRef.current();
+    }
+  }, []);
+
+  const resumeMusicIfPaused = React.useCallback(() => {
+    if (pausedMusicForReadingRef.current) {
+      pausedMusicForReadingRef.current = false;
+      if (!isMusicPlayingRef.current) {
+        toggleMusicPlayRef.current();
+      }
+    }
+  }, []);
 
   const ttsSupported = React.useSyncExternalStore(
     subscribeNoop,
@@ -722,7 +752,8 @@ export function BlogReader({ post }: { post: BlogPost }) {
     setIsReading(false);
     setIsPaused(false);
     setActiveId(null);
-  }, []);
+    resumeMusicIfPaused();
+  }, [resumeMusicIfPaused]);
 
   const togglePause = React.useCallback(() => {
     if (!isReadingRef.current) return;
@@ -731,6 +762,7 @@ export function BlogReader({ post }: { post: BlogPost }) {
     if (isPausedRef.current) {
       isPausedRef.current = false;
       setIsPaused(false);
+      pauseMusicForReading();
       window.speechSynthesis.resume();
       const resolvers = resumeResolversRef.current.splice(0);
       for (const r of resolvers) r();
@@ -744,8 +776,9 @@ export function BlogReader({ post }: { post: BlogPost }) {
       isPausedRef.current = true;
       setIsPaused(true);
       window.speechSynthesis.pause();
+      resumeMusicIfPaused();
     }
-  }, []);
+  }, [pauseMusicForReading, resumeMusicIfPaused]);
 
   const waitWhilePaused = React.useCallback((signal: AbortSignal) => {
     if (!isPausedRef.current || signal.aborted) return Promise.resolve();
@@ -768,8 +801,9 @@ export function BlogReader({ post }: { post: BlogPost }) {
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
+      resumeMusicIfPaused();
     };
-  }, []);
+  }, [resumeMusicIfPaused]);
 
   React.useEffect(() => {
     if (!isReading) return;
@@ -860,6 +894,7 @@ export function BlogReader({ post }: { post: BlogPost }) {
       }
 
       setIsReading(true);
+      pauseMusicForReading();
       try {
         playSound("tick", 0.25);
       } catch {
@@ -914,6 +949,7 @@ export function BlogReader({ post }: { post: BlogPost }) {
         setIsReading(false);
         setIsPaused(false);
         setActiveId(null);
+        resumeMusicIfPaused();
         try {
           window.localStorage.removeItem(bookmarkKey);
           playSound("success", 0.28);
@@ -922,7 +958,14 @@ export function BlogReader({ post }: { post: BlogPost }) {
         }
       }
     },
-    [units, speakLine, waitWhilePaused, bookmarkKey],
+    [
+      units,
+      speakLine,
+      waitWhilePaused,
+      bookmarkKey,
+      pauseMusicForReading,
+      resumeMusicIfPaused,
+    ],
   );
 
   const handleReadButtonClick = React.useCallback(() => {
