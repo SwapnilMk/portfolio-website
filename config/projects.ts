@@ -69,6 +69,48 @@ OASIS & SG OASIS is a dual-brand digital platform built for **OASIS** (Leadershi
     enabled: true,
   },
   {
+    id: "openpr-radar",
+    title: "OpenPR Radar",
+    tagline: "Zero-AI, $0-cost GitHub mergeability analyzer & 15-min issue radar",
+    description:
+      "Deterministic TypeScript CLI & 24/7 GitHub Actions radar that scores 14-day external PR merge rates, catches hidden unlinked PRs, and sends real-time Discord & Telegram alerts for unclaimed issues.",
+    content: `## Overview
+
+OpenPR Radar is a **$0-cost, zero-AI** GitHub repository mergeability analyzer, hidden-PR detector, and 15-minute issue watcher built to surface high-probability open-source issues before they get crowded.
+
+## Current implementation
+
+- **14-day external merge-rate analyzer (\`--analyze\`):** Scans \`CONTRIBUTING.md\` to auto-block repos that paused external PRs and scores the last 25 closed/merged PRs (\`0–100\`) by non-maintainer merge rate and median time to merge.
+- **Hidden-PR & claim scan (\`--watch\`):** Batches 8 repos per GraphQL call and filters out issues with linked PRs, assignees, claim comments, or matching open PR titles/branch names (\`#123\`, \`fix/123\`), while boosting maintainer-confirmed issues.
+- **One-command claim + test detector (\`--claim\`):** Clones/branches into \`fix/<repo>-<number>\` and inspects \`package.json\` + lockfiles (\`pnpm\`, \`yarn\`, \`bun\`, \`npm\`) to print exact install, test, and lint commands.
+- **PR tracker & profile sync (\`--track-prs\`):** Alerts on review decisions or merges on your own PRs and exports \`state/contributions.md\` + \`state/contributions.json\`.
+- **24/7 free cloud execution:** Runs every 15 minutes on GitHub Actions, auto-updating \`DASHBOARD.md\` and pushing alerts to Discord and Telegram.
+
+## Technology stack
+
+| Area | Technologies |
+| --- | --- |
+| Core | TypeScript, Node.js 22 (zero runtime dependencies) |
+| APIs & Alerts | GitHub GraphQL & REST APIs, Discord Webhooks, Telegram Bot API |
+| Automation | GitHub Actions (15-min cron), Node test runner |`,
+    githubUrl: "https://github.com/SwapnilMk/openpr-radar",
+    tags: [
+      "TypeScript",
+      "Node.js",
+      "GitHub API",
+      "GraphQL",
+      "GitHub Actions",
+      "Discord",
+      "Telegram",
+    ],
+    year: 2026,
+    updatedAt: "2026-12-30",
+    status: "new",
+    category: "Developer Tools",
+    order: 1,
+    enabled: true,
+  },
+  {
     id: "portfolio-website",
     title: "Developer Portfolio & Engineering Hub",
     tagline: "Interactive Next.js 16 portfolio, blog & case studies",
@@ -109,7 +151,7 @@ My personal portfolio and engineering showcase designed to present full-stack ca
     updatedAt: "2026-12-24",
     status: "shipped",
     category: "Full Stack",
-    order: 5,
+    order: 6,
     enabled: true,
   },
   {
@@ -205,7 +247,7 @@ Building EGC Workforce Core deepened my experience with WebAuthn credential cere
     updatedAt: "2026-05-15",
     status: "new",
     category: "SaaS / Enterprise",
-    order: 1,
+    order: 2,
     enabled: true,
   },
   {
@@ -299,7 +341,7 @@ MirrorMind taught me how to balance LLM latency, structured output parsing, and 
     updatedAt: "2026-05-30",
     status: "new",
     category: "AI / Productivity",
-    order: 2,
+    order: 3,
     enabled: true,
   },
   {
@@ -385,7 +427,7 @@ Building Amorattar reinforced how important optimistic UI updates, clean variant
     updatedAt: "2025-05-21",
     status: "shipped",
     category: "E-commerce",
-    order: 3,
+    order: 4,
     enabled: true,
   },
   {
@@ -472,7 +514,7 @@ Operating a multi-role platform taught me how to structure background job retrie
     updatedAt: "2025-04-21",
     status: "shipped",
     category: "Full Stack",
-    order: 4,
+    order: 5,
     enabled: true,
   },
   {
@@ -549,7 +591,7 @@ A comprehensive MERN stack real estate platform connecting property buyers and a
     updatedAt: "2025-02-01",
     status: "shipped",
     category: "Full Stack",
-    order: 6,
+    order: 7,
     enabled: true,
   },
   {
@@ -617,7 +659,7 @@ A full-stack e-commerce web application built with Vue.js, Express.js, and Mongo
     updatedAt: "2024-11-15",
     status: "shipped",
     category: "E-commerce",
-    order: 7,
+    order: 8,
     enabled: true,
   },
   {
@@ -681,7 +723,7 @@ A full-stack personal finance tracker built with the MERN stack, enabling users 
     updatedAt: "2024-06-01",
     status: "shipped",
     category: "Full Stack",
-    order: 8,
+    order: 9,
     enabled: true,
   },
 ];

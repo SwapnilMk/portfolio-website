@@ -32,8 +32,8 @@ export function ReadingProgress() {
       className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px] bg-transparent"
     >
       <div
-        className="bg-primary h-full transition-[width] duration-75 ease-out"
-        style={{ width: `${progress}%` }}
+        className="bg-primary h-full w-full origin-left transition-transform duration-75 ease-out"
+        style={{ transform: `scaleX(${progress / 100})` }}
       />
     </div>
   );

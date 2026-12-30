@@ -8,7 +8,6 @@ import {
 import { PaperFrame } from "@/components/shared/paper-frame";
 import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
 import { ShareActions } from "@/components/shared/share-actions";
-import { ArrowUpRight } from "@/components/shared/site-icons";
 import { Button } from "@/components/ui/button";
 import { projectsSectionConfig } from "@/config/projects";
 import { socialsConfig } from "@/config/socials";
@@ -35,10 +34,6 @@ const itemVariants = revealVariants({ y: 10 });
 const pillClass = "group h-9 gap-1.5 rounded-full px-4 text-[13px]";
 const quietLinkClass =
   "micro-transition rounded-sm text-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
-
-const MVP_X_DM_URL =
-  socialsConfig.find((social) => social.id === "x" && social.enabled !== false)
-    ?.href ?? "https://x.com/Swapy_mk";
 
 const MVP_EMAIL_URL =
   socialsConfig.find(
@@ -300,22 +295,18 @@ export function ProjectContent({
           className="text-muted-foreground mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-dashed pt-3.5 text-xs"
         >
           <span>{projectsSectionConfig.mvpInquiryPrompt}</span>
-          <a
-            href={MVP_X_DM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/#contact"
             onClick={() => {
               trackEvent("mvp_inquiry_clicked", {
                 source: project.id,
-                channel: "x",
+                channel: "contact",
               });
             }}
             className={quietLinkClass}
           >
             {projectsSectionConfig.mvpInquiryActionLabel}
-            <ArrowUpRight aria-hidden className="ml-0.5 inline size-3" />
-            <span className="sr-only">, opens in a new tab</span>
-          </a>
+          </Link>
           <span aria-hidden="true">·</span>
           <a
             href={MVP_EMAIL_URL}

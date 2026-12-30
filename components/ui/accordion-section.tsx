@@ -42,7 +42,7 @@ export function AccordionSection({
           <motion.div
             initial={false}
             animate={{ rotate: isExpanded ? 45 : 0 }}
-            transition={{ type: "spring", stiffness: 260, damping: 20 }}
+            transition={{ type: "spring", stiffness: 380, damping: 28 }}
           >
             <Plus className="text-muted-foreground group-hover:text-foreground h-5 w-5 transition-colors" />
           </motion.div>
@@ -58,7 +58,10 @@ export function AccordionSection({
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
+            transition={{
+              height: { type: "spring", stiffness: 380, damping: 32, mass: 0.75 },
+              opacity: { duration: 0.16, ease: [0.22, 1, 0.36, 1] },
+            }}
             className="overflow-hidden"
           >
             <div className="pb-2">{children}</div>

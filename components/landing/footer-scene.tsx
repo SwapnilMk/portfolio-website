@@ -173,12 +173,12 @@ export function FooterScene({ children }: { children: ReactNode }) {
             <span>Built with love</span>
             <Heart
               aria-hidden="true"
-              className="size-3.5 transition-all duration-300 ease-out group-hover:scale-125 group-hover:-rotate-6 group-hover:fill-rose-500 group-hover:text-rose-500"
+              className="size-3.5 transition-[transform,color,fill] duration-200 ease-out group-hover:scale-125 group-hover:-rotate-6 group-hover:fill-rose-500 group-hover:text-rose-500"
             />
             <span>, music</span>
             <Music
               aria-hidden="true"
-              className="size-3.5 transition-all duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-125 group-hover:rotate-12 group-hover:text-emerald-500"
+              className="size-3.5 transition-[transform,color] duration-200 ease-out group-hover:-translate-y-0.5 group-hover:scale-125 group-hover:rotate-12 group-hover:text-emerald-500"
             />
             <span>&amp; coffee</span>
             <SiteSticker

@@ -1,6 +1,7 @@
 import { BottomNav } from "@/components/landing/bottom-nav";
 import { BackToTop } from "@/components/shared/back-to-top";
 import { FrameGutters } from "@/components/shared/frame-gutters";
+import { MotionProvider } from "@/components/shared/motion-provider";
 import { MusicProvider } from "@/components/shared/music-provider";
 import { FunArcadeModal } from "@/components/shared/fun-arcade-modal";
 import { KonamiStickers } from "@/components/shared/konami-stickers";
@@ -223,8 +224,9 @@ export default function RootLayout({
           <style>{`.no-js-visible { opacity: 1 !important; transform: none !important; filter: none !important; stroke-dashoffset: 0 !important; stroke-dasharray: none !important; }`}</style>
         </noscript>
         <ThemeProvider>
-          <SmoothScroll />
-          <TooltipProvider>
+          <MotionProvider>
+            <SmoothScroll />
+            <TooltipProvider>
             <MusicProvider>
               <div data-site-chrome="" className="contents">
                 <SiteHeader />
@@ -250,6 +252,7 @@ export default function RootLayout({
               <FunArcadeModal />
             </MusicProvider>
           </TooltipProvider>
+          </MotionProvider>
         </ThemeProvider>
         <Analytics />
         {process.env.NEXT_PUBLIC_GOOGLE_MEASUREMENT_ID ? (

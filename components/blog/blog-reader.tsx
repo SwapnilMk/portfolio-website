@@ -960,7 +960,7 @@ export function BlogReader({ post }: { post: BlogPost }) {
   const inlineLineClass = (id: string) => {
     if (!isReading) return "transition-opacity duration-300";
     if (activeId === id) {
-      return "opacity-100 text-foreground bg-emerald-500/12 decoration-emerald-500/70 underline decoration-2 underline-offset-4 rounded-xs px-0.5 -mx-0.5 cursor-pointer transition-all duration-200";
+      return "opacity-100 text-foreground bg-emerald-500/12 decoration-emerald-500/70 underline decoration-2 underline-offset-4 rounded-xs px-0.5 -mx-0.5 cursor-pointer transition-[opacity,background-color,color] duration-200 ease-out";
     }
     return "opacity-25 hover:opacity-60 cursor-pointer transition-opacity duration-300";
   };
@@ -968,7 +968,7 @@ export function BlogReader({ post }: { post: BlogPost }) {
   const blockFocusClass = (id: string) => {
     if (!isReading) return "transition-opacity duration-300";
     if (activeId === id) {
-      return "opacity-100 border-l-2 border-emerald-500 pl-3 -ml-3.5 bg-emerald-500/[0.06] rounded-r-md py-0.5 cursor-pointer transition-all duration-200";
+      return "opacity-100 border-l-2 border-emerald-500 pl-3 -ml-3.5 bg-emerald-500/[0.06] rounded-r-md py-0.5 cursor-pointer transition-[opacity,background-color,border-color] duration-200 ease-out";
     }
     return "opacity-25 hover:opacity-60 cursor-pointer transition-opacity duration-300";
   };
@@ -1080,7 +1080,7 @@ export function BlogReader({ post }: { post: BlogPost }) {
                 const idx = indexById.get(`s-${sIdx}-h`);
                 if (idx !== undefined) void startReadingFrom(idx);
               }}
-              className={`h-0.5 cursor-pointer rounded-full transition-all duration-200 ${
+              className={`h-0.5 cursor-pointer rounded-full transition-[width,background-color] duration-200 ease-out ${
                 isCurrent
                   ? "w-5 bg-emerald-500"
                   : "bg-muted-foreground/30 hover:bg-foreground/60 w-2.5 hover:w-4"
@@ -1269,7 +1269,7 @@ export function BlogReader({ post }: { post: BlogPost }) {
                       key={pIdx}
                       className={`text-muted-foreground text-sm leading-relaxed sm:text-base ${
                         isReading && hasActiveLine
-                          ? "border-l-2 border-emerald-500 pl-3 -ml-3.5 transition-all duration-200"
+                          ? "border-l-2 border-emerald-500 pl-3 -ml-3.5 transition-[border-color] duration-200 ease-out"
                           : ""
                       }`}
                     >
@@ -1300,7 +1300,7 @@ export function BlogReader({ post }: { post: BlogPost }) {
                     className={`bg-muted/30 overflow-hidden rounded-lg border ${
                       isReading
                         ? activeId === codeId
-                          ? "opacity-100 ring-1 ring-emerald-500/60 transition-all duration-200"
+                          ? "opacity-100 ring-1 ring-emerald-500/60 transition-[opacity,box-shadow] duration-200 ease-out"
                           : "opacity-25 hover:opacity-60 cursor-pointer transition-opacity duration-300"
                         : "transition-opacity duration-300"
                     }`}
