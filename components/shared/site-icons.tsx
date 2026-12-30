@@ -31,7 +31,10 @@ function createSiteIcon(id: string, sprite: IconSprite) {
 export const ArrowBigDown = createSiteIcon("arrow-big-down", "site-icons");
 export const ArrowBigUp = createSiteIcon("arrow-big-up", "site-icons");
 export const ArrowUpRight = createSiteIcon("arrow-up-right", "site-icons");
-export const ArrowUpRightCircle = createSiteIcon("arrow-up-right", "site-icons");
+export const ArrowUpRightCircle = createSiteIcon(
+  "arrow-up-right",
+  "site-icons",
+);
 export const BookmarkCheckIcon = createSiteIcon("bookmark-check", "site-icons");
 export const Copy = createSiteIcon("copy", "site-icons");
 export const Message = createSiteIcon("message-circle", "site-icons");

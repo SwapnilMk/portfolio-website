@@ -35,7 +35,13 @@ export function ScrollReveal({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{
-        default: { type: "spring", stiffness: 420, damping: 34, mass: 0.7, delay },
+        default: {
+          type: "spring",
+          stiffness: 420,
+          damping: 34,
+          mass: 0.7,
+          delay,
+        },
         opacity: { duration: 0.18, ease: MOTION_EASE, delay },
       }}
     >

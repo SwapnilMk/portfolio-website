@@ -1,10 +1,10 @@
 import { BottomNav } from "@/components/landing/bottom-nav";
 import { BackToTop } from "@/components/shared/back-to-top";
 import { FrameGutters } from "@/components/shared/frame-gutters";
-import { MotionProvider } from "@/components/shared/motion-provider";
-import { MusicProvider } from "@/components/shared/music-provider";
 import { FunArcadeModal } from "@/components/shared/fun-arcade-modal";
 import { KonamiStickers } from "@/components/shared/konami-stickers";
+import { MotionProvider } from "@/components/shared/motion-provider";
+import { MusicProvider } from "@/components/shared/music-provider";
 import { OnekoCat } from "@/components/shared/oneko";
 import { SiteHeader } from "@/components/shared/site-header";
 import { SmoothScroll } from "@/components/shared/smooth-scroll";
@@ -227,31 +227,31 @@ export default function RootLayout({
           <MotionProvider>
             <SmoothScroll />
             <TooltipProvider>
-            <MusicProvider>
-              <div data-site-chrome="" className="contents">
-                <SiteHeader />
-                <FrameGutters />
-              </div>
-              <div
-                data-site-frame=""
-                className="relative mx-auto w-full max-w-[var(--frame-max-w)]"
-              >
-                <div
-                  data-site-surface=""
-                  className="bg-muted/20 relative w-full border-x"
-                >
-                  {children}
-                </div>
+              <MusicProvider>
                 <div data-site-chrome="" className="contents">
-                  <BottomNav />
-                  <BackToTop />
+                  <SiteHeader />
+                  <FrameGutters />
                 </div>
-              </div>
-              <OnekoCat />
-              <KonamiStickers />
-              <FunArcadeModal />
-            </MusicProvider>
-          </TooltipProvider>
+                <div
+                  data-site-frame=""
+                  className="relative mx-auto w-full max-w-[var(--frame-max-w)]"
+                >
+                  <div
+                    data-site-surface=""
+                    className="bg-muted/20 relative w-full border-x"
+                  >
+                    {children}
+                  </div>
+                  <div data-site-chrome="" className="contents">
+                    <BottomNav />
+                    <BackToTop />
+                  </div>
+                </div>
+                <OnekoCat />
+                <KonamiStickers />
+                <FunArcadeModal />
+              </MusicProvider>
+            </TooltipProvider>
           </MotionProvider>
         </ThemeProvider>
         <Analytics />

@@ -69,7 +69,12 @@ export function BlogFilterList({ posts }: { posts: BlogPost[] }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{
-              default: { type: "spring", stiffness: 420, damping: 34, mass: 0.7 },
+              default: {
+                type: "spring",
+                stiffness: 420,
+                damping: 34,
+                mass: 0.7,
+              },
               opacity: { duration: 0.16, ease: [0.22, 1, 0.36, 1] },
             }}
             className="divide-y"
@@ -104,22 +109,22 @@ export function BlogFilterList({ posts }: { posts: BlogPost[] }) {
                     <p className="text-muted-foreground mt-1 line-clamp-2 text-xs leading-relaxed">
                       {post.summary}
                     </p>
-                  <div className="text-muted-foreground mt-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span>{post.readingTime}</span>
-                      {post.tags.slice(0, 3).map((tag) => (
-                        <span
-                          key={tag}
-                          className="border-border bg-muted/40 rounded-full border px-2 py-0.5 text-[10px]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
+                    <div className="text-muted-foreground mt-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span>{post.readingTime}</span>
+                        {post.tags.slice(0, 3).map((tag) => (
+                          <span
+                            key={tag}
+                            className="border-border bg-muted/40 rounded-full border px-2 py-0.5 text-[10px]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      <span className="text-foreground/80 group-hover:text-primary inline-flex items-center gap-1 transition-colors">
+                        Read more <ArrowUpRight className="size-3" />
+                      </span>
                     </div>
-                    <span className="text-foreground/80 group-hover:text-primary inline-flex items-center gap-1 transition-colors">
-                      Read more <ArrowUpRight className="size-3" />
-                    </span>
-                  </div>
                   </div>
                 </Link>
               ))}

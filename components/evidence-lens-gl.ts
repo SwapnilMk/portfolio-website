@@ -116,7 +116,10 @@ function getColorCtx(): CanvasRenderingContext2D | null {
   return colorCtx;
 }
 
-export function resolveCssRgb(color: string, fallback: Rgb = [0.19, 0.36, 0.87]): Rgb {
+export function resolveCssRgb(
+  color: string,
+  fallback: Rgb = [0.19, 0.36, 0.87],
+): Rgb {
   const ctx = getColorCtx();
   if (!ctx || !color) return fallback;
   ctx.clearRect(0, 0, 1, 1);
@@ -140,13 +143,16 @@ export function readThemePalette(el: HTMLElement): {
   const style = getComputedStyle(el);
   const rootStyle = getComputedStyle(document.documentElement);
   const readVar = (name: string, fb: Rgb) => {
-    const raw = style.getPropertyValue(name).trim() || rootStyle.getPropertyValue(name).trim();
+    const raw =
+      style.getPropertyValue(name).trim() ||
+      rootStyle.getPropertyValue(name).trim();
     return raw ? resolveCssRgb(raw, fb) : fb;
   };
   const bg = resolveCssRgb(style.backgroundColor, [1, 1, 1]);
   const fg = resolveCssRgb(style.color, [0.1, 0.1, 0.1]);
   const luma = bg[0] * 0.299 + bg[1] * 0.587 + bg[2] * 0.114;
-  const dark = luma < 0.42 || document.documentElement.classList.contains("dark");
+  const dark =
+    luma < 0.42 || document.documentElement.classList.contains("dark");
   const rawPrimary = readVar("--primary", [0.19, 0.36, 0.87]);
   const fallbackCharts: Rgb[] = [
     [0.24, 0.52, 0.96],
@@ -160,7 +166,9 @@ export function readThemePalette(el: HTMLElement): {
     const spread = Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2]);
     return spread < 0.08 ? fallbackCharts[idx] : c;
   });
-  const primarySpread = Math.max(rawPrimary[0], rawPrimary[1], rawPrimary[2]) - Math.min(rawPrimary[0], rawPrimary[1], rawPrimary[2]);
+  const primarySpread =
+    Math.max(rawPrimary[0], rawPrimary[1], rawPrimary[2]) -
+    Math.min(rawPrimary[0], rawPrimary[1], rawPrimary[2]);
   const primary = primarySpread < 0.08 ? charts[0] : rawPrimary;
   return {
     dark,
@@ -177,12 +185,18 @@ export function rgbCss(c: Rgb, alpha = 1): string {
   const r = Math.round(Math.max(0, Math.min(1, c[0])) * 255);
   const g = Math.round(Math.max(0, Math.min(1, c[1])) * 255);
   const b = Math.round(Math.max(0, Math.min(1, c[2])) * 255);
-  return alpha >= 0.999 ? `rgb(${r},${g},${b})` : `rgba(${r},${g},${b},${alpha.toFixed(3)})`;
+  return alpha >= 0.999
+    ? `rgb(${r},${g},${b})`
+    : `rgba(${r},${g},${b},${alpha.toFixed(3)})`;
 }
 
 export function mixRgb(a: Rgb, b: Rgb, t: number): Rgb {
   const k = Math.max(0, Math.min(1, t));
-  return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+  return [
+    a[0] + (b[0] - a[0]) * k,
+    a[1] + (b[1] - a[1]) * k,
+    a[2] + (b[2] - a[2]) * k,
+  ];
 }
 
 /* ── One-time DOM word measurement (scrollEl scroll-content origin) ── */
@@ -203,7 +217,9 @@ export function measureDocumentWords(
   let node: Node | null = walker.nextNode();
   while (node) {
     const parent = node.parentElement;
-    const baseAttr = parent?.closest("[data-ev-offset]")?.getAttribute("data-ev-offset");
+    const baseAttr = parent
+      ?.closest("[data-ev-offset]")
+      ?.getAttribute("data-ev-offset");
     if (baseAttr !== null && baseAttr !== undefined) {
       const baseOffset = Number(baseAttr);
       const isBold = Boolean(parent?.closest("[data-ev-heading]"));
@@ -243,7 +259,11 @@ export function measureDocumentWords(
   return { words, width, height };
 }
 
-export function computeSpanBounds(words: WordBox[], start: number, end: number): SpanBounds | null {
+export function computeSpanBounds(
+  words: WordBox[],
+  start: number,
+  end: number,
+): SpanBounds | null {
   const matched = words.filter((w) => w.end > start && w.start < end);
   if (!matched.length) return null;
 
@@ -271,7 +291,12 @@ export function computeSpanBounds(words: WordBox[], start: number, end: number):
     if (r.y + r.h > maxY) maxY = r.y + r.h;
   }
 
-  const box: RectBox = { x: minX, y: minY, w: Math.max(1, maxX - minX), h: Math.max(1, maxY - minY) };
+  const box: RectBox = {
+    x: minX,
+    y: minY,
+    w: Math.max(1, maxX - minX),
+    h: Math.max(1, maxY - minY),
+  };
   return { rects, box, cx: box.x + box.w * 0.5, cy: box.y + box.h * 0.5 };
 }
 
@@ -596,10 +621,27 @@ export class EvidenceOrbGL {
     this.vao = gl.createVertexArray();
 
     const names = [
-      "uDocTex", "uDocSize", "uLensDocPos", "uRadius", "uCanvasHalf", "uRestMorph",
-      "uVel", "uEyeOffset", "uBlink", "uSquint", "uWaveProgress", "uWaveStrength",
-      "uPulse", "uDark", "uLoupe", "uBaseColor", "uWaveColor", "uBgColor",
-      "uHiRect0", "uHiRect1", "uHiColor",
+      "uDocTex",
+      "uDocSize",
+      "uLensDocPos",
+      "uRadius",
+      "uCanvasHalf",
+      "uRestMorph",
+      "uVel",
+      "uEyeOffset",
+      "uBlink",
+      "uSquint",
+      "uWaveProgress",
+      "uWaveStrength",
+      "uPulse",
+      "uDark",
+      "uLoupe",
+      "uBaseColor",
+      "uWaveColor",
+      "uBgColor",
+      "uHiRect0",
+      "uHiRect1",
+      "uHiColor",
     ];
     for (const n of names) this.uniforms[n] = gl.getUniformLocation(prog, n);
 
@@ -610,12 +652,26 @@ export class EvidenceOrbGL {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([250, 250, 248, 255]));
+    gl.texImage2D(
+      gl.TEXTURE_2D,
+      0,
+      gl.RGBA,
+      1,
+      1,
+      0,
+      gl.RGBA,
+      gl.UNSIGNED_BYTE,
+      new Uint8Array([250, 250, 248, 255]),
+    );
     this.texture = tex;
     this.ready = true;
   }
 
-  private compile(gl: WebGL2RenderingContext, type: number, src: string): WebGLShader | null {
+  private compile(
+    gl: WebGL2RenderingContext,
+    type: number,
+    src: string,
+  ): WebGLShader | null {
     const s = gl.createShader(type);
     if (!s) return null;
     gl.shaderSource(s, src);
@@ -631,14 +687,25 @@ export class EvidenceOrbGL {
     return this.ready;
   }
 
-  uploadMirror(mirrorCanvas: HTMLCanvasElement, cssWidth: number, cssHeight: number) {
+  uploadMirror(
+    mirrorCanvas: HTMLCanvasElement,
+    cssWidth: number,
+    cssHeight: number,
+  ) {
     const gl = this.gl;
     if (!gl || !this.ready || !this.texture) return;
     this.texW = Math.max(1, cssWidth);
     this.texH = Math.max(1, cssHeight);
     gl.bindTexture(gl.TEXTURE_2D, this.texture);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mirrorCanvas);
+    gl.texImage2D(
+      gl.TEXTURE_2D,
+      0,
+      gl.RGBA,
+      gl.RGBA,
+      gl.UNSIGNED_BYTE,
+      mirrorCanvas,
+    );
   }
 
   render(state: OrbRenderState, canvasCssSize: number, dpr: number) {
@@ -677,15 +744,47 @@ export class EvidenceOrbGL {
     gl.uniform1f(u.uPulse, state.pulse);
     gl.uniform1f(u.uDark, state.dark);
     gl.uniform1f(u.uLoupe, state.loupe);
-    gl.uniform3f(u.uBaseColor, state.baseColor[0], state.baseColor[1], state.baseColor[2]);
-    gl.uniform3f(u.uWaveColor, state.waveColor[0], state.waveColor[1], state.waveColor[2]);
-    gl.uniform3f(u.uBgColor, state.bgColor[0], state.bgColor[1], state.bgColor[2]);
+    gl.uniform3f(
+      u.uBaseColor,
+      state.baseColor[0],
+      state.baseColor[1],
+      state.baseColor[2],
+    );
+    gl.uniform3f(
+      u.uWaveColor,
+      state.waveColor[0],
+      state.waveColor[1],
+      state.waveColor[2],
+    );
+    gl.uniform3f(
+      u.uBgColor,
+      state.bgColor[0],
+      state.bgColor[1],
+      state.bgColor[2],
+    );
 
     const r0 = state.hiRects[0];
     const r1 = state.hiRects[1];
-    gl.uniform4f(u.uHiRect0, r0 ? r0.x : 0, r0 ? r0.y : 0, r0 ? r0.w : 0, r0 ? r0.h : 0);
-    gl.uniform4f(u.uHiRect1, r1 ? r1.x : 0, r1 ? r1.y : 0, r1 ? r1.w : 0, r1 ? r1.h : 0);
-    gl.uniform3f(u.uHiColor, state.hiColor[0], state.hiColor[1], state.hiColor[2]);
+    gl.uniform4f(
+      u.uHiRect0,
+      r0 ? r0.x : 0,
+      r0 ? r0.y : 0,
+      r0 ? r0.w : 0,
+      r0 ? r0.h : 0,
+    );
+    gl.uniform4f(
+      u.uHiRect1,
+      r1 ? r1.x : 0,
+      r1 ? r1.y : 0,
+      r1 ? r1.w : 0,
+      r1 ? r1.h : 0,
+    );
+    gl.uniform3f(
+      u.uHiColor,
+      state.hiColor[0],
+      state.hiColor[1],
+      state.hiColor[2],
+    );
 
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
@@ -718,7 +817,8 @@ export function drawOverlayCanvas(
   dpr: number,
   hadContent: boolean,
 ): boolean {
-  const hasContent = cursors.length > 0 || pulses.length > 0 || Boolean(conflict);
+  const hasContent =
+    cursors.length > 0 || pulses.length > 0 || Boolean(conflict);
   if (!hasContent && !hadContent) return false;
 
   const scale = Math.min(dpr, 1.5);
@@ -798,7 +898,8 @@ export function drawOverlayCanvas(
     ctx.stroke();
 
     if (cur.label) {
-      ctx.font = "500 9.5px ui-sans-serif, system-ui, -apple-system, sans-serif";
+      ctx.font =
+        "500 9.5px ui-sans-serif, system-ui, -apple-system, sans-serif";
       const tw = ctx.measureText(cur.label).width;
       const px = 10;
       const py = 9.5;
@@ -855,12 +956,18 @@ export function drawOverlayCanvas(
       ctx.lineWidth = 1.4;
       drawArcSpan(uStart, uMid, 5);
 
-      ctx.strokeStyle = rgbCss(dark ? mixRgb(pl.color, [1, 1, 1], 0.36) : pl.color, fade * 0.92);
+      ctx.strokeStyle = rgbCss(
+        dark ? mixRgb(pl.color, [1, 1, 1], 0.36) : pl.color,
+        fade * 0.92,
+      );
       ctx.lineWidth = 1.85;
       drawArcSpan(uMid, e, 5);
 
       const [hx, hy] = evalQ(e);
-      ctx.fillStyle = rgbCss(dark ? [1, 1, 1] : mixRgb(pl.color, [1, 1, 1], 0.25), fade * 0.95);
+      ctx.fillStyle = rgbCss(
+        dark ? [1, 1, 1] : mixRgb(pl.color, [1, 1, 1], 0.25),
+        fade * 0.95,
+      );
       ctx.beginPath();
       ctx.arc(hx, hy, 2.1, 0, Math.PI * 2);
       ctx.fill();

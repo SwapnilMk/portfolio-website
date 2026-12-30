@@ -1,4 +1,5 @@
-export type UiSound = "fold" | "unfold" | "drop" | "tick" | "pop" | "success" | "error";
+export type UiSound =
+  "fold" | "unfold" | "drop" | "tick" | "pop" | "success" | "error";
 
 let context: AudioContext | null = null;
 let noise: AudioBuffer | null = null;
@@ -6,7 +7,10 @@ let noise: AudioBuffer | null = null;
 function audio() {
   if (typeof window === "undefined") return null;
   if (!context) {
-    const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    const Ctx =
+      window.AudioContext ??
+      (window as unknown as { webkitAudioContext?: typeof AudioContext })
+        .webkitAudioContext;
     if (!Ctx) return null;
     context = new Ctx();
   }
@@ -23,7 +27,25 @@ function noiseBuffer(ctx: AudioContext) {
 }
 
 /** A burst of filtered noise. */
-function burst(ctx: AudioContext, out: AudioNode, at: number, length: number, { type = "bandpass", from = 2000, to = from, q = 0.9, level = 0.5 }: { type?: BiquadFilterType; from?: number; to?: number; q?: number; level?: number }) {
+function burst(
+  ctx: AudioContext,
+  out: AudioNode,
+  at: number,
+  length: number,
+  {
+    type = "bandpass",
+    from = 2000,
+    to = from,
+    q = 0.9,
+    level = 0.5,
+  }: {
+    type?: BiquadFilterType;
+    from?: number;
+    to?: number;
+    q?: number;
+    level?: number;
+  },
+) {
   const src = ctx.createBufferSource();
   src.buffer = noiseBuffer(ctx);
   const filter = ctx.createBiquadFilter();
@@ -33,14 +55,28 @@ function burst(ctx: AudioContext, out: AudioNode, at: number, length: number, { 
   filter.frequency.exponentialRampToValueAtTime(Math.max(40, to), at + length);
   const gain = ctx.createGain();
   gain.gain.setValueAtTime(0.0001, at);
-  gain.gain.exponentialRampToValueAtTime(level, at + Math.min(0.012, length / 3));
+  gain.gain.exponentialRampToValueAtTime(
+    level,
+    at + Math.min(0.012, length / 3),
+  );
   gain.gain.exponentialRampToValueAtTime(0.0001, at + length);
   src.connect(filter).connect(gain).connect(out);
   src.start(at, Math.random() * 0.3, length + 0.02);
 }
 
 /** A tone that glides from one pitch to another. */
-function tone(ctx: AudioContext, out: AudioNode, at: number, length: number, { type = "sine", from, to = from, level = 0.4 }: { type?: OscillatorType; from: number; to?: number; level?: number }) {
+function tone(
+  ctx: AudioContext,
+  out: AudioNode,
+  at: number,
+  length: number,
+  {
+    type = "sine",
+    from,
+    to = from,
+    level = 0.4,
+  }: { type?: OscillatorType; from: number; to?: number; level?: number },
+) {
   const osc = ctx.createOscillator();
   osc.type = type;
   osc.frequency.setValueAtTime(from, at);
@@ -64,18 +100,45 @@ export function playSound(name: UiSound, volume = 0.5) {
   const t = ctx.currentTime + 0.005;
   switch (name) {
     case "fold":
-      burst(ctx, out, t, 0.05, { type: "highpass", from: 2600, q: 0.7, level: 0.45 });
-      burst(ctx, out, t + 0.07, 0.07, { type: "bandpass", from: 3200, to: 1800, q: 1.2, level: 0.35 });
+      burst(ctx, out, t, 0.05, {
+        type: "highpass",
+        from: 2600,
+        q: 0.7,
+        level: 0.45,
+      });
+      burst(ctx, out, t + 0.07, 0.07, {
+        type: "bandpass",
+        from: 3200,
+        to: 1800,
+        q: 1.2,
+        level: 0.35,
+      });
       break;
     case "unfold":
-      burst(ctx, out, t, 0.16, { type: "bandpass", from: 900, to: 2800, q: 0.8, level: 0.3 });
+      burst(ctx, out, t, 0.16, {
+        type: "bandpass",
+        from: 900,
+        to: 2800,
+        q: 0.8,
+        level: 0.3,
+      });
       break;
     case "drop":
       tone(ctx, out, t, 0.12, { from: 180, to: 70, level: 0.55 });
-      burst(ctx, out, t, 0.03, { type: "lowpass", from: 1200, q: 0.5, level: 0.2 });
+      burst(ctx, out, t, 0.03, {
+        type: "lowpass",
+        from: 1200,
+        q: 0.5,
+        level: 0.2,
+      });
       break;
     case "tick":
-      tone(ctx, out, t, 0.025, { type: "triangle", from: 1900, to: 1500, level: 0.25 });
+      tone(ctx, out, t, 0.025, {
+        type: "triangle",
+        from: 1900,
+        to: 1500,
+        level: 0.25,
+      });
       break;
     case "pop":
       tone(ctx, out, t, 0.06, { from: 620, to: 980, level: 0.3 });
@@ -86,7 +149,11 @@ export function playSound(name: UiSound, volume = 0.5) {
       break;
     case "error":
       tone(ctx, out, t, 0.12, { type: "triangle", from: 330, level: 0.25 });
-      tone(ctx, out, t + 0.1, 0.18, { type: "triangle", from: 247, level: 0.25 });
+      tone(ctx, out, t + 0.1, 0.18, {
+        type: "triangle",
+        from: 247,
+        level: 0.25,
+      });
       break;
   }
   window.setTimeout(() => out.disconnect(), 600);

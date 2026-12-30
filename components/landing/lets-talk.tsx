@@ -4,13 +4,7 @@ import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
 import { ArrowUpRight } from "@/components/shared/site-icons";
 import { SiteSticker } from "@/components/shared/site-sticker";
 import { personalClientConfig } from "@/config/site-client";
-import {
-  Calendar,
-  CheckCircle2,
-  Loader2,
-  Mail,
-  Send,
-} from "lucide-react";
+import { Calendar, CheckCircle2, Loader2, Mail, Send } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";

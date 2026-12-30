@@ -52,7 +52,13 @@ const SPRITE_SETS: Record<string, SpriteCoord[]> = {
 };
 
 const PET_STORAGE_KEY = "swapnil:oneko-pets";
-const PET_MESSAGES = ["purr!", "ship it!", "meow~", "npm run dev", "zZz..."] as const;
+const PET_MESSAGES = [
+  "purr!",
+  "ship it!",
+  "meow~",
+  "npm run dev",
+  "zZz...",
+] as const;
 
 export function OnekoCat() {
   const nekoRef = useRef<HTMLDivElement>(null);
@@ -265,7 +271,11 @@ export function OnekoCat() {
       ) : (
         hovered && (
           <span className="bg-popover text-popover-foreground pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 rounded-md border px-1.5 py-0.5 font-mono text-[10px] whitespace-nowrap shadow-sm">
-            {sleeping ? "Wake up!" : petCount > 0 ? `Pet (${petCount})` : "Sleep"}
+            {sleeping
+              ? "Wake up!"
+              : petCount > 0
+                ? `Pet (${petCount})`
+                : "Sleep"}
           </span>
         )
       )}

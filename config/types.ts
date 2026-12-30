@@ -140,12 +140,7 @@ export interface AboutItem {
 }
 
 export type SkillCategory =
-  | "language"
-  | "frontend"
-  | "backend"
-  | "ai"
-  | "cloud-devops"
-  | "workflow-ai";
+  "language" | "frontend" | "backend" | "ai" | "cloud-devops" | "workflow-ai";
 
 export interface SkillCategoryConfig {
   id: SkillCategory;

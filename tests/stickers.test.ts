@@ -24,7 +24,8 @@ function collectFiles(dir: string, exts: string[]): string[] {
 function collectUsedSiteStickers(sourceTexts: string[]): Set<string> {
   const used = new Set<string>();
   const siteStickerRegex = /<SiteSticker\b[^>]*\bname=["']([^"']+)["']/g;
-  const heroArrayRegex = /(?:HERO_STICKERS|PARTY_STICKERS)\b[^=]*=\s*\[([^\]]+)\]/g;
+  const heroArrayRegex =
+    /(?:HERO_STICKERS|PARTY_STICKERS)\b[^=]*=\s*\[([^\]]+)\]/g;
 
   for (const text of sourceTexts) {
     for (const match of text.matchAll(siteStickerRegex)) {
@@ -35,7 +36,10 @@ function collectUsedSiteStickers(sourceTexts: string[]): Set<string> {
         used.add(lit[1]);
       }
     }
-    if (text.includes("<PeaceHandSticker") || text.includes("PeaceHandSticker")) {
+    if (
+      text.includes("<PeaceHandSticker") ||
+      text.includes("PeaceHandSticker")
+    ) {
       // PeaceHandSticker renders SiteSticker name="peace-hand"
       if (!text.includes("export function PeaceHandSticker")) {
         used.add("peace-hand");
@@ -146,7 +150,9 @@ describe("sticker and icon assets", () => {
   it("ensures every sticker SVG has a valid viewBox", () => {
     for (const folder of ["stickers", "portfolio-stickers"]) {
       const dir = path.join(ROOT, "public", "images", folder);
-      for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".svg"))) {
+      for (const file of fs
+        .readdirSync(dir)
+        .filter((f) => f.endsWith(".svg"))) {
         const svg = fs.readFileSync(path.join(dir, file), "utf8");
         assert.match(
           svg,

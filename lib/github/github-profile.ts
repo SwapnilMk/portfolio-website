@@ -1,11 +1,11 @@
 import "server-only";
 
-import type { Contribution } from "@/lib/github/github";
 import {
   mapExternalPrNodes,
   type GithubExternalPr,
   type RawGraphQLExternalPrNode,
 } from "@/lib/github/external-prs";
+import type { Contribution } from "@/lib/github/github";
 
 export interface GithubRepoItem {
   name: string;
@@ -236,14 +236,11 @@ async function fetchRecentPublicEvents(
       } else if (ev.type === "PullRequestEvent" && ev.payload?.pull_request) {
         const pr = ev.payload.pull_request;
         const prLabel =
-          pr.title ||
-          (pr.number ? `PR #${pr.number}` : "Opened pull request");
+          pr.title || (pr.number ? `PR #${pr.number}` : "Opened pull request");
         items.push({
           id: ev.id,
           repo: repoShort,
-          repoUrl: pr.number
-            ? `${repoUrl}/pull/${pr.number}`
-            : repoUrl,
+          repoUrl: pr.number ? `${repoUrl}/pull/${pr.number}` : repoUrl,
           title: pr.title ? `PR: ${pr.title}` : prLabel,
           type: "pr",
           relativeTime,

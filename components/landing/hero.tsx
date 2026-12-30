@@ -1,8 +1,8 @@
 "use client";
 
+import { MusicPlayer } from "@/components/landing/music-player";
 import { RotatingGlobe } from "@/components/landing/rotating-globe";
 import { WritingUnderline } from "@/components/landing/writing-underline";
-import { MusicPlayer } from "@/components/landing/music-player";
 import {
   SiteSticker,
   type SiteStickerName,

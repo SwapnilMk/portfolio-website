@@ -12,7 +12,10 @@ describe("mapExternalPrNodes", () => {
           title: "fix(table-core): return empty array",
           url: "https://github.com/TanStack/table/pull/6752",
           state: "OPEN",
-          repository: { nameWithOwner: "TanStack/table", stargazerCount: 28912 },
+          repository: {
+            nameWithOwner: "TanStack/table",
+            stargazerCount: 28912,
+          },
         },
         {
           number: 12,

@@ -12,7 +12,13 @@ import {
   Terminal,
   X,
 } from "lucide-react";
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 
 type ArcadeMode = "snake" | "terminal";
 type Point = { x: number; y: number };
@@ -339,7 +345,7 @@ function MiniTerminal({
           <p
             key={`${i}-${line}`}
             className={cn(
-              line.startsWith("$ ")
+              line.startsWith("$")
                 ? "text-foreground font-semibold"
                 : "text-muted-foreground",
             )}

@@ -16,7 +16,11 @@ export const FAVOURITE_MOVIES: FavouriteMediaItem[] = [
   { title: "Interstellar", kind: "movie" },
   { title: "BlackBerry", kind: "movie", queryHint: "BlackBerry 2023" },
   { title: "La La Land", kind: "movie", queryHint: "La La Land 2016" },
-  { title: "Project Hail Mary", kind: "movie", queryHint: "Project Hail Mary 2026" },
+  {
+    title: "Project Hail Mary",
+    kind: "movie",
+    queryHint: "Project Hail Mary 2026",
+  },
   { title: "Obsession", kind: "movie", queryHint: "Obsession" },
   { title: "The Backrooms", kind: "movie", queryHint: "The Backrooms movie" },
   { title: "The Pursuit of Happyness", kind: "movie" },
@@ -29,23 +33,55 @@ export const FAVOURITE_MOVIES: FavouriteMediaItem[] = [
   { title: "Life of Pi", kind: "movie" },
   { title: "Ford v Ferrari", kind: "movie" },
   { title: "Who Am I", kind: "movie", queryHint: "Who Am I 2014" },
-  { title: "The Fifth Estate", kind: "movie", queryHint: "The Fifth Estate 2013" },
+  {
+    title: "The Fifth Estate",
+    kind: "movie",
+    queryHint: "The Fifth Estate 2013",
+  },
   { title: "Hacker", kind: "movie", queryHint: "Hacker 2016" },
-  { title: "Pirates of Silicon Valley", kind: "movie", queryHint: "Pirates of Silicon Valley 1999" },
+  {
+    title: "Pirates of Silicon Valley",
+    kind: "movie",
+    queryHint: "Pirates of Silicon Valley 1999",
+  },
   { title: "Sneakers", kind: "movie", queryHint: "Sneakers 1992" },
-  { title: "The Imitation Game", kind: "movie", queryHint: "The Imitation Game 2014" },
+  {
+    title: "The Imitation Game",
+    kind: "movie",
+    queryHint: "The Imitation Game 2014",
+  },
   { title: "Eagle Eye", kind: "movie", queryHint: "Eagle Eye 2008" },
   { title: "The Matrix", kind: "movie", queryHint: "The Matrix 1999" },
-  { title: "The Matrix Reloaded", kind: "movie", queryHint: "The Matrix Reloaded 2003" },
-  { title: "The Matrix Revolutions", kind: "movie", queryHint: "The Matrix Revolutions 2003" },
-  { title: "The Matrix Resurrections", kind: "movie", queryHint: "The Matrix Resurrections 2021" },
-  { title: "The Girl with the Dragon Tattoo", kind: "movie", queryHint: "The Girl with the Dragon Tattoo 2011" },
+  {
+    title: "The Matrix Reloaded",
+    kind: "movie",
+    queryHint: "The Matrix Reloaded 2003",
+  },
+  {
+    title: "The Matrix Revolutions",
+    kind: "movie",
+    queryHint: "The Matrix Revolutions 2003",
+  },
+  {
+    title: "The Matrix Resurrections",
+    kind: "movie",
+    queryHint: "The Matrix Resurrections 2021",
+  },
+  {
+    title: "The Girl with the Dragon Tattoo",
+    kind: "movie",
+    queryHint: "The Girl with the Dragon Tattoo 2011",
+  },
   { title: "Tron", kind: "movie", queryHint: "Tron 1982" },
   { title: "Tron: Legacy", kind: "movie", queryHint: "Tron Legacy 2010" },
   { title: "eXistenZ", kind: "movie", queryHint: "eXistenZ 1999" },
   { title: "Ex Machina", kind: "movie", queryHint: "Ex Machina 2014" },
   { title: "Takedown", kind: "movie", queryHint: "Takedown 2000" },
-  { title: "Die Hard 4.0", kind: "movie", queryHint: "Live Free or Die Hard 2007" },
+  {
+    title: "Die Hard 4.0",
+    kind: "movie",
+    queryHint: "Live Free or Die Hard 2007",
+  },
   { title: "Office Space", kind: "movie", queryHint: "Office Space 1999" },
   { title: "Hackers", kind: "movie", queryHint: "Hackers 1995" },
   { title: "The Net", kind: "movie", queryHint: "The Net 1995" },
@@ -57,7 +93,11 @@ export const FAVOURITE_MOVIES: FavouriteMediaItem[] = [
   { title: "Antitrust", kind: "movie", queryHint: "Antitrust 2001" },
   { title: "Tetris", kind: "movie", queryHint: "Tetris 2023" },
   { title: "Jobs", kind: "movie", queryHint: "Jobs 2013" },
-  { title: "Ready Player One", kind: "movie", queryHint: "Ready Player One 2018" },
+  {
+    title: "Ready Player One",
+    kind: "movie",
+    queryHint: "Ready Player One 2018",
+  },
   { title: "Source Code", kind: "movie", queryHint: "Source Code 2011" },
 ];
 
@@ -79,7 +119,11 @@ export const FAVOURITE_SERIES: FavouriteMediaItem[] = [
   { title: "Super Pumped: The Battle for Uber", kind: "series" },
   { title: "WeCrashed", kind: "series" },
   { title: "Mythic Quest", kind: "series" },
-  { title: "The Billion Dollar Code", kind: "series", queryHint: "The Billion Dollar Code 2021" },
+  {
+    title: "The Billion Dollar Code",
+    kind: "series",
+    queryHint: "The Billion Dollar Code 2021",
+  },
 ];
 
 async function fetchImdbSuggestionPoster(

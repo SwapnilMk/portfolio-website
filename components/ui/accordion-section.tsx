@@ -59,7 +59,12 @@ export function AccordionSection({
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{
-              height: { type: "spring", stiffness: 380, damping: 32, mass: 0.75 },
+              height: {
+                type: "spring",
+                stiffness: 380,
+                damping: 32,
+                mass: 0.75,
+              },
               opacity: { duration: 0.16, ease: [0.22, 1, 0.36, 1] },
             }}
             className="overflow-hidden"

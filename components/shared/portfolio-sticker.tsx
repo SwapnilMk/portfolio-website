@@ -4,10 +4,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 
 export type NavigationStickerName =
-  | "nav-home"
-  | "nav-components"
-  | "nav-testimonials"
-  | "nav-sponsor";
+  "nav-home" | "nav-components" | "nav-testimonials" | "nav-sponsor";
 
 export type DiscordActivityStickerName =
   | "activity-music"

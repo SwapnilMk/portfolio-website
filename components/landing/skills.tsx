@@ -14,7 +14,14 @@ import ShadcnIcon from "@/public/stacks/shadcn";
 import TailwindIcon from "@/public/stacks/tailwind";
 import TrpcIcon from "@/public/stacks/trcp";
 import TSIcon from "@/public/stacks/ts";
-import { BarChart3, Boxes, Network, Table2, Theater, Workflow } from "lucide-react";
+import {
+  BarChart3,
+  Boxes,
+  Network,
+  Table2,
+  Theater,
+  Workflow,
+} from "lucide-react";
 import { useState, type ComponentType, type CSSProperties } from "react";
 import { BsClaude } from "react-icons/bs";
 import { FaAws } from "react-icons/fa6";

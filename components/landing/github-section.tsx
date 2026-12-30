@@ -12,7 +12,12 @@ import {
   calculateCurrentStreak,
   fetchGithubProfileInsights,
 } from "@/lib/github/github-profile";
-import { GitCommitHorizontal, GitFork, GitPullRequest, Star } from "lucide-react";
+import {
+  GitCommitHorizontal,
+  GitFork,
+  GitPullRequest,
+  Star,
+} from "lucide-react";
 
 export async function GitHubSection() {
   const username = siteConfig.personal.githubUsername;

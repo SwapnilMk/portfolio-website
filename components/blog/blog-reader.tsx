@@ -1,11 +1,5 @@
 "use client";
 
-import * as React from "react";
-import { Pause, Play, RotateCcw, Square, Volume2 } from "lucide-react";
-import Image from "next/image";
-import type { BlogPost } from "@/config/blog";
-import { PaperFrame } from "@/components/shared/paper-frame";
-import { ShareActions } from "@/components/shared/share-actions";
 import {
   EvidenceOrbGL,
   drawOverlayCanvas,
@@ -16,7 +10,13 @@ import {
   type Rgb,
   type TransferPulse,
 } from "@/components/evidence-lens-gl";
+import { PaperFrame } from "@/components/shared/paper-frame";
+import { ShareActions } from "@/components/shared/share-actions";
 import { playSound } from "@/components/ui-sounds";
+import type { BlogPost } from "@/config/blog";
+import { Pause, Play, RotateCcw, Square, Volume2 } from "lucide-react";
+import Image from "next/image";
+import * as React from "react";
 
 interface LineUnit {
   id: string;
@@ -43,13 +43,13 @@ function getEnglishVoices(): SpeechSynthesisVoice[] {
     return [];
   }
   const voices = window.speechSynthesis.getVoices();
-  const english = voices.filter((v) =>
-    v.lang.toLowerCase().startsWith("en"),
-  );
+  const english = voices.filter((v) => v.lang.toLowerCase().startsWith("en"));
   return english.length > 0 ? english : voices;
 }
 
-function pickBestVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
+function pickBestVoice(
+  voices: SpeechSynthesisVoice[],
+): SpeechSynthesisVoice | null {
   if (!voices.length) return null;
   const neural = voices.find((v) =>
     /natural|neural|online|google|samantha|aria|jenny|guy|daniel/i.test(v.name),
@@ -93,7 +93,9 @@ function paintViewportTextMirror(
     if (rect.bottom < 0 || rect.top > h) continue;
     const style = getComputedStyle(el);
     ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-    ctx.fillStyle = dark ? "rgba(244, 244, 245, 0.92)" : "rgba(24, 24, 27, 0.92)";
+    ctx.fillStyle = dark
+      ? "rgba(244, 244, 245, 0.92)"
+      : "rgba(24, 24, 27, 0.92)";
 
     const firstChild = el.firstChild;
     if (firstChild && firstChild.nodeType === Node.TEXT_NODE) {
@@ -153,14 +155,11 @@ export function BlogReader({ post }: { post: BlogPost }) {
 
   const bookmarkKey = `blog-reader:bookmark:${post.slug}`;
   const savedBookmarkId = React.useSyncExternalStore(
-    React.useCallback(
-      (cb) => {
-        if (typeof window === "undefined") return () => {};
-        window.addEventListener("storage", cb);
-        return () => window.removeEventListener("storage", cb);
-      },
-      [],
-    ),
+    React.useCallback((cb) => {
+      if (typeof window === "undefined") return () => {};
+      window.addEventListener("storage", cb);
+      return () => window.removeEventListener("storage", cb);
+    }, []),
     () => {
       try {
         return typeof window !== "undefined"
@@ -465,8 +464,14 @@ export function BlogReader({ post }: { post: BlogPost }) {
       let hiRects: RectBox[] = [];
 
       if (dragRef.current.active) {
-        targetX = Math.max(32, Math.min(window.innerWidth - 32, dragRef.current.x));
-        targetY = Math.max(32, Math.min(window.innerHeight - 32, dragRef.current.y));
+        targetX = Math.max(
+          32,
+          Math.min(window.innerWidth - 32, dragRef.current.x),
+        );
+        targetY = Math.max(
+          32,
+          Math.min(window.innerHeight - 32, dragRef.current.y),
+        );
       }
 
       if (activeEl) {
@@ -481,7 +486,9 @@ export function BlogReader({ post }: { post: BlogPost }) {
               Math.max(
                 1,
                 Math.round(
-                  ((now - lineStartAtRef.current) / 1000) * 14 * rateRef.current,
+                  ((now - lineStartAtRef.current) / 1000) *
+                    14 *
+                    rateRef.current,
                 ),
               ),
             );
@@ -511,10 +518,7 @@ export function BlogReader({ post }: { post: BlogPost }) {
 
         const activeLineRect = spokenRects[spokenRects.length - 1] ?? rect;
         if (!dragRef.current.active) {
-          const rightGutter = Math.min(
-            window.innerWidth - 40,
-            rect.right + 38,
-          );
+          const rightGutter = Math.min(window.innerWidth - 40, rect.right + 38);
           const clampedY = Math.max(
             72,
             Math.min(
@@ -637,9 +641,7 @@ export function BlogReader({ post }: { post: BlogPost }) {
 
       const combinedPulse = Math.min(
         1,
-        0.35 +
-          0.15 * Math.sin(now * 0.004) +
-          wordPulseRef.current * 0.65,
+        0.35 + 0.15 * Math.sin(now * 0.004) + wordPulseRef.current * 0.65,
       );
 
       glOrb.render(
@@ -653,9 +655,7 @@ export function BlogReader({ post }: { post: BlogPost }) {
           eyeX: Math.max(-1, Math.min(1, -0.35 + velX * 0.002)),
           eyeY: Math.max(-1, Math.min(1, velY * 0.002)),
           blink,
-          squint: dragRef.current.active
-            ? 0.35
-            : wordPulseRef.current * 0.18,
+          squint: dragRef.current.active ? 0.35 : wordPulseRef.current * 0.18,
           waveProgress: waveRef.current.progress,
           waveStrength: waveRef.current.strength,
           pulse: combinedPulse,
@@ -942,7 +942,9 @@ export function BlogReader({ post }: { post: BlogPost }) {
   const cycleRate = React.useCallback(() => {
     setRate(
       (prev) =>
-        RATES[(RATES.indexOf(prev as (typeof RATES)[number]) + 1) % RATES.length],
+        RATES[
+          (RATES.indexOf(prev as (typeof RATES)[number]) + 1) % RATES.length
+        ],
     );
   }, []);
 
@@ -1106,7 +1108,7 @@ export function BlogReader({ post }: { post: BlogPost }) {
                     type="button"
                     onClick={handleResumeBookmark}
                     title="Resume from where you left off"
-                    className="border-emerald-500/40 bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/15 dark:text-emerald-400 inline-flex h-8 cursor-pointer items-center gap-1 rounded-full border px-2.5 font-mono text-xs transition-colors"
+                    className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2.5 font-mono text-xs text-emerald-600 transition-colors hover:bg-emerald-500/15 dark:text-emerald-400"
                   >
                     <RotateCcw className="size-3" />
                     <span>Resume</span>
@@ -1269,7 +1271,7 @@ export function BlogReader({ post }: { post: BlogPost }) {
                       key={pIdx}
                       className={`text-muted-foreground text-sm leading-relaxed sm:text-base ${
                         isReading && hasActiveLine
-                          ? "border-l-2 border-emerald-500 pl-3 -ml-3.5 transition-[border-color] duration-200 ease-out"
+                          ? "-ml-3.5 border-l-2 border-emerald-500 pl-3 transition-[border-color] duration-200 ease-out"
                           : ""
                       }`}
                     >
@@ -1301,7 +1303,7 @@ export function BlogReader({ post }: { post: BlogPost }) {
                       isReading
                         ? activeId === codeId
                           ? "opacity-100 ring-1 ring-emerald-500/60 transition-[opacity,box-shadow] duration-200 ease-out"
-                          : "opacity-25 hover:opacity-60 cursor-pointer transition-opacity duration-300"
+                          : "cursor-pointer opacity-25 transition-opacity duration-300 hover:opacity-60"
                         : "transition-opacity duration-300"
                     }`}
                   >

@@ -71,7 +71,8 @@ OASIS & SG OASIS is a dual-brand digital platform built for **OASIS** (Leadershi
   {
     id: "openpr-radar",
     title: "OpenPR Radar",
-    tagline: "Zero-AI, $0-cost GitHub mergeability analyzer & 15-min issue radar",
+    tagline:
+      "Zero-AI, $0-cost GitHub mergeability analyzer & 15-min issue radar",
     description:
       "Deterministic TypeScript CLI & 24/7 GitHub Actions radar that scores 14-day external PR merge rates, catches hidden unlinked PRs, and sends real-time Discord & Telegram alerts for unclaimed issues.",
     content: `## Overview
