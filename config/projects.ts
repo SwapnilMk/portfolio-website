@@ -11,6 +11,64 @@ export const projectsSectionConfig = {
 
 export const projectsConfig: Project[] = [
   {
+    id: "oasis-hr-consultant",
+    title: "OASIS & SG OASIS",
+    tagline: "Dual-brand executive advisory & talent acquisition platform",
+    description:
+      "Production web platform for OASIS HR Consulting and SG OASIS built with React 19, TypeScript, Tailwind CSS v4, GSAP, Lenis, and an Express/Google APIs scheduling backend.",
+    content: `## Overview
+
+OASIS & SG OASIS is a dual-brand digital platform built for **OASIS** (Leadership & Enterprise Advisory) and **SG OASIS** (Talent Acquisition Partner), featuring an interactive split-brand entry experience, service workflows, and live consultation scheduling.
+
+## Current implementation
+
+- **Dual-brand architecture:** Dedicated routing and branding for OASIS (\`About Us\`, \`Services\`, \`Our Story\`, \`Our Team\`, \`Prefer OASIS\`, \`Contact Us\`) and SG OASIS (\`About\`, \`Why Prefer\`, \`Contact\`).
+- **Motion & smooth scrolling:** GSAP animations paired with Lenis smooth scrolling, custom typography, and responsive editorial layouts.
+- **Consultation scheduling API:** Express 5 server and serverless \`/api/availability\` & \`/api/schedule\` endpoints integrated with Google Sheets/Google APIs for slot availability and Nodemailer for booking notifications.
+- **Validation & state:** Form handling and validation with React Hook Form, Zod, and Redux Toolkit.
+- **Performance & PWA:** Configured with \`vite-plugin-pwa\`, automated WebP image optimization, gzip/Brotli compression, and dynamic sitemap generation.
+
+## Technology stack
+
+| Area | Technologies |
+| --- | --- |
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS v4, shadcn/ui, React Router |
+| Motion & State | GSAP, Lenis, Redux Toolkit, React Hook Form, Zod |
+| Backend & APIs | Express 5, Google APIs (Sheets & OAuth), Nodemailer |
+| Build & Perf | vite-plugin-pwa, WebP Optimization, gzip/Brotli Compression |`,
+    image: "/projects/oasis/hero.jpg",
+    imageAlt: "OASIS Leadership and Enterprise Advisory hero section",
+    imageTone: "light",
+    gallery: [
+      {
+        src: "/projects/oasis/hero.jpg",
+        alt: "OASIS Leadership and Enterprise Advisory hero section",
+        caption: "OASIS Leadership & Enterprise Advisory Homepage",
+      },
+      {
+        src: "/projects/oasis/split-brand.jpg",
+        alt: "OASIS and SG OASIS split brand selector",
+        caption: "Dual-Brand Split Selector (OASIS & SG OASIS)",
+      },
+    ],
+    liveUrl: "https://oasishrconsultant.com/",
+    tags: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "GSAP",
+      "Express",
+      "Google APIs",
+      "Vite",
+    ],
+    year: 2026,
+    updatedAt: "2026-12-30",
+    status: "new",
+    category: "Full Stack",
+    order: 0,
+    enabled: true,
+  },
+  {
     id: "portfolio-website",
     title: "Developer Portfolio & Engineering Hub",
     tagline: "Interactive Next.js 16 portfolio, blog & case studies",
@@ -51,7 +109,7 @@ My personal portfolio and engineering showcase designed to present full-stack ca
     updatedAt: "2026-12-24",
     status: "shipped",
     category: "Full Stack",
-    order: 4,
+    order: 5,
     enabled: true,
   },
   {
@@ -147,7 +205,7 @@ Building EGC Workforce Core deepened my experience with WebAuthn credential cere
     updatedAt: "2026-05-15",
     status: "new",
     category: "SaaS / Enterprise",
-    order: 0,
+    order: 1,
     enabled: true,
   },
   {
@@ -241,7 +299,7 @@ MirrorMind taught me how to balance LLM latency, structured output parsing, and 
     updatedAt: "2026-05-30",
     status: "new",
     category: "AI / Productivity",
-    order: 1,
+    order: 2,
     enabled: true,
   },
   {
@@ -327,7 +385,7 @@ Building Amorattar reinforced how important optimistic UI updates, clean variant
     updatedAt: "2025-05-21",
     status: "shipped",
     category: "E-commerce",
-    order: 2,
+    order: 3,
     enabled: true,
   },
   {
@@ -414,7 +472,7 @@ Operating a multi-role platform taught me how to structure background job retrie
     updatedAt: "2025-04-21",
     status: "shipped",
     category: "Full Stack",
-    order: 3,
+    order: 4,
     enabled: true,
   },
   {
@@ -491,7 +549,7 @@ A comprehensive MERN stack real estate platform connecting property buyers and a
     updatedAt: "2025-02-01",
     status: "shipped",
     category: "Full Stack",
-    order: 5,
+    order: 6,
     enabled: true,
   },
   {
@@ -559,7 +617,7 @@ A full-stack e-commerce web application built with Vue.js, Express.js, and Mongo
     updatedAt: "2024-11-15",
     status: "shipped",
     category: "E-commerce",
-    order: 6,
+    order: 7,
     enabled: true,
   },
   {
@@ -623,7 +681,7 @@ A full-stack personal finance tracker built with the MERN stack, enabling users 
     updatedAt: "2024-06-01",
     status: "shipped",
     category: "Full Stack",
-    order: 7,
+    order: 8,
     enabled: true,
   },
 ];
